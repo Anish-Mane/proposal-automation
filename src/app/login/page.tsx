@@ -26,8 +26,8 @@ export default function LoginPage() {
             });
 
             if (res.ok) {
-                router.push('/');
-                router.refresh();
+                // Use window.location for full page reload to trigger middleware
+                window.location.href = '/';
             } else {
                 setError('Incorrect password');
             }
