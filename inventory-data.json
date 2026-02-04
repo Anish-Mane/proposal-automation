@@ -1,0 +1,3250 @@
+[
+  {
+    "name": "Agri drone",
+    "quantity": 1,
+    "category": "General",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Prop guards",
+    "quantity": 1,
+    "category": "Propellers",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Landline",
+    "quantity": 1,
+    "category": "Office Property",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Spray Paint",
+    "quantity": 10,
+    "category": "Tools",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Dr Fixit",
+    "quantity": 1,
+    "category": "Tools",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Small Ladder silver",
+    "quantity": 1,
+    "category": "Office Property",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Prop arm holder",
+    "quantity": 4,
+    "category": "Drone Frames",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Prop arm",
+    "quantity": 2,
+    "category": "Drone Frames",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Weights for airships",
+    "quantity": 1,
+    "category": "General",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Helium regulators",
+    "quantity": 3,
+    "category": "Tools",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Pipes with nozzle for gas",
+    "quantity": 2,
+    "category": "Office Property",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Cylinder spanner",
+    "quantity": 2,
+    "category": "Tools",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "spanner big",
+    "quantity": 1,
+    "category": "Tools",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Server Machine",
+    "quantity": 1,
+    "category": "Office Property",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Direct spray nozzel for pipes",
+    "quantity": 1,
+    "category": "Tools",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "small hooks",
+    "quantity": 8,
+    "category": "Tools",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Agri drone charger",
+    "quantity": 3,
+    "category": "Tools",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "NUMERIC UPS",
+    "quantity": 1,
+    "category": "Office Property",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "UPS Batteries",
+    "quantity": 2,
+    "category": "Office Property",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Agri drone props",
+    "quantity": 2,
+    "category": "Tools",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Gemfan props",
+    "quantity": 2,
+    "category": "Propellers",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Agridrone battery",
+    "quantity": 22,
+    "category": "Tools",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Kurma robot",
+    "quantity": 1,
+    "category": "General",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Air blower",
+    "quantity": 1,
+    "category": "Tools",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Agri Drone Case",
+    "quantity": 5,
+    "category": "General",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Cyber Drone Spare Prop Box",
+    "quantity": 1,
+    "category": "Propellers",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Cyber Drone used item Box",
+    "quantity": 2,
+    "category": "General",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Ropes Ujjain",
+    "quantity": 3,
+    "category": "Tools",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Tarpaulin Sheet",
+    "quantity": 2,
+    "category": "Office Property",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Projection mapping testing material",
+    "quantity": 1,
+    "category": "General",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Cardboard Roll",
+    "quantity": 1,
+    "category": "General",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "RC Car",
+    "quantity": 2,
+    "category": "Office Property",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Rolling Plate",
+    "quantity": 1,
+    "category": "Office Property",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Bubble Wrap",
+    "quantity": 1,
+    "category": "Tools",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Kenope",
+    "quantity": 1,
+    "category": "Office Property",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Ujjain Projection Materials",
+    "quantity": 1,
+    "category": "General",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Ujjain Projection Materials",
+    "quantity": 6,
+    "category": "General",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Used Material, Airship bag",
+    "quantity": 1,
+    "category": "General",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Table",
+    "quantity": 1,
+    "category": "Office Property",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "3 Rack Table",
+    "quantity": 2,
+    "category": "Office Property",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Monitor",
+    "quantity": 1,
+    "category": "Office Property",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Show case Table 4 Row",
+    "quantity": 1,
+    "category": "Office Property",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Chairs",
+    "quantity": 2,
+    "category": "Office Property",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Cut Size Ply wood",
+    "quantity": 2,
+    "category": "Office Property",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Tables",
+    "quantity": 5,
+    "category": "Office Property",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Desk",
+    "quantity": 1,
+    "category": "Office Property",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Big Table with 3 Racks",
+    "quantity": 1,
+    "category": "Office Property",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Chairs",
+    "quantity": 4,
+    "category": "Office Property",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Monitors",
+    "quantity": 3,
+    "category": "Office Property",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Keyboard",
+    "quantity": 3,
+    "category": "Office Property",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Extension Box",
+    "quantity": 5,
+    "category": "Office Property",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Mouse",
+    "quantity": 3,
+    "category": "Office Property",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Computer Mats",
+    "quantity": 2,
+    "category": "Office Property",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Laptop and charger - Vijay",
+    "quantity": 1,
+    "category": "Office Property",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Laptop and charger- Jeeva",
+    "quantity": 1,
+    "category": "Office Property",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Laptop and Charger - Rajeev",
+    "quantity": 1,
+    "category": "Office Property",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Wifi Routers",
+    "quantity": 2,
+    "category": "Office Property",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "LandLine",
+    "quantity": 1,
+    "category": "Office Property",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Printer",
+    "quantity": 1,
+    "category": "Office Property",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Fire Estinguisher",
+    "quantity": 1,
+    "category": "Office Property",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Battery Discharger and Analyzer",
+    "quantity": 1,
+    "category": "Tools",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Bolts and Nut Box",
+    "quantity": 2,
+    "category": "Consumables",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Laptop Stand",
+    "quantity": 2,
+    "category": "Office Property",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Li - Po Batteries",
+    "quantity": 4,
+    "category": "General",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Li - Po Battery Bags",
+    "quantity": 2,
+    "category": "Batteries",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Li- Po Charger",
+    "quantity": 2,
+    "category": "General",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Li - ion Cells",
+    "quantity": 13,
+    "category": "Batteries",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "6s Li-Ion",
+    "quantity": 1,
+    "category": "Batteries",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "5s Li- Ion",
+    "quantity": 2,
+    "category": "General",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "6s Li-Pi 1500 mAh",
+    "quantity": 1,
+    "category": "General",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "3300 mAh 3S Li-Po",
+    "quantity": 3,
+    "category": "General",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "4S 2200mAh",
+    "quantity": 12,
+    "category": "General",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "4S 2300mAh",
+    "quantity": 7,
+    "category": "General",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "2S 2200 MAh Li-ion",
+    "quantity": 3,
+    "category": "Batteries",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Screw Tigtner set",
+    "quantity": 1,
+    "category": "Tools",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Handle Hex Key Set",
+    "quantity": 1,
+    "category": "Tools",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Digital weighing Scale - White",
+    "quantity": 1,
+    "category": "Office Property",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Cutter",
+    "quantity": 3,
+    "category": "Tools",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Wire Stripper",
+    "quantity": 1,
+    "category": "Tools",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Cutting Plair",
+    "quantity": 2,
+    "category": "Tools",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Wire Cutter",
+    "quantity": 3,
+    "category": "Tools",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Angle Brackets",
+    "quantity": 18,
+    "category": "General",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Spare nuts and bolts",
+    "quantity": 0,
+    "category": "Consumables",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "3D printed drone",
+    "quantity": 1,
+    "category": "General",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "TPM Module",
+    "quantity": 1,
+    "category": "General",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Sensors",
+    "quantity": 1,
+    "category": "General",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "ES 32-relay module transmitter",
+    "quantity": 2,
+    "category": "Transmitter/Receiver",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "15000 mAh 6s Battery",
+    "quantity": 1,
+    "category": "Batteries",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Black Decker Drill",
+    "quantity": 1,
+    "category": "Tools",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Drill Bit Set",
+    "quantity": 1,
+    "category": "Tools",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Bosch Screwing Tool Set",
+    "quantity": 1,
+    "category": "Tools",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Crimping Tool",
+    "quantity": 2,
+    "category": "Tools",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Hammers",
+    "quantity": 2,
+    "category": "Tools",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Plucker",
+    "quantity": 2,
+    "category": "Tools",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Spanner",
+    "quantity": 1,
+    "category": "Tools",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Spanner Big -Taparia",
+    "quantity": 1,
+    "category": "Tools",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "small screw driver",
+    "quantity": 1,
+    "category": "Tools",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "big screw driver",
+    "quantity": 1,
+    "category": "Tools",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Hammer hitter",
+    "quantity": 1,
+    "category": "Tools",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Leveler",
+    "quantity": 1,
+    "category": "Tools",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "6mm Screw fitter white",
+    "quantity": 1,
+    "category": "Tools",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Hex screw tightner",
+    "quantity": 1,
+    "category": "Tools",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Glue sticks",
+    "quantity": 4,
+    "category": "Tools",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "allen key",
+    "quantity": 4,
+    "category": "Tools",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "3 pin plug,cables",
+    "quantity": 2,
+    "category": "Consumables",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Multimeter - yellow",
+    "quantity": 1,
+    "category": "General",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Drone Landing Pad",
+    "quantity": 1,
+    "category": "General",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Clamp Meter",
+    "quantity": 1,
+    "category": "Tools",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "GPS Module and Cable",
+    "quantity": 1,
+    "category": "GPS Modules",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Vernier Calliper - Manual",
+    "quantity": 1,
+    "category": "Tools",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Vernier Calliper - Digital",
+    "quantity": 2,
+    "category": "Tools",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Precision Electric Screw Driver set",
+    "quantity": 1,
+    "category": "Tools",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Grinding Blades",
+    "quantity": 5,
+    "category": "Tools",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Screw drivers",
+    "quantity": 2,
+    "category": "Tools",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Battery Shell",
+    "quantity": 3,
+    "category": "Batteries",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Sunnsky Motors - V3506-KV400",
+    "quantity": 2,
+    "category": "Motors",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Push Buttons",
+    "quantity": 2,
+    "category": "General",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Hot Air Gun",
+    "quantity": 1,
+    "category": "Tools",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Drill Machine  - Green",
+    "quantity": 1,
+    "category": "Tools",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Air Blower",
+    "quantity": 1,
+    "category": "Tools",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Glue Gun - Green",
+    "quantity": 1,
+    "category": "Tools",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Cutter Machine  - Bosch GWS 600",
+    "quantity": 1,
+    "category": "Tools",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Grinding Machine - Red",
+    "quantity": 1,
+    "category": "Tools",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Soldering Gun - Yellow",
+    "quantity": 1,
+    "category": "Tools",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Nokio Cutter",
+    "quantity": 1,
+    "category": "Tools",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Nokio Cutter Blades",
+    "quantity": 4,
+    "category": "Tools",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Sand Paper",
+    "quantity": 4,
+    "category": "Tools",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "A4 Sheets",
+    "quantity": 1,
+    "category": "Tools",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Nuts and bolts box",
+    "quantity": 1,
+    "category": "Consumables",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Grinding Wheel Accesories",
+    "quantity": 1,
+    "category": "Tools",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Activated Carbon",
+    "quantity": 1,
+    "category": "Tools",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Soft board pins",
+    "quantity": 2,
+    "category": "Tools",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Mseal",
+    "quantity": 3,
+    "category": "Tools",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Markers",
+    "quantity": 4,
+    "category": "Tools",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Table",
+    "quantity": 2,
+    "category": "Office Property",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Chairs",
+    "quantity": 3,
+    "category": "Office Property",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "RC Car",
+    "quantity": 1,
+    "category": "Office Property",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Toys",
+    "quantity": 1,
+    "category": "Office Property",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Coating Spray",
+    "quantity": 1,
+    "category": "Tools",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Creality Ender 3 V4.2.7",
+    "quantity": 1,
+    "category": "General",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Battery Tester",
+    "quantity": 1,
+    "category": "Batteries",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "3D Printed Parts",
+    "quantity": 2,
+    "category": "General",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Kaiweets Multimeter",
+    "quantity": 1,
+    "category": "Tools",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Glass for Printers",
+    "quantity": 2,
+    "category": "Office Property",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Protective Eyewear",
+    "quantity": 2,
+    "category": "Tools",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Printing Filamnets",
+    "quantity": 14,
+    "category": "Tools",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Wire Connectors",
+    "quantity": 4,
+    "category": "Consumables",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Push Buttons",
+    "quantity": 2,
+    "category": "General",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Assorted resistors",
+    "quantity": 1,
+    "category": "General",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Hot Gun Nozzles",
+    "quantity": 4,
+    "category": "Tools",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "USB to Jsd connectors",
+    "quantity": 2,
+    "category": "Consumables",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Servo and accesories",
+    "quantity": 3,
+    "category": "General",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "MicroSD card Adapter",
+    "quantity": 1,
+    "category": "General",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Green Pouch with Cables",
+    "quantity": 1,
+    "category": "Consumables",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Black Pouch with Propellers and wires",
+    "quantity": 1,
+    "category": "Propellers",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Rubber Bands",
+    "quantity": 1,
+    "category": "Tools",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Blue Mat Soldering",
+    "quantity": 1,
+    "category": "Tools",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Extension Box",
+    "quantity": 1,
+    "category": "Office Property",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Hoki Soldering and SMD Work Station",
+    "quantity": 1,
+    "category": "Tools",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Bench vise",
+    "quantity": 1,
+    "category": "Tools",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "SMD work station",
+    "quantity": 1,
+    "category": "Tools",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Soldering Stand(Magnifying Glass)",
+    "quantity": 1,
+    "category": "Tools",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Clamp Stand",
+    "quantity": 1,
+    "category": "Tools",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "WD-40",
+    "quantity": 1,
+    "category": "Tools",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Thermoseal 7010",
+    "quantity": 1,
+    "category": "Tools",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Rubbing Alcohol",
+    "quantity": 1,
+    "category": "Tools",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "First Aid Kit Box",
+    "quantity": 1,
+    "category": "Tools",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Drill Bits",
+    "quantity": 6,
+    "category": "Tools",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Spanners",
+    "quantity": 5,
+    "category": "Tools",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Brushes",
+    "quantity": 2,
+    "category": "Tools",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Temperature Sensor",
+    "quantity": 1,
+    "category": "Tools",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Lead Strip - Battery Pack",
+    "quantity": 1,
+    "category": "Batteries",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Temp Foil Sheet",
+    "quantity": 1,
+    "category": "Tools",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "3D Printer - Vijay",
+    "quantity": 1,
+    "category": "Office Property",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "3D Printer",
+    "quantity": 1,
+    "category": "Office Property",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Bench Drilling Machine",
+    "quantity": 1,
+    "category": "Tools",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "UPS Stabilizer",
+    "quantity": 1,
+    "category": "Tools",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Bench vise",
+    "quantity": 1,
+    "category": "Tools",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Extension Box",
+    "quantity": 2,
+    "category": "General",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "8000 mAh Batteries",
+    "quantity": 2,
+    "category": "General",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "8400 mAh Batteries",
+    "quantity": 1,
+    "category": "General",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "10400 mAh Batteries",
+    "quantity": 1,
+    "category": "General",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "Anti Static Gloves",
+    "quantity": 2,
+    "category": "Tools",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.335Z"
+  },
+  {
+    "name": "CBD batteries",
+    "quantity": 2,
+    "category": "General",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "1300 mAh Battery",
+    "quantity": 1,
+    "category": "Batteries",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "1500 mAh Battery",
+    "quantity": 2,
+    "category": "Batteries",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "2200 mAh Battery",
+    "quantity": 1,
+    "category": "Batteries",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "1800 mAh Battery",
+    "quantity": 2,
+    "category": "Batteries",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "3300 mAh Battery",
+    "quantity": 2,
+    "category": "Batteries",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Thread Tape",
+    "quantity": 3,
+    "category": "Tools",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Cables",
+    "quantity": 1,
+    "category": "Consumables",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Heat Shrink Roll",
+    "quantity": 2,
+    "category": "Tools",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Cloth for Cleaning",
+    "quantity": 0,
+    "category": "Tools",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Gum Tapes",
+    "quantity": 0,
+    "category": "Tools",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Jst cables with 7 pin",
+    "quantity": 3,
+    "category": "Consumables",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "wire for batteries (black & white)",
+    "quantity": 1,
+    "category": "Consumables",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "High voltage AC Detector",
+    "quantity": 1,
+    "category": "General",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Jst cables with 2 pin",
+    "quantity": 2,
+    "category": "Consumables",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Junction XT 60 connectors",
+    "quantity": 2,
+    "category": "Consumables",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "XT 60 Convertors",
+    "quantity": 1,
+    "category": "General",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Velcrow",
+    "quantity": 3,
+    "category": "Tools",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Wires",
+    "quantity": 1,
+    "category": "Consumables",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Power Regulator",
+    "quantity": 1,
+    "category": "Tools",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Green wires",
+    "quantity": 1,
+    "category": "Consumables",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Blue Wires",
+    "quantity": 2,
+    "category": "Consumables",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Red wires",
+    "quantity": 5,
+    "category": "Consumables",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "XT 60 Connectors",
+    "quantity": 6,
+    "category": "Consumables",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Fcb Dampening",
+    "quantity": 3,
+    "category": "FC",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Battery Clamp 9v",
+    "quantity": 5,
+    "category": "Batteries",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Flex Kiwik Instant Adhesive",
+    "quantity": 1,
+    "category": "General",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "big nuts with locker",
+    "quantity": 3,
+    "category": "Consumables",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "small nuts",
+    "quantity": 3,
+    "category": "Consumables",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Double-sided tape",
+    "quantity": 1,
+    "category": "Tools",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Metal Peice",
+    "quantity": 2,
+    "category": "General",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "3000 mAh Cell",
+    "quantity": 2,
+    "category": "Batteries",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Allegator Clips",
+    "quantity": 8,
+    "category": "General",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Water proof Tape",
+    "quantity": 1,
+    "category": "Tools",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Servo Motors",
+    "quantity": 4,
+    "category": "Motors",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "8 pin JST",
+    "quantity": 1,
+    "category": "General",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Both side tape",
+    "quantity": 4,
+    "category": "Tools",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "3M Tape",
+    "quantity": 2,
+    "category": "Tools",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Masking Tape",
+    "quantity": 4,
+    "category": "Tools",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Wonder 555 Tape",
+    "quantity": 5,
+    "category": "Tools",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Fire Estinguisher",
+    "quantity": 2,
+    "category": "Office Property",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Filament Roll",
+    "quantity": 2,
+    "category": "Tools",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Heat Shrink Roll",
+    "quantity": 2,
+    "category": "Tools",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Black Belt",
+    "quantity": 2,
+    "category": "Tools",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Blue sheet roll",
+    "quantity": 2,
+    "category": "Tools",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "HDMI Cable",
+    "quantity": 1,
+    "category": "Consumables",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Silicon Swimming Cap",
+    "quantity": 1,
+    "category": "General",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Consumable Batteries",
+    "quantity": 0,
+    "category": "General",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "M2 Screw",
+    "quantity": 1,
+    "category": "Consumables",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Liquid Motors",
+    "quantity": 2,
+    "category": "Motors",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Props - 5126",
+    "quantity": 2,
+    "category": "Propellers",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Triblade Prop",
+    "quantity": 2,
+    "category": "Propellers",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "55 mm Blade",
+    "quantity": 1,
+    "category": "General",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Floppy Proppy -2",
+    "quantity": 2,
+    "category": "Propellers",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Motor Mount Plate",
+    "quantity": 3,
+    "category": "Motors",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Nano drone Props",
+    "quantity": 4,
+    "category": "Propellers",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Floppy Proppy - 3",
+    "quantity": 1,
+    "category": "Propellers",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "7x5x3 Props",
+    "quantity": 2,
+    "category": "Propellers",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "7x4x3 Props",
+    "quantity": 1,
+    "category": "Propellers",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "2 blade Props",
+    "quantity": 8,
+    "category": "Propellers",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "2 blade Carbon fibre Props",
+    "quantity": 1,
+    "category": "Drone Frames",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Light Ring Modules",
+    "quantity": 18,
+    "category": "General",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "5v bug Convertors",
+    "quantity": 8,
+    "category": "General",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Esp 8266",
+    "quantity": 7,
+    "category": "General",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "F4 50",
+    "quantity": 1,
+    "category": "General",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "High Temp Tape",
+    "quantity": 1,
+    "category": "Tools",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Emax 2807 motor",
+    "quantity": 1,
+    "category": "Motors",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Usb extender Cable",
+    "quantity": 1,
+    "category": "Consumables",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Soldering Iron 30w",
+    "quantity": 1,
+    "category": "Tools",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "T motor F50",
+    "quantity": 1,
+    "category": "Motors",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Zip Tie",
+    "quantity": 3,
+    "category": "Tools",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Luggage Carriers",
+    "quantity": 3,
+    "category": "Office Property",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Keyboards",
+    "quantity": 6,
+    "category": "Office Property",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Mouse",
+    "quantity": 4,
+    "category": "General",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Rgb Lights and Hooks",
+    "quantity": 1,
+    "category": "General",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Li- ion single Cells",
+    "quantity": 22,
+    "category": "Batteries",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Airship Ballons",
+    "quantity": 15,
+    "category": "General",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Airship Cover - Purple",
+    "quantity": 1,
+    "category": "General",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Airship Cover - Globe",
+    "quantity": 1,
+    "category": "General",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Airship Cover - Pink",
+    "quantity": 1,
+    "category": "General",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Airship Cover - Black(Stars)",
+    "quantity": 6,
+    "category": "General",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Battery Holders - 2 Cell",
+    "quantity": 5,
+    "category": "Batteries",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Battery Chargers - 2 Cell Micro USB",
+    "quantity": 4,
+    "category": "Batteries",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Battery Chargers - 1 Cell",
+    "quantity": 1,
+    "category": "Batteries",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Wall Adapters",
+    "quantity": 5,
+    "category": "General",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "C to C Cable - Belkin",
+    "quantity": 2,
+    "category": "Consumables",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "USB to C Cable",
+    "quantity": 2,
+    "category": "Consumables",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Li - ion Charger - 4 Cell",
+    "quantity": 1,
+    "category": "Batteries",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Power Cables and Red backpack",
+    "quantity": 1,
+    "category": "Consumables",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "RC Car with Camera",
+    "quantity": 1,
+    "category": "Cameras",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "1 Kg Foldable Drone Prototype",
+    "quantity": 1,
+    "category": "General",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Alienware Wireless mouse",
+    "quantity": 1,
+    "category": "Office Property",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "3D Printed Wrist Support",
+    "quantity": 1,
+    "category": "Office Property",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Shivaangi Bags",
+    "quantity": 4,
+    "category": "Office Property",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Extension Box - White 5 pin",
+    "quantity": 1,
+    "category": "Office Property",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "8 Point Spike Buster",
+    "quantity": 4,
+    "category": "Office Property",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "FR Sky Taranas",
+    "quantity": 1,
+    "category": "General",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Analog FPV Goggles",
+    "quantity": 1,
+    "category": "General",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Mamba Motors",
+    "quantity": 6,
+    "category": "Motors",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Zing E Pro Motors",
+    "quantity": 7,
+    "category": "Motors",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Network Switch - Dlink",
+    "quantity": 1,
+    "category": "Office Property",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Airship New Motors Mumbai",
+    "quantity": 16,
+    "category": "Motors",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Drone Motors",
+    "quantity": 17,
+    "category": "Motors",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Electric Screwdriver",
+    "quantity": 1,
+    "category": "Tools",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Soldering Iron",
+    "quantity": 1,
+    "category": "Tools",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "FlySky Transmitter FST6",
+    "quantity": 1,
+    "category": "Transmitter/Receiver",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Battery Charger Cables",
+    "quantity": 4,
+    "category": "Batteries",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Antennas",
+    "quantity": 26,
+    "category": "General",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Jivi reciever",
+    "quantity": 1,
+    "category": "General",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "FlySky reciever",
+    "quantity": 4,
+    "category": "General",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "FSA8S Recivers",
+    "quantity": 2,
+    "category": "General",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "FR Sky Reciever",
+    "quantity": 1,
+    "category": "General",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Matek H743 FC",
+    "quantity": 1,
+    "category": "FC",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Spacers and Screws",
+    "quantity": 1,
+    "category": "Consumables",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Pixhawk 6C",
+    "quantity": 1,
+    "category": "General",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "R&D detonator module",
+    "quantity": 1,
+    "category": "General",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "18650 Battery/Charger Holder",
+    "quantity": 1,
+    "category": "Batteries",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Power Module V1",
+    "quantity": 1,
+    "category": "General",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Holybro PM02",
+    "quantity": 1,
+    "category": "General",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "GPRC M10 GPS",
+    "quantity": 1,
+    "category": "GPS Modules",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "HGLRC M10 GPS",
+    "quantity": 1,
+    "category": "GPS Modules",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "ST - Link V2",
+    "quantity": 1,
+    "category": "General",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Pix Hawk 2 Power Module",
+    "quantity": 1,
+    "category": "General",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Arduino Nano",
+    "quantity": 2,
+    "category": "General",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Holybro PM03D",
+    "quantity": 1,
+    "category": "General",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "MiniPix FC",
+    "quantity": 1,
+    "category": "FC",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Goku FC",
+    "quantity": 1,
+    "category": "FC",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "T motor FC",
+    "quantity": 1,
+    "category": "Motors",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Ultrasonic Sensors",
+    "quantity": 3,
+    "category": "General",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Laser Range Finder",
+    "quantity": 1,
+    "category": "General",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Matek Optical Flow",
+    "quantity": 1,
+    "category": "General",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "BMM150 Compass Sensor",
+    "quantity": 1,
+    "category": "GPS Modules",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "BMP390 Barometer",
+    "quantity": 1,
+    "category": "General",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "ESP32 Wrover",
+    "quantity": 1,
+    "category": "General",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "ESP32 S3",
+    "quantity": 1,
+    "category": "General",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "ESP32 C6",
+    "quantity": 3,
+    "category": "General",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "ESP32 Wroom32D Headless",
+    "quantity": 4,
+    "category": "General",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "ESP32",
+    "quantity": 2,
+    "category": "General",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Photosensors",
+    "quantity": 1,
+    "category": "General",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Arducam",
+    "quantity": 1,
+    "category": "General",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "RasberryPizero2W",
+    "quantity": 2,
+    "category": "General",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Servo Tester",
+    "quantity": 2,
+    "category": "General",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "1045 Propellers",
+    "quantity": 6,
+    "category": "Propellers",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "ESP32 8266",
+    "quantity": 16,
+    "category": "General",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Jivi Reciever Camera",
+    "quantity": 1,
+    "category": "Cameras",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "USB to RS485 Cable",
+    "quantity": 1,
+    "category": "Consumables",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Lora E32433T30D",
+    "quantity": 6,
+    "category": "General",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "USB to FTDI",
+    "quantity": 3,
+    "category": "General",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Tenda Wifi Adapters",
+    "quantity": 3,
+    "category": "General",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Perf boards",
+    "quantity": 5,
+    "category": "General",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Battery Checkers",
+    "quantity": 3,
+    "category": "Batteries",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Transitor",
+    "quantity": 1,
+    "category": "General",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Switches",
+    "quantity": 3,
+    "category": "General",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Brushless Motors",
+    "quantity": 8,
+    "category": "Motors",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "90G Servos",
+    "quantity": 3,
+    "category": "General",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "LED Segemnt Display",
+    "quantity": 2,
+    "category": "General",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Type C & MicroUSB Breakout board",
+    "quantity": 1,
+    "category": "General",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Red LED",
+    "quantity": 1,
+    "category": "General",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Bare Relay",
+    "quantity": 2,
+    "category": "General",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Relay",
+    "quantity": 10,
+    "category": "General",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Pixhawk Connector Bag",
+    "quantity": 1,
+    "category": "Consumables",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Jumper Cables",
+    "quantity": 1,
+    "category": "Consumables",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Dronico Item",
+    "quantity": 1,
+    "category": "General",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Power Connectors",
+    "quantity": 0,
+    "category": "Consumables",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Headers",
+    "quantity": 0,
+    "category": "General",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Resistors and Capacitors",
+    "quantity": 0,
+    "category": "General",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Soft Blackboards",
+    "quantity": 6,
+    "category": "Office Property",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Exam Pads",
+    "quantity": 3,
+    "category": "Office Property",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Fire Blanket",
+    "quantity": 1,
+    "category": "Office Property",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Geoscan Drone",
+    "quantity": 1,
+    "category": "General",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "N95 Mask",
+    "quantity": 2,
+    "category": "Office Property",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Carbon Fibre Propellors 18x6.1",
+    "quantity": 1,
+    "category": "Drone Frames",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Micro USB Cable",
+    "quantity": 1,
+    "category": "Consumables",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Sticky Notes",
+    "quantity": 2,
+    "category": "Office Property",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Pens",
+    "quantity": 1,
+    "category": "Office Property",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Envelope",
+    "quantity": 1,
+    "category": "Office Property",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Pins",
+    "quantity": 2,
+    "category": "Office Property",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Ink Cartridge",
+    "quantity": 1,
+    "category": "Office Property",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Stensil",
+    "quantity": 1,
+    "category": "Office Property",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Label Maker",
+    "quantity": 1,
+    "category": "Office Property",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Caps",
+    "quantity": 2,
+    "category": "Office Property",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "9V Battery",
+    "quantity": 2,
+    "category": "Batteries",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "SDR Module",
+    "quantity": 1,
+    "category": "General",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Lynx-320 Toolkit",
+    "quantity": 1,
+    "category": "General",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Walksnail Cam",
+    "quantity": 1,
+    "category": "General",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Tarot",
+    "quantity": 1,
+    "category": "General",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "A8 Mini Camera",
+    "quantity": 1,
+    "category": "Cameras",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Detonator Box",
+    "quantity": 1,
+    "category": "General",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Lipo Bag",
+    "quantity": 2,
+    "category": "Batteries",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Here Link Controller",
+    "quantity": 1,
+    "category": "General",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Indlabs Flight Controller",
+    "quantity": 1,
+    "category": "FC",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Rubber Bands",
+    "quantity": 1,
+    "category": "Tools",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Wire and Connectors",
+    "quantity": 1,
+    "category": "Consumables",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Brochures and Printouts",
+    "quantity": 1,
+    "category": "Office Property",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Server machine",
+    "quantity": 1,
+    "category": "Office Property",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Tv - LG",
+    "quantity": 1,
+    "category": "Office Property",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Jeeva's FPV Drone",
+    "quantity": 1,
+    "category": "General",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "S500 Drone Frame(Assembled)",
+    "quantity": 1,
+    "category": "Drone Frames",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "6 in 1 USB Power Adapter",
+    "quantity": 1,
+    "category": "General",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "White remote controller(Transmitter)",
+    "quantity": 2,
+    "category": "Transmitter/Receiver",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Jay's Box and Fish Pond",
+    "quantity": 1,
+    "category": "Office Property",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "LAN Cable",
+    "quantity": 1,
+    "category": "Consumables",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Monitor",
+    "quantity": 1,
+    "category": "Office Property",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Pixel",
+    "quantity": 1,
+    "category": "Office Property",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Stamp Pad ink and stamps",
+    "quantity": 1,
+    "category": "Office Property",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "PCB new board",
+    "quantity": 1,
+    "category": "General",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "F450 frames with motors",
+    "quantity": 2,
+    "category": "Motors",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Drone frame with motors",
+    "quantity": 1,
+    "category": "Motors",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Baking Paper",
+    "quantity": 2,
+    "category": "Office Property",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "RC Car materials",
+    "quantity": 1,
+    "category": "Office Property",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Rc Controller and Charger",
+    "quantity": 1,
+    "category": "Office Property",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "CAN Radar",
+    "quantity": 1,
+    "category": "General",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Drone Electronics",
+    "quantity": 1,
+    "category": "General",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Broken Parts",
+    "quantity": 1,
+    "category": "General",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Carbon Fibre Frames",
+    "quantity": 1,
+    "category": "Drone Frames",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Broken Parts -2",
+    "quantity": 1,
+    "category": "General",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Faulted 3D Printed Parts",
+    "quantity": 1,
+    "category": "General",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Tables",
+    "quantity": 2,
+    "category": "Office Property",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Chairs",
+    "quantity": 3,
+    "category": "Office Property",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Movable Desk",
+    "quantity": 1,
+    "category": "Office Property",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "3 Rack Table",
+    "quantity": 1,
+    "category": "Office Property",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Lenovo Desktop",
+    "quantity": 1,
+    "category": "Office Property",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Keyboard - Jai",
+    "quantity": 1,
+    "category": "Office Property",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Monitor",
+    "quantity": 1,
+    "category": "Office Property",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Sucith Laptop",
+    "quantity": 1,
+    "category": "Office Property",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Jai laptop and charger",
+    "quantity": 1,
+    "category": "Office Property",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "keyboard",
+    "quantity": 1,
+    "category": "Office Property",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Alienware Laptop",
+    "quantity": 1,
+    "category": "Office Property",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Extension Box",
+    "quantity": 3,
+    "category": "Office Property",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "White Board",
+    "quantity": 2,
+    "category": "Office Property",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Bolt Set",
+    "quantity": 1,
+    "category": "Office Property",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Table",
+    "quantity": 1,
+    "category": "Office Property",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Foldable Table",
+    "quantity": 1,
+    "category": "Office Property",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Tv - Xiomi",
+    "quantity": 1,
+    "category": "Office Property",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Pens",
+    "quantity": 5,
+    "category": "Office Property",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Chairs",
+    "quantity": 1,
+    "category": "Office Property",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Keyboard",
+    "quantity": 1,
+    "category": "Office Property",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Laptop Stand",
+    "quantity": 1,
+    "category": "Office Property",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Table",
+    "quantity": 1,
+    "category": "Office Property",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Buddha Statue",
+    "quantity": 1,
+    "category": "Office Property",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Black  Box with RC Car",
+    "quantity": 2,
+    "category": "Office Property",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Chairs",
+    "quantity": 2,
+    "category": "Office Property",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Extension Box",
+    "quantity": 5,
+    "category": "Office Property",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Table foldable silver",
+    "quantity": 1,
+    "category": "Office Property",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Foldable Chair",
+    "quantity": 4,
+    "category": "Office Property",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Cloth Box",
+    "quantity": 1,
+    "category": "Office Property",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Standee",
+    "quantity": 2,
+    "category": "Office Property",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Camera Stand",
+    "quantity": 3,
+    "category": "Office Property",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Tripod",
+    "quantity": 1,
+    "category": "Office Property",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "RC Car",
+    "quantity": 4,
+    "category": "Office Property",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Black Box RC Car",
+    "quantity": 2,
+    "category": "Office Property",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Vaccum Cleaner",
+    "quantity": 1,
+    "category": "Office Property",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Photo Shoot Screen",
+    "quantity": 1,
+    "category": "Office Property",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Chair",
+    "quantity": 1,
+    "category": "Office Property",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Induction Stove",
+    "quantity": 1,
+    "category": "Office Property",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Hammers",
+    "quantity": 2,
+    "category": "Office Property",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Tensioner Patti",
+    "quantity": 1,
+    "category": "Office Property",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Clips",
+    "quantity": 1,
+    "category": "Office Property",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "Clip Punching Machine",
+    "quantity": 1,
+    "category": "Office Property",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "6 inch Pulley",
+    "quantity": 4,
+    "category": "General",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.336Z"
+  },
+  {
+    "name": "8 inch Pulley",
+    "quantity": 4,
+    "category": "General",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.337Z"
+  },
+  {
+    "name": "Grip Clamp",
+    "quantity": 1,
+    "category": "Office Property",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.337Z"
+  },
+  {
+    "name": "Electrical Hoist - Big",
+    "quantity": 4,
+    "category": "General",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.337Z"
+  },
+  {
+    "name": "Electrical Hoist - Small",
+    "quantity": 4,
+    "category": "General",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.337Z"
+  },
+  {
+    "name": "Winches",
+    "quantity": 2,
+    "category": "Tools",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.337Z"
+  },
+  {
+    "name": "Hand Winch",
+    "quantity": 1,
+    "category": "Tools",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.337Z"
+  },
+  {
+    "name": "PCB - new",
+    "quantity": 1,
+    "category": "General",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.337Z"
+  },
+  {
+    "name": "Scraper tool 2\"",
+    "quantity": 1,
+    "category": "Tools",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.337Z"
+  },
+  {
+    "name": "Scraper tool 3\"",
+    "quantity": 1,
+    "category": "Tools",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.337Z"
+  },
+  {
+    "name": "Blue PTFE Tube",
+    "quantity": 2,
+    "category": "Tools",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.337Z"
+  },
+  {
+    "name": "Power socket with fuse",
+    "quantity": 1,
+    "category": "General",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.337Z"
+  },
+  {
+    "name": "Allen key set (New)",
+    "quantity": 2,
+    "category": "Tools",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.337Z"
+  },
+  {
+    "name": "Propellers",
+    "quantity": 10,
+    "category": "Propellers",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.337Z"
+  },
+  {
+    "name": "Pro Range Propellers - 3 Blade",
+    "quantity": 7,
+    "category": "Propellers",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.337Z"
+  },
+  {
+    "name": "12 size Heat shrink tubes",
+    "quantity": 0,
+    "category": "Tools",
+    "isAsset": true,
+    "lastUpdated": "2026-01-23T06:35:27.337Z"
+  },
+  {
+    "name": "3S battery 1500mAh",
+    "quantity": 2,
+    "category": "Batteries",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.337Z"
+  },
+  {
+    "name": "Lipo Voltage Checker",
+    "quantity": 2,
+    "category": "Batteries",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.337Z"
+  },
+  {
+    "name": "Nano Arduino",
+    "quantity": 2,
+    "category": "General",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.337Z"
+  },
+  {
+    "name": "Pro Micro",
+    "quantity": 2,
+    "category": "General",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.337Z"
+  },
+  {
+    "name": "4S 4200mAh batteries (New)",
+    "quantity": 15,
+    "category": "General",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.337Z"
+  },
+  {
+    "name": "1 Controller(Fly Sky) - Shivani Has taken",
+    "quantity": 0,
+    "category": "General",
+    "isAsset": false,
+    "lastUpdated": "2026-01-23T06:35:27.337Z"
+  }
+]

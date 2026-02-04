@@ -1,0 +1,30 @@
+import type { Metadata } from "next";
+import { Inter, Outfit, Noto_Sans } from "next/font/google"; // Modern fonts
+import { Navbar } from "@/components/navbar";
+import "./globals.css";
+
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
+const outfit = Outfit({ subsets: ["latin"], variable: "--font-outfit" });
+const noto = Noto_Sans({ subsets: ["latin"], variable: "--font-noto", weight: ['400', '700', '900'] });
+
+export const metadata: Metadata = {
+  title: "DroneOps - Proposal & Inventory",
+  description: "Advanced Proposal Automation for Drone Manufacturing",
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="en" className="dark">
+      <body className={`${inter.variable} ${outfit.variable} ${noto.variable} font-sans antialiased min-h-screen bg-background`}>
+        <Navbar />
+        <main className="container mx-auto py-8">
+          {children}
+        </main>
+      </body>
+    </html>
+  );
+}
