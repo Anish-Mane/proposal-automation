@@ -1,9 +1,9 @@
 'use client';
 
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { cn } from '@/lib/utils';
-import { LayoutDashboard, Package, FileText, ShoppingCart, Wrench } from 'lucide-react';
+import { LayoutDashboard, Package, FileText, ShoppingCart, Wrench, LogOut } from 'lucide-react';
 
 const navItems = [
     { name: 'Dashboard', href: '/', icon: LayoutDashboard },
@@ -15,6 +15,13 @@ const navItems = [
 
 export function Navbar() {
     const pathname = usePathname();
+    const router = useRouter();
+
+    const handleLogout = async () => {
+        await fetch('/api/auth/logout', { method: 'POST' });
+        router.push('/login');
+        router.refresh();
+    };
 
     return (
         <nav className="sticky top-0 z-50 w-full border-b border-white/10 bg-black/50 backdrop-blur-xl supports-[backdrop-filter]:bg-black/20">
@@ -43,6 +50,15 @@ export function Navbar() {
                             </Link>
                         );
                     })}
+                </div>
+                <div className="ml-auto">
+                    <button
+                        onClick={handleLogout}
+                        className="flex items-center gap-2 text-sm font-medium text-white/60 hover:text-white transition-colors"
+                    >
+                        <LogOut className="h-4 w-4" />
+                        Logout
+                    </button>
                 </div>
             </div>
         </nav>
