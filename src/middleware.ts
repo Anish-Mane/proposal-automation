@@ -4,7 +4,15 @@ import type { NextRequest } from 'next/server';
 export function middleware(request: NextRequest) {
     const { pathname } = request.nextUrl;
 
-    // Allow access to login page and auth API routes
+    // Check for auth session cookie
+    const authSession = request.cookies.get('auth-session');
+
+    // If trying to access login page while authenticated, redirect to home
+    if (pathname.startsWith('/login') && authSession) {
+        return NextResponse.redirect(new URL('/', request.url));
+    }
+
+    // Allow access to login page (if not authenticated), auth API routes, and static assets
     if (
         pathname.startsWith('/login') ||
         pathname.startsWith('/api/auth') ||
@@ -15,7 +23,7 @@ export function middleware(request: NextRequest) {
     }
 
     // Check for auth session cookie
-    const authSession = request.cookies.get('auth-session');
+    // const authSession = request.cookies.get('auth-session'); // Moved up
 
     if (!authSession) {
         // Redirect to login if not authenticated
