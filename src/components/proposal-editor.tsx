@@ -40,12 +40,13 @@ export default function ProposalEditor({ initialEstimates, masterInventory = [] 
     const [miscCost, setMiscCost] = useState(0);
     const [shippingCost, setShippingCost] = useState(0);
     const [proposalTitle, setProposalTitle] = useState('');
-    const [proposalDescription, setProposalDescription] = useState('');
 
     // New Fields
-    const [overview, setOverview] = useState('');
+    const [activity, setActivity] = useState('');
+    const [objective, setObjective] = useState('');
+    const [scopeOfWork, setScopeOfWork] = useState('');
+
     const [kitIncludes, setKitIncludes] = useState('');
-    const [exclusions, setExclusions] = useState('Any item not mentioned in "Kit Includes" is excluded.');
     const [deliveryTimeline, setDeliveryTimeline] = useState('2-3 Weeks from PO');
     const [paymentTerms, setPaymentTerms] = useState('50% Advance along with PO\n50% Before Dispatch');
     const [bankDetails, setBankDetails] = useState('Bank Name: HDFC Bank\nAccount Name: ANTIGRAVITY SYSTEMS\nAccount No: 502000...\nIFSC: HDFC000...');
@@ -55,6 +56,7 @@ export default function ProposalEditor({ initialEstimates, masterInventory = [] 
         ['Material', 'Carbon Fiber'],
         ['Weight', '1.2 kg']
     ]);
+    const [showSpecsTable, setShowSpecsTable] = useState(true);
 
     // Command Palette State
     const [openCombobox, setOpenCombobox] = useState(false);
@@ -248,7 +250,7 @@ export default function ProposalEditor({ initialEstimates, masterInventory = [] 
                                     />
                                 </div>
                                 <div className="space-y-2">
-                                    <label className="text-sm font-medium text-muted-foreground">Subject</label>
+                                    <label className="text-sm font-medium text-muted-foreground">Proposal Title</label>
                                     <Input
                                         placeholder="e.g. Custom Drone Solution"
                                         value={proposalTitle}
@@ -259,85 +261,106 @@ export default function ProposalEditor({ initialEstimates, masterInventory = [] 
 
                                 {/* New Extended Fields */}
                                 <div className="space-y-2">
-                                    <label className="text-sm font-medium text-muted-foreground">Overview</label>
-                                    <textarea
-                                        className="flex min-h-[80px] w-full rounded-md border border-white/5 bg-zinc-950/50 px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
-                                        placeholder="Brief project overview..."
-                                        value={overview}
-                                        onChange={e => setOverview(e.target.value)}
+                                    <label className="text-sm font-medium text-muted-foreground">Activity</label>
+                                    <Input
+                                        className="bg-zinc-950/50 border-white/5 text-white"
+                                        placeholder="e.g. Drone Development"
+                                        value={activity}
+                                        onChange={e => setActivity(e.target.value)}
                                     />
                                 </div>
                                 <div className="space-y-2">
-                                    <label className="text-sm font-medium text-muted-foreground">Introduction / Overview</label>
+                                    <label className="text-sm font-medium text-muted-foreground">Objective</label>
                                     <textarea
                                         className="flex min-h-[80px] w-full rounded-md border border-white/5 bg-zinc-950/50 px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
-                                        placeholder="Describe the technical scope and details..."
-                                        value={proposalDescription}
-                                        onChange={e => setProposalDescription(e.target.value)}
+                                        placeholder="State the objective..."
+                                        value={objective}
+                                        onChange={e => setObjective(e.target.value)}
+                                    />
+                                </div>
+                                <div className="space-y-2">
+                                    <label className="text-sm font-medium text-muted-foreground">Scope of Work</label>
+                                    <textarea
+                                        className="flex min-h-[80px] w-full rounded-md border border-white/5 bg-zinc-950/50 px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+                                        placeholder="Define size, payload, endurance etc..."
+                                        value={scopeOfWork}
+                                        onChange={e => setScopeOfWork(e.target.value)}
                                     />
                                 </div>
 
                                 <div className="space-y-4 pt-4 border-t border-white/5">
                                     <div className="flex justify-between items-center">
                                         <label className="text-sm font-medium text-muted-foreground">Technical Specifications Table</label>
-                                        <div className="flex gap-2">
+                                        <div className="flex gap-2 items-center">
+                                            <div className="flex items-center space-x-2 mr-2">
+                                                <input
+                                                    type="checkbox"
+                                                    checked={showSpecsTable}
+                                                    onChange={(e) => setShowSpecsTable(e.target.checked)}
+                                                    className="w-4 h-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500"
+                                                />
+                                                <span className="text-xs text-muted-foreground">Show</span>
+                                            </div>
                                             <Button variant="outline" size="sm" onClick={addSpecsRow}>+ Row</Button>
                                             <Button variant="outline" size="sm" onClick={addSpecsCol}>+ Col</Button>
                                         </div>
                                     </div>
-                                    <div className="overflow-x-auto border border-white/5 rounded-md">
-                                        <table className="w-full text-sm">
-                                            <tbody>
-                                                {specsTable.map((row, rIdx) => (
-                                                    <tr key={rIdx} className="border-b border-white/5">
-                                                        {row.map((cell, cIdx) => (
-                                                            <td key={cIdx} className="p-1 min-w-[120px]">
-                                                                <div className="relative group">
-                                                                    <Input
-                                                                        value={cell}
-                                                                        onChange={(e) => updateSpecsCell(rIdx, cIdx, e.target.value)}
-                                                                        className="h-8 bg-transparent border-transparent text-white focus:bg-zinc-900"
-                                                                    />
-                                                                    {rIdx === 0 && row.length > 1 && (
-                                                                        <button
-                                                                            onClick={() => removeSpecsCol(cIdx)}
-                                                                            className="absolute -top-1 -right-1 hidden group-hover:flex bg-red-500 rounded-full w-4 h-4 items-center justify-center text-[8px]"
-                                                                        >
-                                                                            ×
-                                                                        </button>
-                                                                    )}
-                                                                </div>
+                                    {showSpecsTable && (
+                                        <div className="overflow-x-auto border border-white/5 rounded-md">
+                                            <table className="w-full text-sm">
+                                                <tbody>
+                                                    {specsTable.map((row, rIdx) => (
+                                                        <tr key={rIdx} className="border-b border-white/5">
+                                                            {row.map((cell, cIdx) => (
+                                                                <td key={cIdx} className="p-1 min-w-[120px]">
+                                                                    <div className="relative group">
+                                                                        <Input
+                                                                            value={cell}
+                                                                            onChange={(e) => updateSpecsCell(rIdx, cIdx, e.target.value)}
+                                                                            className="h-8 bg-transparent border-transparent text-white focus:bg-zinc-900"
+                                                                        />
+                                                                        {rIdx === 0 && row.length > 1 && (
+                                                                            <button
+                                                                                onClick={() => removeSpecsCol(cIdx)}
+                                                                                className="absolute -top-1 -right-1 hidden group-hover:flex bg-red-500 rounded-full w-4 h-4 items-center justify-center text-[8px]"
+                                                                            >
+                                                                                ×
+                                                                            </button>
+                                                                        )}
+                                                                    </div>
+                                                                </td>
+                                                            ))}
+                                                            <td className="w-8">
+                                                                {specsTable.length > 1 && (
+                                                                    <Button
+                                                                        variant="ghost"
+                                                                        size="icon"
+                                                                        className="h-6 w-6 text-muted-foreground hover:text-red-500"
+                                                                        onClick={() => removeSpecsRow(rIdx)}
+                                                                    >
+                                                                        <Trash2 className="h-3 w-3" />
+                                                                    </Button>
+                                                                )}
                                                             </td>
-                                                        ))}
-                                                        <td className="w-8">
-                                                            {specsTable.length > 1 && (
-                                                                <Button
-                                                                    variant="ghost"
-                                                                    size="icon"
-                                                                    className="h-6 w-6 text-muted-foreground hover:text-red-500"
-                                                                    onClick={() => removeSpecsRow(rIdx)}
-                                                                >
-                                                                    <Trash2 className="h-3 w-3" />
-                                                                </Button>
-                                                            )}
-                                                        </td>
-                                                    </tr>
-                                                ))}
-                                            </tbody>
-                                        </table>
-                                    </div>
+                                                        </tr>
+                                                    ))}
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    )}
                                 </div>
                                 <div className="space-y-2">
                                     <label className="text-sm font-medium text-muted-foreground">Deliverables (Kit Includes)</label>
                                     <textarea
                                         className="flex min-h-[80px] w-full rounded-md border border-white/5 bg-zinc-950/50 px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
-                                        placeholder="- Item 1&#10;- Item 2"
+                                        placeholder="List deliverables..."
                                         value={kitIncludes}
                                         onChange={e => setKitIncludes(e.target.value)}
                                     />
+                                    <p className="text-xs text-muted-foreground">Note: Items from the &quot;Line Items&quot; table will also be automatically added to the Kit Includes section.</p>
                                 </div>
 
-                                <div className="grid grid-cols-2 gap-4">
+                                <div className="grid grid-cols-1 gap-4">
                                     <div className="space-y-2">
                                         <label className="text-sm font-medium text-muted-foreground">Delivery Timeline</label>
                                         <Input
@@ -346,18 +369,10 @@ export default function ProposalEditor({ initialEstimates, masterInventory = [] 
                                             className="bg-zinc-950/50 border-white/5 text-white"
                                         />
                                     </div>
-                                    <div className="space-y-2">
-                                        <label className="text-sm font-medium text-muted-foreground">Exclusions</label>
-                                        <Input
-                                            value={exclusions}
-                                            onChange={e => setExclusions(e.target.value)}
-                                            className="bg-zinc-950/50 border-white/5 text-white"
-                                        />
-                                    </div>
                                 </div>
 
                                 <div className="space-y-2">
-                                    <label className="text-sm font-medium text-muted-foreground">Terms & Conditions (Payment & Timeline)</label>
+                                    <label className="text-sm font-medium text-muted-foreground">Payment Terms</label>
                                     <textarea
                                         className="flex min-h-[80px] w-full rounded-md border border-white/5 bg-zinc-950/50 px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
                                         value={paymentTerms}
@@ -585,16 +600,18 @@ export default function ProposalEditor({ initialEstimates, masterInventory = [] 
                         <ProposalPrintView
                             clientName={clientName}
                             proposalTitle={proposalTitle}
-                            proposalDescription={proposalDescription}
+                            activity={activity}
+                            objective={objective}
+                            scopeOfWork={scopeOfWork}
                             totalPrice={grandTotal}
                             costWithMargin={costWithMargin}
                             shippingCost={shippingCost}
                             taxRate={taxRate}
                             taxAmount={taxAmount}
                             specsTable={specsTable}
-                            overview={overview}
+                            showSpecsTable={showSpecsTable}
                             kitIncludes={kitIncludes}
-                            exclusions={exclusions}
+                            kitItems={items}
                             deliveryTimeline={deliveryTimeline}
                             paymentTerms={paymentTerms}
                             bankDetails={bankDetails}
@@ -609,21 +626,23 @@ export default function ProposalEditor({ initialEstimates, masterInventory = [] 
                     ref={printRef}
                     clientName={clientName}
                     proposalTitle={proposalTitle}
-                    proposalDescription={proposalDescription}
+                    activity={activity}
+                    objective={objective}
+                    scopeOfWork={scopeOfWork}
                     totalPrice={grandTotal}
                     costWithMargin={costWithMargin}
                     shippingCost={shippingCost}
                     taxRate={taxRate}
                     taxAmount={taxAmount}
                     specsTable={specsTable}
-                    overview={overview}
+                    showSpecsTable={showSpecsTable}
                     kitIncludes={kitIncludes}
-                    exclusions={exclusions}
+                    kitItems={items}
                     deliveryTimeline={deliveryTimeline}
                     paymentTerms={paymentTerms}
                     bankDetails={bankDetails}
                 />
             </div>
-        </div >
+        </div>
     );
 }
