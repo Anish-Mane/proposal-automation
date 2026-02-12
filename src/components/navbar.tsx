@@ -11,6 +11,7 @@ const navItems = [
     { name: 'Create Proposal', href: '/proposal/create', icon: FileText },
     { name: 'Assets', href: '/assets', icon: Wrench },
     { name: 'Procurement', href: '/procurement', icon: ShoppingCart },
+    { name: 'Projects', href: '/projects', icon: LayoutDashboard },
 ];
 
 export function Navbar() {
@@ -27,10 +28,10 @@ export function Navbar() {
         <nav className="sticky top-0 z-50 w-full border-b border-white/10 bg-black/50 backdrop-blur-xl supports-[backdrop-filter]:bg-black/20">
             <div className="container flex h-16 items-center px-4">
                 <div className="mr-8 flex items-center gap-2 font-bold text-xl tracking-tighter text-white">
-                    <div className="h-8 w-8 rounded-full bg-gradient-to-tr from-indigo-500 to-purple-500 flex items-center justify-center">
-                        <span className="text-white text-lg">🚀</span>
+                    <div className="h-8 w-8 rounded-full bg-gradient-to-tr from-indigo-500 to-purple-600 flex items-center justify-center shadow-lg shadow-indigo-500/20">
+                        <span className="text-white text-xs font-display">IL</span>
                     </div>
-                    <span>DroneOps</span>
+                    <span className="font-display">Indlabs</span>
                 </div>
                 <div className="flex gap-6">
                     {navItems.map((item) => {

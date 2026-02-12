@@ -17,6 +17,8 @@ export interface OfficeInventoryItem {
     isAsset?: boolean;
     lastUpdated: string;
     unitPrice?: number;
+    purchaseDate?: string;
+    purchaseValue?: number;
     link?: string;
 }
 
@@ -110,17 +112,13 @@ export async function syncOfficeInventory() {
     return await getOfficeInventory();
 }
 
-export async function getEnrichedInventory(): Promise<(EstimateItem & { officeStock: number })[]> {
-    // Since Master and Office are now essentially the same source (the Sheet),
-    // we can simplify this. Or if they are distinct (Master = Catalog, Office = Stock),
-    // checking the sheet covers both if the sheet dictates both.
-
+export async function getEnrichedInventory(): Promise<(EstimateItem & { officeStock: number, isAsset?: boolean })[]> {
     // Assuming the Sheet is the source of truth for BOTH "What exists" and "What we have".
     const items = await getInventoryFromSheet();
     const specsCache = await getSpecsCache();
 
     return items.map(item => {
-        const enriched: EstimateItem & { officeStock: number } = {
+        const enriched: EstimateItem & { officeStock: number, isAsset?: boolean } = {
             name: item.name,
             quantity: 0,
             unitPrice: item.unitPrice || 0,
@@ -129,7 +127,8 @@ export async function getEnrichedInventory(): Promise<(EstimateItem & { officeSt
             link: item.link,
             status: 'unknown',
             specs: undefined,
-            officeStock: item.quantity
+            officeStock: item.quantity,
+            isAsset: item.isAsset
         };
 
         if (item.link && specsCache[item.link]) {

@@ -49,16 +49,16 @@ export async function getInventoryFromSheet(): Promise<OfficeInventoryItem[]> {
     // - Category: Rows with Name but NO Quantity are treated as Category headers.
     // - No Link column.
 
-    // Fetch A:E to cover Name(A),...,Qty(D),...,Price(E?)
-    // Warning: User didn't specify Price col, assuming maybe E? Or ignore. 
-    // Let's stick to A & D strictly for core data, maybe try to find Price if possible.
-    const latestWorkingRows = await fetchSheetData(spreadsheetId, "'Latest Working'!A:E");
+    // Fetch A:H to include Category(A), Name(B), ..., Qty(E), Date(F), Price(G), Value(H)
+    const latestWorkingRows = await fetchSheetData(spreadsheetId, "'Latest Working'!A:H");
 
     let currentCategory = 'General';
-    const nameIdx = 0; // A
-    const qtyIdx = 3;  // D
-    // We'll peek at E for Price just in case, or default to 0
-    const priceIdx = 4; // E
+    const nameIdx = 1; // B
+    const qtyIdx = 4;  // E
+    const dateIdx = 5;  // F
+    const priceIdx = 6; // G
+    const valueIdx = 7; // H
+    const catIdx = 0;   // A
 
     // Skip header row (index 0)
     for (let i = 1; i < latestWorkingRows.length; i++) {
@@ -89,181 +89,418 @@ export async function getInventoryFromSheet(): Promise<OfficeInventoryItem[]> {
         // For safety, let's assume everything under a category is an item if it has a quantity or we aren't strict.
 
         const unitPrice = parseNumber(row[priceIdx]);
+        const purchaseDate = row[dateIdx] ? String(row[dateIdx]).trim() : undefined;
+        const purchaseValue = parseNumber(row[valueIdx]);
+        const rowCategory = row[catIdx] ? String(row[catIdx]).trim() : '';
 
-        // Basic asset detection fallback
-        const isAsset = currentCategory.toLowerCase().includes('asset') ||
-            currentCategory.toLowerCase().includes('tool') ||
-            currentCategory.toLowerCase().includes('work station') ||
-            name.toLowerCase().includes('printer') ||
-            name.toLowerCase().includes('work station') ||
-            name.toLowerCase().includes('workstation') ||
-            name.toLowerCase().includes('monitor') ||
-            name.toLowerCase().includes('pc') ||
-            name.toLowerCase().includes('server');
+        // Check for Category Header (in new sheet, category is often in Col A)
+        // Heuristic: If name is missing or qty is empty, it might be a header.
+        // But user said: "dont change the different format for categories in latest working"
+        // Let's use the provided Category column if it exists per row.
+        if (rowCategory && !quantity && !unitPrice) {
+            currentCategory = rowCategory;
+            continue;
+        }
+
+        const categoryToUse = rowCategory || currentCategory;
+
+        // Basic asset detection: if category contains "asset" or "tool", mark as asset.
+        // We will refine this in the final pass.
+        const isAsset = categoryToUse.toLowerCase().includes('asset') ||
+            categoryToUse.toLowerCase().includes('tool');
 
         inventory.push({
             name,
             quantity,
-            category: currentCategory,
+            category: categoryToUse,
             isAsset,
             lastUpdated: new Date().toISOString(),
-            // @ts-ignore
             unitPrice: unitPrice,
+            purchaseDate,
+            purchaseValue,
             link: undefined
         });
         seenNames.add(name.toLowerCase());
     }
 
-    // --- 2. Fetch 'Office Assets' ---
-    // Rules:
-    // - Product: Col B (Index 1)
-    // - Quantity: Col E (Index 4)
-    // - Logic: Accumulate duplicates.
+    // Fetch A:I to cover Sub-Account(A), Product(B), Qty(E), Date(G), Price(H), Value(I)
+    // Row 1 is Title, Row 2 is Header.
+    const officeAssetsRows = await fetchSheetData(spreadsheetId, "'Office Assets'!A:I");
 
-    // Fetch A:E to get B and E
-    const officeAssetsRows = await fetchSheetData(spreadsheetId, "'Office Assets'!A:E");
-
-    // We skip row 0 (Header)
+    const assetSubAccountIdx = 5; // Col F - Sub Account Category
     const assetNameIdx = 1; // Col B
     const assetQtyIdx = 4;  // Col E
+    const assetDateIdx = 6;  // Col G
+    const assetPriceIdx = 7; // Col H
+    const assetValueIdx = 8; // Col I
 
-    const assetMap = new Map<string, number>();
+    const assetMap = new Map<string, OfficeInventoryItem>();
 
-    for (let i = 1; i < officeAssetsRows.length; i++) {
+    // Skip Row 0 (Title) and Row 1 (Header)
+    for (let i = 2; i < officeAssetsRows.length; i++) {
         const row = officeAssetsRows[i];
         const name = row[assetNameIdx] ? String(row[assetNameIdx]).trim() : '';
         if (!name) continue;
 
         const quantity = parseNumber(row[assetQtyIdx]);
+        const price = parseNumber(row[assetPriceIdx]);
+        const date = row[assetDateIdx] ? String(row[assetDateIdx]).trim() : '';
+        const value = parseNumber(row[assetValueIdx]);
+        const subAccount = row[assetSubAccountIdx] ? String(row[assetSubAccountIdx]).trim() : 'Assets';
 
         const key = name.toLowerCase();
-        const currentQty = assetMap.get(key) || 0;
-        assetMap.set(key, currentQty + quantity);
+
+        // Final categorization rule: If name or sub-account contains "tool", it's "Tools" only.
+        // Otherwise use the Sub Account Category from Column F.
+        const isTool = name.toLowerCase().includes('tool') || subAccount.toLowerCase().includes('tool');
+        const finalCategory = isTool ? 'Tools' : subAccount;
+
+        const existing = assetMap.get(key);
+        if (existing) {
+            existing.quantity += quantity;
+            existing.purchaseValue = (existing.purchaseValue || 0) + value;
+            if (isTool) existing.category = 'Tools';
+        } else {
+            assetMap.set(key, {
+                name,
+                quantity,
+                category: finalCategory,
+                isAsset: true,
+                lastUpdated: new Date().toISOString(),
+                unitPrice: price,
+                purchaseDate: date,
+                purchaseValue: value
+            });
+        }
     }
 
     // Merge Assets into Main Inventory
-    // If item exists in main inventory, update/override? 
-    // "read that to get a count of office assets" -> sounds like supplement.
-    // If it exists, we mark isAsset=true and update stock?
-    // Or add as new if not exists.
-
-    assetMap.forEach((qty, key) => {
-        // Find by lower case name
+    assetMap.forEach((asset, key) => {
         const existingItem = inventory.find(i => i.name.toLowerCase() === key);
 
-        // Recover original casing logic? Just use Title Case or take from map key?
-        // Let's use a nice title casing if we have to create new.
-        // Actually, we inserted into map with lowercase key, but we need original name.
-        // Let's find one instance of original name.
-        // Re-looping slightly inefficient? Let's just store object in map.
+        if (existingItem) {
+            // Supplement quantity and mark as asset
+            existingItem.quantity += asset.quantity;
+            existingItem.isAsset = true;
+            // Update to "Tools" if either source says so
+            if (asset.category === 'Tools' || existingItem.category.toLowerCase().includes('tool')) {
+                existingItem.category = 'Tools';
+            } else if (asset.category !== 'Assets') {
+                existingItem.category = asset.category; // Use sub-account category
+            }
+            if (asset.unitPrice) existingItem.unitPrice = asset.unitPrice;
+            if (asset.purchaseDate) existingItem.purchaseDate = asset.purchaseDate;
+            if (asset.purchaseValue) existingItem.purchaseValue = (existingItem.purchaseValue || 0) + asset.purchaseValue;
+        } else {
+            inventory.push(asset);
+        }
     });
 
-    // Better Aggregation Loop
-    for (let i = 1; i < officeAssetsRows.length; i++) {
-        const row = officeAssetsRows[i];
-        const rawName = row[assetNameIdx] ? String(row[assetNameIdx]).trim() : '';
-        if (!rawName) continue;
-        const quantity = parseNumber(row[assetQtyIdx]);
-
-        // Check existing in Master List
-        const existing = inventory.find(item => item.name.toLowerCase() === rawName.toLowerCase());
-
-        if (existing) {
-            // Update existing master item to be an asset
-            existing.isAsset = true;
-            // "add the quantities of them" -> If it's in master list, does master list have "stock"? 
-            // Usually Master List 'qty' is stock. 
-            // If asset sheet says we have 5, and master says 0. We set to 5.
-            // If master says 2 (stock) and asset says 5. Total 7? Or is Asset Sheet the authority for assets?
-            // "read that to get a count of office assets" implies Asset Sheet is the source of truth for count.
-            // But since we aggregate, let's just ADD to whatever we found (or set if 0).
-            // Actually, usually 'Latest Working' is maybe saleable components. 'Assets' are internal.
-            // Let's assume they are disjoint sets mostly, but if overlap, we add them.
-            // WAIT: "if the same product name is repeated add the quantities of them" refers to WITHIN the asset sheet.
-            // But what about cross-sheet? Let's assume we just ADD the asset count to the inventory count.
-            existing.quantity += quantity;
-            existing.category = 'Office Assets'; // Or keep original? Let's mark as Asset category for clarity?
-        } else {
-            // New Asset Item
-            // Check if we already added it from the Asset Sheet loop (handling internal duplicates)
-            const newlyAdded = inventory.find(item => item.name.toLowerCase() === rawName.toLowerCase() && item.category === 'Office Assets');
-            if (newlyAdded) {
-                newlyAdded.quantity += quantity;
-            } else {
-                inventory.push({
-                    name: rawName,
-                    quantity: quantity,
-                    category: 'Office Assets',
-                    isAsset: true,
-                    lastUpdated: new Date().toISOString(),
-                    // @ts-ignore
-                    unitPrice: 0,
-                    link: undefined
-                });
-            }
+    // Final pass for categorizing items as assets if they are in the "Tools" category in "Latest Working"
+    inventory.forEach(item => {
+        if (item.category.toLowerCase().includes('tool')) {
+            item.isAsset = true;
+            item.category = 'Tools';
         }
-    }
+    });
 
     return inventory;
 }
 
-export async function updateInventoryInSheet(name: string, newQuantity: number): Promise<boolean> {
+export async function incrementInventoryQuantity(name: string, delta: number, unitPrice?: number, date?: string): Promise<boolean> {
     const spreadsheetId = process.env.GOOGLE_INVENTORY_SHEET_ID;
     if (!spreadsheetId) throw new Error("Missing GOOGLE_INVENTORY_SHEET_ID");
 
-    // Strategy: Try to find in 'Latest Working' first (Col A), update Col D.
-    // If not, try 'Office Assets' (Col B), update Col E.
+    try {
+        console.log(`[SYNC] Request to increment "${name}" by ${delta} (Price: ${unitPrice}, Date: ${date})`);
+        // Find current quantity first
+        const inventory = await getInventoryFromSheet();
+        const item = inventory.find(i => i.name.toLowerCase().trim() === name.toLowerCase().trim());
+
+        if (item) {
+            const newQty = (item.quantity || 0) + delta;
+            console.log(`[SYNC] Found matching item: "${item.name}" (Current: ${item.quantity}, New: ${newQty})`);
+            return await updateInventoryInSheet(item.name, newQty, unitPrice, date);
+        }
+
+        console.warn(`[SYNC] Item "${name}" not found in inventory. Sync skipped.`);
+        return false;
+    } catch (error) {
+        console.error("[SYNC] Error in incrementInventoryQuantity:", error);
+        return false;
+    }
+}
+
+export async function updateInventoryInSheet(name: string, newQuantity: number, unitPrice?: number, date?: string): Promise<boolean> {
+    const spreadsheetId = process.env.GOOGLE_INVENTORY_SHEET_ID;
+    if (!spreadsheetId) throw new Error("Missing GOOGLE_INVENTORY_SHEET_ID");
 
     try {
-        // Check Latest Working
-        const rowsLW = await fetchSheetData(spreadsheetId, "'Latest Working'!A:A");
+        const nameToMatch = name.toLowerCase().trim();
+
+        // 1. Check 'Latest Working'
+        const rowsLW = await fetchSheetData(spreadsheetId, "'Latest Working'!B:B"); // Name is now Col B
         let rowIndexLW = -1;
-        for (let i = 0; i < rowsLW.length; i++) {
-            if (rowsLW[i][0] === name) {
+        for (let i = 1; i < rowsLW.length; i++) {
+            const rowName = rowsLW[i][0] ? String(rowsLW[i][0]).toLowerCase().trim() : '';
+            if (rowName === nameToMatch) {
                 rowIndexLW = i + 1;
                 break;
             }
         }
 
         if (rowIndexLW !== -1) {
-            await sheets.spreadsheets.values.update({
-                spreadsheetId,
-                range: `'Latest Working'!D${rowIndexLW}`,
-                valueInputOption: 'RAW',
-                requestBody: { values: [[newQuantity]] }
-            });
+            console.log(`[SYNC] Updating 'Latest Working' row ${rowIndexLW}`);
+            const updates: { range: string; values: any[][] }[] = [
+                { range: `'Latest Working'!E${rowIndexLW}`, values: [[newQuantity]] } // Qty is now E
+            ];
+            if (unitPrice !== undefined) {
+                updates.push({ range: `'Latest Working'!G${rowIndexLW}`, values: [[unitPrice]] }); // Price is G
+                updates.push({ range: `'Latest Working'!H${rowIndexLW}`, values: [[newQuantity * unitPrice]] }); // Value is H
+            }
+            if (date) {
+                updates.push({ range: `'Latest Working'!F${rowIndexLW}`, values: [[date]] }); // Date is F
+            }
+
+            for (const upd of updates) {
+                await sheets.spreadsheets.values.update({
+                    spreadsheetId,
+                    range: upd.range,
+                    valueInputOption: 'USER_ENTERED',
+                    requestBody: { values: upd.values }
+                });
+            }
             return true;
         }
 
-        // Check Office Assets
-        // Note: Office Assets might have duplicates. We should update ALL of them? OR just the first?
-        // "if the same product name is repeated add the quantities of them" -> This implies Reading.
-        // Writing back to an aggregated list is hard. We can't easily know which row to subtract from.
-        // For MVP, let's just update the *first* occurrence we find, or log a warning that granular update is needed.
-        const rowsOA = await fetchSheetData(spreadsheetId, "'Office Assets'!B:B"); // Name is Col B
+        // 2. Check 'Office Assets'
+        const rowsOA = await fetchSheetData(spreadsheetId, "'Office Assets'!B:B");
         let rowIndexOA = -1;
-        for (let i = 0; i < rowsOA.length; i++) {
-            if (rowsOA[i][0] === name) {
+        // Skip Row 0 (Title) and Row 1 (Header)
+        for (let i = 2; i < rowsOA.length; i++) {
+            const rowName = rowsOA[i][0] ? String(rowsOA[i][0]).toLowerCase().trim() : '';
+            if (rowName === nameToMatch) {
                 rowIndexOA = i + 1;
                 break;
             }
         }
 
         if (rowIndexOA !== -1) {
-            await sheets.spreadsheets.values.update({
-                spreadsheetId,
-                range: `'Office Assets'!E${rowIndexOA}`, // Qty is Col E
-                valueInputOption: 'RAW',
-                requestBody: { values: [[newQuantity]] }
-            });
+            console.log(`[SYNC] Updating 'Office Assets' row ${rowIndexOA}`);
+            const updates: { range: string; values: any[][] }[] = [
+                { range: `'Office Assets'!E${rowIndexOA}`, values: [[newQuantity]] } // Qty is E
+            ];
+            if (unitPrice !== undefined) {
+                updates.push({ range: `'Office Assets'!H${rowIndexOA}`, values: [[unitPrice]] }); // Price is H
+                updates.push({ range: `'Office Assets'!I${rowIndexOA}`, values: [[newQuantity * unitPrice]] }); // Value is I
+            }
+            if (date) {
+                updates.push({ range: `'Office Assets'!G${rowIndexOA}`, values: [[date]] }); // Date is G
+            }
+
+            for (const upd of updates) {
+                await sheets.spreadsheets.values.update({
+                    spreadsheetId,
+                    range: upd.range,
+                    valueInputOption: 'USER_ENTERED',
+                    requestBody: { values: upd.values }
+                });
+            }
             return true;
         }
 
-        console.warn(`Item ${name} not found in 'Latest Working' or 'Office Assets' to update.`);
+        console.warn(`[SYNC] Could not find row for "${name}" to update in sheet.`);
         return false;
 
     } catch (error) {
-        console.error("Error updating inventory:", error);
+        console.error("[SYNC] Error in updateInventoryInSheet:", error);
         return false;
+    }
+}
+
+// --- Project Tracking Functions ---
+
+export async function createProjectTab(projectName: string, requirements: any[] = []): Promise<boolean> {
+    const spreadsheetId = process.env.PROJECTS_MASTER_SHEET_ID || process.env.GOOGLE_INVENTORY_SHEET_ID;
+    if (!spreadsheetId) throw new Error("Missing Spreadsheet ID");
+
+    try {
+        // 1. Create the sheet (tab)
+        await sheets.spreadsheets.batchUpdate({
+            spreadsheetId,
+            requestBody: {
+                requests: [{
+                    addSheet: {
+                        properties: { title: projectName }
+                    }
+                }]
+            }
+        });
+
+        // 2. Add Headers
+        // A:F - Purchases (6 cols), H:K - Consumption (4 cols), M:N - Requirements/BOM (2 cols)
+        const headers = [
+            ['PURCHASE LOGS', '', '', '', '', '', '', 'CONSUMPTION LOGS', '', '', '', '', 'PROJECT REQUIREMENTS (BOM)'],
+            ['Date', 'Component', 'Qty', 'Received By', 'Invoice #', 'Unit Price', '', 'Date', 'Component', 'Qty', 'Engineer', '', 'Component', 'Expected Qty']
+        ];
+
+        await sheets.spreadsheets.values.update({
+            spreadsheetId,
+            range: `'${projectName}'!A1`,
+            valueInputOption: 'RAW',
+            requestBody: { values: headers }
+        });
+
+        // 3. Add initial requirements if provided
+        if (requirements && requirements.length > 0) {
+            const bomValues = requirements.map(r => [r.name, r.totalRequired || r.quantity]);
+            await sheets.spreadsheets.values.update({
+                spreadsheetId,
+                range: `'${projectName}'!M3`, // Moved to M
+                valueInputOption: 'RAW',
+                requestBody: { values: bomValues }
+            });
+        }
+
+        return true;
+    } catch (error: any) {
+        // If sheet already exists, we might get an error. Handle gracefully.
+        if (error.errors?.[0]?.message?.includes('already exists')) {
+            return true;
+        }
+        console.error("Error creating project tab:", error);
+        return false;
+    }
+}
+
+export async function logPurchase(projectName: string, data: {
+    date: string;
+    component: string;
+    qty: number;
+    receivedBy: string;
+    invoiceNo: string;
+    unitPrice?: number;
+}): Promise<boolean> {
+    const spreadsheetId = process.env.PROJECTS_MASTER_SHEET_ID || process.env.GOOGLE_INVENTORY_SHEET_ID;
+    if (!spreadsheetId) return false;
+
+    try {
+        // Fetch metadata from Master Inventory
+        const inventory = await getInventoryFromSheet();
+        const item = inventory.find(i => i.name.toLowerCase().trim() === data.component.toLowerCase().trim());
+        const category = item?.category || '';
+        const details = ''; // We don't have separate details in our parse yet, but it's in the sheet
+        const location = '';
+        const totalValue = (data.unitPrice || 0) * data.qty;
+
+        // Find next empty row in A:F (Purchases)
+        const checkRows = await fetchSheetData(spreadsheetId, `'${projectName}'!B:B`); // Check Component col
+        let nextRow = 3;
+        for (let i = 2; i < checkRows.length; i++) {
+            if (checkRows[i][0]) nextRow = i + 2;
+        }
+        if (checkRows.length > 0 && checkRows[nextRow - 2]?.[0]) nextRow++;
+
+        await sheets.spreadsheets.values.update({
+            spreadsheetId,
+            range: `'${projectName}'!A${nextRow}:F${nextRow}`,
+            valueInputOption: 'USER_ENTERED',
+            requestBody: {
+                values: [[data.date, data.component, data.qty, data.receivedBy, data.invoiceNo, data.unitPrice || 0]]
+            }
+        });
+
+        // SYNC: Increment master inventory
+        await incrementInventoryQuantity(data.component, data.qty, data.unitPrice, data.date);
+
+        return true;
+    } catch (error) {
+        console.error("Error logging purchase:", error);
+        return false;
+    }
+}
+
+export async function logConsumption(projectName: string, data: {
+    date: string;
+    component: string;
+    qty: number;
+    engineer: string;
+}): Promise<boolean> {
+    const spreadsheetId = process.env.PROJECTS_MASTER_SHEET_ID || process.env.GOOGLE_INVENTORY_SHEET_ID;
+    if (!spreadsheetId) return false;
+
+    try {
+        // Fetch metadata from Master Inventory
+        const inventory = await getInventoryFromSheet();
+        const item = inventory.find(i => i.name.toLowerCase().trim() === data.component.toLowerCase().trim());
+        const category = item?.category || '';
+        const details = '';
+        const location = '';
+
+        // Find next empty row in H:K (Consumption)
+        const checkRows = await fetchSheetData(spreadsheetId, `'${projectName}'!I:I`); // Check Component col
+        let nextRow = 3;
+        for (let i = 2; i < checkRows.length; i++) {
+            if (checkRows[i][0]) nextRow = i + 2;
+        }
+        if (checkRows.length > 0 && checkRows[nextRow - 2]?.[0]) nextRow++;
+
+        await sheets.spreadsheets.values.update({
+            spreadsheetId,
+            range: `'${projectName}'!H${nextRow}:K${nextRow}`,
+            valueInputOption: 'USER_ENTERED',
+            requestBody: {
+                values: [[data.date, data.component, data.qty, data.engineer]]
+            }
+        });
+
+        // SYNC: Decrement master inventory
+        await incrementInventoryQuantity(data.component, -data.qty);
+
+        return true;
+    } catch (error) {
+        console.error("Error logging consumption:", error);
+        return false;
+    }
+}
+
+export async function getProjectLogs(projectName: string) {
+    const spreadsheetId = process.env.PROJECTS_MASTER_SHEET_ID || process.env.GOOGLE_INVENTORY_SHEET_ID;
+    if (!spreadsheetId) return null;
+
+    try {
+        // Range A3:N1000 to cover Purchases (A-F), Consumption (H-K), and Requirements (M-N)
+        const response = await sheets.spreadsheets.values.get({
+            spreadsheetId,
+            range: `'${projectName}'!A3:N1000`,
+        });
+
+        const rows = response.data.values || [];
+
+        const purchases = rows.map(r => ({
+            date: r[0] || '',
+            component: r[1] || '',
+            qty: parseNumber(r[2]),
+            receivedBy: r[3] || '',
+            invoiceNo: r[4] || '',
+            unitPrice: parseNumber(r[5])
+        })).filter(p => p.component);
+
+        const consumptions = rows.map(r => ({
+            date: r[7] || '',
+            component: r[8] || '',
+            qty: parseNumber(r[9]),
+            engineer: r[10] || ''
+        })).filter(c => c.component);
+
+        const requirements = rows.map(r => ({
+            name: r[12] || '',
+            expectedQty: parseNumber(r[13])
+        })).filter(req => req.name);
+
+        return { purchases, consumptions, requirements };
+    } catch (error) {
+        console.error("Error fetching project logs:", error);
+        return null;
     }
 }

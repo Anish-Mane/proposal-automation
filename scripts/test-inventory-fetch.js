@@ -36,20 +36,20 @@ async function test() {
         // Logic match with src/lib/google-sheets.ts
         for (let i = 1; i < rows.length; i++) {
             const row = rows[i];
-            const name = row[0] ? String(row[0]).trim() : '';
+            const name = row[1] ? String(row[1]).trim() : ''; // Col B
             if (!name) continue;
 
-            const rawQty = row[3]; // Col D
+            const rawQty = row[4]; // Col E
             const isHeader = !rawQty || String(rawQty).trim() === '';
+            const rowCat = row[0] ? String(row[0]).trim() : '';
 
-            if (isHeader) {
-                currentCategory = name;
+            if (isHeader && rowCat) {
+                currentCategory = rowCat;
                 categories++;
-                // console.log(`Category: ${name}`);
             } else {
                 items++;
                 if (items <= 5) {
-                    console.log(`Item: ${name} | Qty: ${rawQty} | Cat: ${currentCategory}`);
+                    console.log(`Item: ${name} | Qty: ${rawQty} | Cat: ${rowCat || currentCategory}`);
                 }
             }
         }

@@ -8,8 +8,8 @@ const outfit = Outfit({ subsets: ["latin"], variable: "--font-outfit" });
 const noto = Noto_Sans({ subsets: ["latin"], variable: "--font-noto", weight: ['400', '700', '900'] });
 
 export const metadata: Metadata = {
-  title: "DroneOps - Proposal & Inventory",
-  description: "Advanced Proposal Automation for Drone Manufacturing",
+  title: "Indlabs - Proposal & Inventory",
+  description: "Advanced Proposal Automation System",
 };
 
 export default function RootLayout({

@@ -18,9 +18,10 @@ interface ExtendedItem extends EstimateItem {
 
 interface InventoryTableProps {
     items: ExtendedItem[];
+    showStockUpdate?: boolean;
 }
 
-export default function InventoryTable({ items }: InventoryTableProps) {
+export default function InventoryTable({ items, showStockUpdate = true }: InventoryTableProps) {
     const router = useRouter();
     const [filter, setFilter] = useState('');
     const [stockUpdates, setStockUpdates] = useState<Record<string, number>>({});
@@ -86,51 +87,72 @@ export default function InventoryTable({ items }: InventoryTableProps) {
     );
 
     return (
-        <div className="space-y-4">
+        <div className="space-y-6">
             <div className="flex justify-between items-center gap-4">
-                <Input
-                    placeholder="Filter by name or category..."
-                    className="max-w-xs"
-                    value={filter}
-                    onChange={(e) => setFilter(e.target.value)}
-                />
+                <div className="relative max-w-sm w-full group">
+                    <div className="absolute inset-y-0 left-3 flex items-center pointer-events-none">
+                        <span className="text-zinc-500 group-focus-within:text-indigo-400 transition-colors">🔍</span>
+                    </div>
+                    <Input
+                        placeholder="Search components or categories..."
+                        className="pl-10 bg-zinc-900/50 border-zinc-800 focus:border-indigo-500/50 focus:ring-indigo-500/20 rounded-xl"
+                        value={filter}
+                        onChange={(e) => setFilter(e.target.value)}
+                    />
+                </div>
             </div>
 
-            <div className="rounded-md border">
+            <div className="rounded-xl border border-zinc-800 overflow-hidden bg-zinc-950/20">
                 <Table>
-                    <TableHeader>
-                        <TableRow>
-                            <TableHead className="w-[300px]">Item Name</TableHead>
-                            <TableHead>Category</TableHead>
-                            <TableHead>Office Stock</TableHead>
+                    <TableHeader className="bg-zinc-900/40">
+                        <TableRow className="hover:bg-transparent border-zinc-800">
+                            <TableHead className="w-[400px] text-muted-foreground font-display font-bold uppercase text-[10px] tracking-widest pl-6">Item Name</TableHead>
+                            <TableHead className="text-muted-foreground font-display font-bold uppercase text-[10px] tracking-widest">Category</TableHead>
+                            <TableHead className="text-muted-foreground font-display font-bold uppercase text-[10px] tracking-widest text-right pr-6">Office Stock</TableHead>
                         </TableRow>
                     </TableHeader>
                     <TableBody>
-                        {filteredItems.map((item, idx) => {
-                            const stock = stockUpdates[item.name] ?? item.officeStock ?? 0;
+                        {filteredItems.length === 0 ? (
+                            <TableRow>
+                                <TableCell colSpan={3} className="h-32 text-center text-muted-foreground italic">
+                                    No items match your search.
+                                </TableCell>
+                            </TableRow>
+                        ) : (
+                            filteredItems.map((item, idx) => {
+                                const stock = stockUpdates[item.name] ?? item.officeStock ?? 0;
 
-                            return (
-                                <TableRow key={idx}>
-                                    <TableCell className="font-medium max-w-[300px] truncate" title={item.name}>
-                                        {item.name}
-                                    </TableCell>
-                                    <TableCell>
-                                        <Badge variant="secondary">{item.category || 'General'}</Badge>
-                                    </TableCell>
-                                    <TableCell>
-                                        <div className="flex items-center gap-2">
-                                            <Input
-                                                type="number"
-                                                className="w-20 h-8"
-                                                value={stock}
-                                                onChange={(e) => handleStockUpdate(item.name, e.target.value, item.category || 'General')}
-                                            />
-                                            {item.isAsset && <span className="text-xs text-muted-foreground">(Asset)</span>}
-                                        </div>
-                                    </TableCell>
-                                </TableRow>
-                            );
-                        })}
+                                return (
+                                    <TableRow key={idx} className="border-zinc-800/50 hover:bg-white/5 transition-colors group">
+                                        <TableCell className="font-medium max-w-[400px] truncate pl-6 text-zinc-100 group-hover:text-white" title={item.name}>
+                                            <div className="flex flex-col">
+                                                <span>{item.name}</span>
+                                                {item.isAsset && <span className="text-[10px] text-indigo-400/70 font-bold uppercase tracking-tighter mt-0.5">Corporate Asset</span>}
+                                            </div>
+                                        </TableCell>
+                                        <TableCell>
+                                            <Badge variant="secondary" className="bg-zinc-900/50 border-zinc-800 text-zinc-400 text-[10px] uppercase font-bold tracking-wider">
+                                                {item.category || 'General'}
+                                            </Badge>
+                                        </TableCell>
+                                        <TableCell className="text-right pr-6">
+                                            <div className="flex items-center justify-end gap-3">
+                                                {showStockUpdate ? (
+                                                    <Input
+                                                        type="number"
+                                                        className="w-24 h-9 bg-zinc-900/30 border-zinc-800 focus:border-indigo-500/50 text-right font-mono text-indigo-400 rounded-lg"
+                                                        value={stock}
+                                                        onChange={(e) => handleStockUpdate(item.name, e.target.value, item.category || 'General')}
+                                                    />
+                                                ) : (
+                                                    <span className="font-mono text-xl font-bold text-indigo-400 px-2">{stock}</span>
+                                                )}
+                                            </div>
+                                        </TableCell>
+                                    </TableRow>
+                                );
+                            })
+                        )}
                     </TableBody>
                 </Table>
             </div>

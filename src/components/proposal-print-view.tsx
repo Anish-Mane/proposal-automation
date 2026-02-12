@@ -51,16 +51,8 @@ export const ProposalPrintView = React.forwardRef<HTMLDivElement, ProposalPrintV
                         -webkit-print-color-adjust: exact !important;
                         print-color-adjust: exact !important;
                     }
-                    .print-footer {
-                        position: fixed;
-                        bottom: 0;
-                        left: 0;
-                        width: 210mm;
-                        height: 40mm;
-                        z-index: 50;
-                        background: white;
-                    }
                     .print-content {
+                        margin-top: 65mm;
                         margin-bottom: 40mm;
                     }
                     .page-break {
@@ -81,23 +73,22 @@ export const ProposalPrintView = React.forwardRef<HTMLDivElement, ProposalPrintV
 
             <div ref={ref} className="proposal-container font-noto text-[11pt] flex flex-col shadow-2xl print:shadow-none bg-white relative w-[210mm] min-h-[297mm]">
 
-                {/* First Page branding - Only visible on first 297mm */}
+                {/* Page 1 Background (First 297mm) */}
                 <div className="absolute top-0 left-0 w-[210mm] h-[297mm] pointer-events-none z-0" style={{
-                    backgroundImage: 'url("/Letterhead.png")',
+                    backgroundImage: 'url("/template_page1.jpeg")',
                     backgroundSize: '100% 100%',
                     backgroundRepeat: 'no-repeat'
                 }} />
 
-                {/* Repeating Footer for subsequent pages (or all pages if preferred, carefully aligned) */}
-                <div className="print-footer hidden print:block pointer-events-none pr-footer-bg" style={{
-                    backgroundImage: 'url("/Letterhead.png")',
-                    backgroundPosition: 'bottom',
-                    backgroundSize: '210mm 297mm',
+                {/* Repeating Page 2+ Background (Fixed for all pages, covered by Page 1 bg on the first page) */}
+                <div className="print-bg-repeating hidden print:block fixed top-0 left-0 w-[210mm] h-[297mm] pointer-events-none z-[-1]" style={{
+                    backgroundImage: 'url("/template_page2.jpeg")',
+                    backgroundSize: '100% 100%',
                     backgroundRepeat: 'no-repeat'
                 }} />
 
-                {/* Main Content Area */}
-                <div className="print-content relative z-10 px-[28mm] pt-[72mm] pb-[40mm] flex flex-col flex-grow">
+                {/* Main Content Area - Padding adjusted for template boundaries */}
+                <div className="print-content relative z-10 px-[25mm] pt-[65mm] pb-[40mm] flex flex-col flex-grow">
 
                     {/* Header Meta */}
                     <div className="flex justify-between items-end mb-12">
@@ -112,23 +103,23 @@ export const ProposalPrintView = React.forwardRef<HTMLDivElement, ProposalPrintV
                     </div>
 
                     <div className="space-y-10">
-                        {/* Project Title */}
+                        {/* Subject */}
                         <section className="break-inside-avoid">
-                            <div style={{ ...textHeader, fontSize: '10pt', textTransform: 'uppercase', borderBottom: '2px solid #000000', paddingBottom: '6px', marginBottom: '14px' }}>Project Selection</div>
+                            <div style={{ ...textHeader, fontSize: '10pt', textTransform: 'uppercase', borderBottom: '2px solid #000000', paddingBottom: '6px', marginBottom: '14px' }}>Subject</div>
                             <div style={{ ...textBase, fontSize: '20pt', fontWeight: 800 }}>{proposalTitle || 'Custom Solution Development'}</div>
                         </section>
 
                         {/* Overview */}
                         <section className="break-inside-avoid">
-                            <div style={{ ...textHeader, fontSize: '9pt', textTransform: 'uppercase', marginBottom: '8px' }}>Project Overview</div>
+                            <div style={{ ...textHeader, fontSize: '9pt', textTransform: 'uppercase', marginBottom: '8px' }}>Introduction / Overview</div>
                             <div style={{ ...textBase, whiteSpace: 'pre-wrap', lineHeight: 1.5, fontSize: '10pt' }}>
                                 {overview || 'N/A'}
                             </div>
                         </section>
 
-                        {/* Technical Scope */}
+                        {/* Technical Specifications */}
                         <section>
-                            <div style={{ ...textHeader, fontSize: '9pt', textTransform: 'uppercase', marginBottom: '8px' }}>Technical Scope</div>
+                            <div style={{ ...textHeader, fontSize: '9pt', textTransform: 'uppercase', marginBottom: '8px' }}>Technical Specifications</div>
                             <div style={{ ...textBase, whiteSpace: 'pre-wrap', lineHeight: 1.5, fontSize: '10pt', marginBottom: '1rem' }}>
                                 {proposalDescription || 'N/A'}
                             </div>
@@ -158,19 +149,19 @@ export const ProposalPrintView = React.forwardRef<HTMLDivElement, ProposalPrintV
                             )}
                         </section>
 
-                        {/* Kit Includes */}
+                        {/* Deliverables */}
                         {kitIncludes && (
                             <section>
-                                <div style={{ ...textHeader, fontSize: '10pt', textTransform: 'uppercase', borderBottom: '1px solid #000000', paddingBottom: '4px', marginBottom: '10px' }}>Kit Includes</div>
+                                <div style={{ ...textHeader, fontSize: '10pt', textTransform: 'uppercase', borderBottom: '1px solid #000000', paddingBottom: '4px', marginBottom: '10px' }}>Deliverables</div>
                                 <div style={{ ...textBase, whiteSpace: 'pre-wrap', lineHeight: 1.5, fontSize: '10pt', paddingLeft: '1rem', borderLeft: '4px solid #000000' }}>
                                     {kitIncludes}
                                 </div>
                             </section>
                         )}
 
-                        {/* Commercials */}
+                        {/* Commercial Proposal */}
                         <section className="break-inside-avoid">
-                            <div style={{ ...textHeader, fontSize: '10pt', textTransform: 'uppercase', marginBottom: '10px' }}>Total Commercials</div>
+                            <div style={{ ...textHeader, fontSize: '10pt', textTransform: 'uppercase', marginBottom: '10px' }}>Commercial Proposal</div>
                             <div className="border border-black rounded-xl p-6 text-black">
                                 <div className="flex justify-between items-center mb-4 pb-4 border-b border-black/10">
                                     <div>
@@ -205,12 +196,12 @@ export const ProposalPrintView = React.forwardRef<HTMLDivElement, ProposalPrintV
                             <div style={{ ...textMuted, fontSize: '8pt', marginTop: '10px', fontStyle: 'italic' }}>* All prices mentioned in INR.</div>
                         </section>
 
-                        {/* Footer Details - Stacked layout */}
+                        {/* Terms & Conditions */}
                         <div className="pt-10 border-t border-black break-inside-avoid space-y-8">
                             <div>
-                                <div style={{ ...textHeader, fontSize: '9pt', textTransform: 'uppercase', marginBottom: '8px' }}>Timeline & Payment</div>
+                                <div style={{ ...textHeader, fontSize: '9pt', textTransform: 'uppercase', marginBottom: '8px' }}>Terms & Conditions</div>
                                 <div style={{ ...textBase, fontSize: '9pt' }} className="space-y-3">
-                                    <div><span className="font-bold opacity-60 uppercase text-[8pt] mr-3 px-2 py-0.5 bg-gray-100 rounded">Delivery</span> {deliveryTimeline}</div>
+                                    <div><span className="font-bold opacity-60 uppercase text-[8pt] mr-3 px-2 py-0.5 bg-gray-100 rounded">Delivery Timeline</span> {deliveryTimeline}</div>
                                     <div className="whitespace-pre-wrap leading-relaxed">{paymentTerms}</div>
                                 </div>
                             </div>

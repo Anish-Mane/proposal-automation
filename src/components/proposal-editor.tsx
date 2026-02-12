@@ -7,7 +7,8 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 import { Table, TableHeader, TableRow, TableHead, TableBody, TableCell } from '@/components/ui/table';
-import { Plus, Trash2, Calculator, Check, ChevronsUpDown, Printer, AlertTriangle } from 'lucide-react';
+import { Plus, Trash2, Calculator, Check, ChevronsUpDown, Printer, AlertTriangle, ShoppingCart } from 'lucide-react';
+import { useRouter } from 'next/navigation';
 import { Badge } from '@/components/ui/badge';
 import { ProposalPrintView } from './proposal-print-view';
 import {
@@ -28,7 +29,7 @@ import { cn } from "@/lib/utils"
 
 interface ProposalEditorProps {
     initialEstimates: EstimateSheet[];
-    masterInventory?: EstimateItem[];
+    masterInventory?: (EstimateItem & { officeStock?: number })[];
 }
 
 export default function ProposalEditor({ initialEstimates, masterInventory = [] }: ProposalEditorProps) {
@@ -58,10 +59,43 @@ export default function ProposalEditor({ initialEstimates, masterInventory = [] 
     // Command Palette State
     const [openCombobox, setOpenCombobox] = useState(false);
 
+    const router = useRouter();
+
+    const handleProcurementRedirect = () => {
+        // Transform current items to ProcurementItem format
+        const procurementItems = items.map(item => {
+            const stockItem = masterInventory.find(inv => inv.name.toLowerCase() === item.name.toLowerCase());
+            const inStock = stockItem?.officeStock ?? 0;
+            const toOrder = Math.max(0, item.quantity - inStock);
+
+            return {
+                name: item.name,
+                category: item.category,
+                totalRequired: item.quantity,
+                inStock: inStock,
+                toOrder: toOrder,
+                unitPrice: item.unitPrice,
+                estimatedCost: toOrder * item.unitPrice,
+                link: item.link,
+                specs: item.specs
+            };
+        });
+
+        // Save to localStorage
+        localStorage.setItem('proposal_procurement_items', JSON.stringify(procurementItems));
+        localStorage.setItem('proposal_procurement_title', proposalTitle || 'Unfinished Proposal');
+
+        // Redirect
+        router.push('/procurement?source=proposal');
+    };
+
     // Print State
     const printRef = useRef<HTMLDivElement>(null);
     const handlePrint = useReactToPrint({
         contentRef: printRef,
+        onAfterPrint: () => {
+            handleProcurementRedirect();
+        }
     });
 
     useEffect(() => {
@@ -162,35 +196,20 @@ export default function ProposalEditor({ initialEstimates, masterInventory = [] 
         <div className="space-y-8 animate-in fade-in duration-500">
             {/* Hidden Print View */}
             <div className="hidden print:block">
-                <ProposalPrintView
-                    ref={printRef}
-                    clientName={clientName}
-                    proposalTitle={proposalTitle}
-                    proposalDescription={proposalDescription}
-                    totalPrice={grandTotal}
-                    costWithMargin={costWithMargin}
-                    shippingCost={shippingCost}
-                    taxRate={taxRate}
-                    taxAmount={taxAmount}
-                    specsTable={specsTable}
-                    overview={overview}
-                    kitIncludes={kitIncludes}
-                    exclusions={exclusions}
-                    deliveryTimeline={deliveryTimeline}
-                    paymentTerms={paymentTerms}
-                    bankDetails={bankDetails}
-                />
+                {/* ... */}
             </div>
 
             <div className="flex justify-between items-center">
                 <h1 className="text-2xl font-bold">Create Proposal</h1>
-                <Button
-                    onClick={handlePrint}
-                    className="bg-indigo-600 hover:bg-indigo-500 text-white min-w-[200px]"
-                >
-                    <Printer className="w-4 h-4 mr-2" />
-                    Generate PDF
-                </Button>
+                <div className="flex gap-4">
+                    <Button
+                        onClick={handlePrint}
+                        className="bg-indigo-600 hover:bg-indigo-500 text-white min-w-[200px]"
+                    >
+                        <Printer className="w-4 h-4 mr-2" />
+                        Generate PDF & Procure
+                    </Button>
+                </div>
             </div>
 
             <Tabs defaultValue="edit" className="w-full">
@@ -229,7 +248,7 @@ export default function ProposalEditor({ initialEstimates, masterInventory = [] 
                                     />
                                 </div>
                                 <div className="space-y-2">
-                                    <label className="text-sm font-medium text-muted-foreground">Proposal Title / Subject</label>
+                                    <label className="text-sm font-medium text-muted-foreground">Subject</label>
                                     <Input
                                         placeholder="e.g. Custom Drone Solution"
                                         value={proposalTitle}
@@ -249,10 +268,10 @@ export default function ProposalEditor({ initialEstimates, masterInventory = [] 
                                     />
                                 </div>
                                 <div className="space-y-2">
-                                    <label className="text-sm font-medium text-muted-foreground">Scope of Work</label>
+                                    <label className="text-sm font-medium text-muted-foreground">Introduction / Overview</label>
                                     <textarea
                                         className="flex min-h-[80px] w-full rounded-md border border-white/5 bg-zinc-950/50 px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
-                                        placeholder="Describe the deliverable..."
+                                        placeholder="Describe the technical scope and details..."
                                         value={proposalDescription}
                                         onChange={e => setProposalDescription(e.target.value)}
                                     />
@@ -260,7 +279,7 @@ export default function ProposalEditor({ initialEstimates, masterInventory = [] 
 
                                 <div className="space-y-4 pt-4 border-t border-white/5">
                                     <div className="flex justify-between items-center">
-                                        <label className="text-sm font-medium text-muted-foreground">Specifications Table</label>
+                                        <label className="text-sm font-medium text-muted-foreground">Technical Specifications Table</label>
                                         <div className="flex gap-2">
                                             <Button variant="outline" size="sm" onClick={addSpecsRow}>+ Row</Button>
                                             <Button variant="outline" size="sm" onClick={addSpecsCol}>+ Col</Button>
@@ -309,7 +328,7 @@ export default function ProposalEditor({ initialEstimates, masterInventory = [] 
                                     </div>
                                 </div>
                                 <div className="space-y-2">
-                                    <label className="text-sm font-medium text-muted-foreground">Kit Includes</label>
+                                    <label className="text-sm font-medium text-muted-foreground">Deliverables (Kit Includes)</label>
                                     <textarea
                                         className="flex min-h-[80px] w-full rounded-md border border-white/5 bg-zinc-950/50 px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
                                         placeholder="- Item 1&#10;- Item 2"
@@ -338,11 +357,12 @@ export default function ProposalEditor({ initialEstimates, masterInventory = [] 
                                 </div>
 
                                 <div className="space-y-2">
-                                    <label className="text-sm font-medium text-muted-foreground">Payment Terms</label>
+                                    <label className="text-sm font-medium text-muted-foreground">Terms & Conditions (Payment & Timeline)</label>
                                     <textarea
                                         className="flex min-h-[80px] w-full rounded-md border border-white/5 bg-zinc-950/50 px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
                                         value={paymentTerms}
                                         onChange={e => setPaymentTerms(e.target.value)}
+                                        placeholder="e.g. 50% Advance..."
                                     />
                                 </div>
                             </CardContent>
@@ -498,7 +518,6 @@ export default function ProposalEditor({ initialEstimates, masterInventory = [] 
                                                     />
                                                     {(() => {
                                                         const stockItem = masterInventory.find(inv => inv.name.toLowerCase() === item.name.toLowerCase());
-                                                        // @ts-ignore
                                                         const currentStock = stockItem?.officeStock ?? 0;
                                                         const isLow = currentStock < item.quantity;
                                                         if (stockItem) {

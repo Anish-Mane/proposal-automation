@@ -54,7 +54,7 @@ export async function getProcurementData(): Promise<ProcurementSummary> {
                 } else {
                     requirementsMap.set(key, {
                         totalRequired: item.quantity,
-                        category: item.category,
+                        category: item.category || 'General',
                         unitPrice: item.unitPrice,
                         link: item.link,
                         specs: item.specs

@@ -16,29 +16,34 @@ export default async function InventoryPage() {
     }
 
     return (
-        <div className="p-8 space-y-8">
+        <div className="p-8 md:p-12 space-y-12">
             <div className="flex justify-between items-center">
-                <div>
-                    <h1 className="text-3xl font-bold tracking-tight">Master Inventory</h1>
-                    <p className="text-muted-foreground mt-1">Combined view of estimation sheets and office stock.</p>
+                <div className="space-y-1">
+                    <h1 className="text-4xl font-display font-bold tracking-tight text-white">Master Inventory</h1>
+                    <p className="text-muted-foreground mt-1 text-lg">Combined view of estimation sheets and office stock.</p>
                 </div>
                 <div className="flex items-center gap-4">
                     <form action={handleSync}>
-                        <Button variant="outline" className="gap-2">
+                        <Button variant="outline" className="gap-2 border-zinc-700 hover:bg-zinc-800 text-zinc-300">
                             <RefreshCw className="w-4 h-4" />
                             Sync
                         </Button>
                     </form>
-                    <Badge variant="outline" className="text-lg py-1 px-4">{inventory.length} Unique Items</Badge>
+                    <Badge variant="secondary" className="bg-indigo-500/10 text-indigo-400 border-indigo-500/30 text-base py-1.5 px-6 font-display font-bold uppercase tracking-wider">
+                        {inventory.length} Unique Items
+                    </Badge>
                 </div>
             </div>
 
-            <Card>
-                <CardHeader>
-                    <CardTitle>All Items</CardTitle>
+            <Card className="glass-card">
+                <CardHeader className="border-b border-zinc-800/50 bg-zinc-900/20">
+                    <CardTitle className="text-xl font-display font-semibold text-white">All Items</CardTitle>
                 </CardHeader>
-                <CardContent>
-                    <InventoryTable items={inventory} />
+                <CardContent className="pt-6">
+                    <InventoryTable
+                        items={inventory.filter(item => !item.isAsset && item.category !== 'Tools')}
+                        showStockUpdate={false}
+                    />
                 </CardContent>
             </Card>
         </div>
