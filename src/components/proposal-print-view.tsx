@@ -1,21 +1,27 @@
-
 import React from 'react';
 import { EstimateItem } from '@/types';
 
-export interface ProposalPrintViewProps {
-    clientName: string;
-    proposalTitle: string;
-    proposalDescription: string;
-    items?: EstimateItem[];
-    totalPrice: number;
-    // New Fields
-    overview: string;
-    kitIncludes: string;
-    exclusions: string;
-    deliveryTimeline: string;
-    paymentTerms: string;
-    bankDetails: string;
+interface ProposalPrintViewProps {
+    clientName?: string;
+    proposalTitle?: string;
+    proposalDescription?: string;
+    totalPrice?: number;
     specsTable?: string[][];
+    showSpecsTable?: boolean;
+    overview?: string;
+    kitIncludes?: string;
+    exclusions?: string;
+    deliveryTimeline?: string;
+    paymentTerms?: string;
+    bankDetails?: string;
+    activity?: string;
+    objective?: string;
+    scopeOfWork?: string;
+    kitItems?: EstimateItem[];
+
+    // Pricing
+    productName?: string;
+    productCost?: number;
     taxRate?: number;
     shippingCost?: number;
     costWithMargin?: number;
@@ -24,199 +30,343 @@ export interface ProposalPrintViewProps {
 
 export const ProposalPrintView = React.forwardRef<HTMLDivElement, ProposalPrintViewProps>((props, ref) => {
     const {
-        clientName, proposalTitle, proposalDescription, totalPrice,
-        overview, kitIncludes, exclusions, deliveryTimeline, paymentTerms, bankDetails,
-        specsTable, taxRate, shippingCost, costWithMargin, taxAmount
+        clientName, proposalTitle, totalPrice,
+        activity, objective, scopeOfWork,
+        deliveryTimeline, paymentTerms,
+        specsTable, showSpecsTable = true, kitItems = [],
+        productName, productCost, taxRate, shippingCost, costWithMargin, taxAmount
     } = props;
 
     const date = new Date().toLocaleDateString('en-GB', {
         day: 'numeric', month: 'long', year: 'numeric'
     });
 
-    // Simplified style objects for plain black text
-    const textBase = { color: '#000000' };
-    const textMuted = { color: '#000000', opacity: 0.7 }; // Using opacity for hierarchy while keeping color black
-    const textHeader = { color: '#000000', fontWeight: 900, letterSpacing: '0.1em' };
     return (
         <>
             <style dangerouslySetInnerHTML={{
                 __html: `
+                /* Screen preview - show A4 pages */
+                @media screen {
+                    .proposal-container {
+                        max-width: 210mm;
+                        margin: 0 auto;
+                        background: white;
+                        box-shadow: 0 0 10px rgba(0,0,0,0.1);
+                    }
+                    
+                    .print-content {
+                        min-height: auto;
+                    }
+                    
+                    /* Visual page break indicator for preview */
+                    .page-break-preview {
+                        height: 2px;
+                        background: linear-gradient(to right, transparent, #e5e7eb 20%, #e5e7eb 80%, transparent);
+                        margin: 20px 0;
+                        position: relative;
+                    }
+                    
+                    .page-break-preview::after {
+                        content: "Page Break";
+                        position: absolute;
+                        top: -10px;
+                        left: 50%;
+                        transform: translateX(-50%);
+                        background: white;
+                        padding: 0 10px;
+                        font-size: 10px;
+                        color: #9ca3af;
+                    }
+                }
+                
                 @media print {
                     @page {
+                        size: A4 portrait;
                         margin: 0;
-                        size: A4;
                     }
+                    
+                    /* Remove browser print headers/footers */
+                    html, body {
+                        margin: 0 !important;
+                        padding: 0 !important;
+                    }
+                    
+                    /* Page counter */
                     body {
-                        margin: 0;
+                        counter-reset: page;
                         -webkit-print-color-adjust: exact !important;
                         print-color-adjust: exact !important;
                     }
-                    .print-content {
-                        margin-top: 65mm;
-                        margin-bottom: 40mm;
+                    
+                    .proposal-container {
+                        box-shadow: none !important;
+                        width: 210mm !important;
+                        margin: 0 !important;
+                        padding: 0 !important;
                     }
+                    
+                    /* Header on every page */
+                    .print-header {
+                        position: fixed;
+                        top: 0;
+                        left: 0;
+                        right: 0;
+                        width: 210mm;
+                        height: 30mm;
+                        display: block !important;
+                        z-index: 1000;
+                        background: white;
+                        border: none;
+                        padding: 0;
+                        margin: 0;
+                    }
+                    
+                    .print-header img {
+                        width: 100%;
+                        height: 100%;
+                        object-fit: cover;
+                        object-position: top;
+                    }
+                    
+                    /* Footer with page numbers */
+                    .print-footer {
+                        position: fixed;
+                        bottom: 0;
+                        left: 0;
+                        right: 0;
+                        width: 210mm;
+                        height: 15mm;
+                        display: flex !important;
+                        align-items: center;
+                        justify-content: space-between;
+                        padding: 0 20mm;
+                        font-size: 8pt;
+                        color: #666;
+                        background: white;
+                        z-index: 9999;
+                        border: none;
+                    }
+                    
+                    .page-number-display::before {
+                        counter-increment: page;
+                        content: "Page " counter(page);
+                    }
+                    
+                    .print-content {
+                        margin-top: 40mm !important;
+                        margin-bottom: 20mm !important;
+                        padding: 0 20mm !important;
+                    }
+                    
+                    /* Page break controls */
                     .page-break {
                         page-break-before: always;
+                        break-before: always;
+                    }
+                    
+                    .page-break-preview {
+                        display: none !important;
+                    }
+                    
+                    .avoid-break {
+                        page-break-inside: avoid;
+                        break-inside: avoid;
+                    }
+                    
+                    .section-block {
+                        page-break-inside: avoid;
+                        orphans: 3;
+                        widows: 3;
+                    }
+                    
+                    h1, h2, h3, h4, h5, h6 {
+                        page-break-after: avoid;
+                    }
+                    
+                    .commercials-box {
+                        margin-top: 10mm;
+                    }
+                    
+                    /* Hide screen-only elements */
+                    .no-print {
+                        display: none;
+                    }
+
+                    table {
+                        border-collapse: collapse;
+                        width: 100%;
+                        margin: 1rem 0;
+                        font-family: var(--font-noto);
+                    }
+                    th, td {
+                        border: 1px solid #ddd;
+                        padding: 10px;
+                        text-align: left;
+                        color: #000 !important;
+                    }
+                    th {
+                        background-color: #f5f5f5;
+                        font-weight: bold;
                     }
                 }
-                table {
-                    border-collapse: collapse;
-                    width: 100%;
-                }
-                th, td {
-                    border: 1px solid #000;
-                    padding: 8px;
-                    text-align: left;
-                    color: #000 !important;
-                }
-            `}} />
+                `
+            }} />
 
-            <div ref={ref} className="proposal-container font-noto text-[11pt] flex flex-col shadow-2xl print:shadow-none bg-white relative w-[210mm] min-h-[297mm]">
+            <div ref={ref} className="proposal-container bg-white font-noto">
+                {/* Print Header - Fixed at top of every page during print */}
+                <div className="print-header hidden print:block">
+                    <img src="/Header.png" alt="Header" />
+                </div>
 
-                {/* Page 1 Background (First 297mm) */}
-                <div className="absolute top-0 left-0 w-[210mm] h-[297mm] pointer-events-none z-0" style={{
-                    backgroundImage: 'url("/template_page1.jpeg")',
-                    backgroundSize: '100% 100%',
-                    backgroundRepeat: 'no-repeat'
-                }} />
-
-                {/* Repeating Page 2+ Background (Fixed for all pages, covered by Page 1 bg on the first page) */}
-                <div className="print-bg-repeating hidden print:block fixed top-0 left-0 w-[210mm] h-[297mm] pointer-events-none z-[-1]" style={{
-                    backgroundImage: 'url("/template_page2.jpeg")',
-                    backgroundSize: '100% 100%',
-                    backgroundRepeat: 'no-repeat'
-                }} />
-
-                {/* Main Content Area - Padding adjusted for template boundaries */}
-                <div className="print-content relative z-10 px-[25mm] pt-[65mm] pb-[40mm] flex flex-col flex-grow">
-
-                    {/* Header Meta */}
-                    <div className="flex justify-between items-end mb-12">
-                        <div>
-                            <div style={{ ...textBase, fontSize: '32pt', fontWeight: 900, lineHeight: 1 }}>{clientName || 'Valued Client'}</div>
-                            <div style={{ ...textMuted, fontSize: '10pt', fontWeight: 700, marginTop: '10px', textTransform: 'uppercase' }}>Proposal For</div>
+                {/* Main Content */}
+                <div className="print-content">
+                    {/* Title Section */}
+                    <div className="mb-8">
+                        <h1 className="text-3xl font-bold text-black mb-2">{proposalTitle || 'Proposal'}</h1>
+                        <div className="text-lg text-black">
+                            <strong>Client:</strong> {clientName || 'Valued Client'}
                         </div>
-                        <div className="text-right pb-1">
-                            <div style={{ ...textBase, fontSize: '14pt', fontWeight: 800 }}>{date}</div>
-                            <div style={{ ...textMuted, fontSize: '9pt', fontWeight: 700, textTransform: 'uppercase' }}>Date of Issue</div>
+                        <div className="text-sm text-gray-600">
+                            <strong>Date:</strong> {date}
                         </div>
                     </div>
 
-                    <div className="space-y-10">
-                        {/* Subject */}
-                        <section className="break-inside-avoid">
-                            <div style={{ ...textHeader, fontSize: '10pt', textTransform: 'uppercase', borderBottom: '2px solid #000000', paddingBottom: '6px', marginBottom: '14px' }}>Subject</div>
-                            <div style={{ ...textBase, fontSize: '20pt', fontWeight: 800 }}>{proposalTitle || 'Custom Solution Development'}</div>
-                        </section>
+                    {/* Activity */}
+                    {activity && (
+                        <div className="mb-6 section-block">
+                            <div className="font-bold text-black mb-2">Activity:</div>
+                            <div className="text-black whitespace-pre-wrap">{activity}</div>
+                        </div>
+                    )}
 
-                        {/* Overview */}
-                        <section className="break-inside-avoid">
-                            <div style={{ ...textHeader, fontSize: '9pt', textTransform: 'uppercase', marginBottom: '8px' }}>Introduction / Overview</div>
-                            <div style={{ ...textBase, whiteSpace: 'pre-wrap', lineHeight: 1.5, fontSize: '10pt' }}>
-                                {overview || 'N/A'}
-                            </div>
-                        </section>
+                    {/* Objective */}
+                    {objective && (
+                        <div className="mb-6 section-block">
+                            <div className="font-bold text-black mb-2">Objective:</div>
+                            <div className="text-black whitespace-pre-wrap">{objective}</div>
+                        </div>
+                    )}
 
-                        {/* Technical Specifications */}
-                        <section>
-                            <div style={{ ...textHeader, fontSize: '9pt', textTransform: 'uppercase', marginBottom: '8px' }}>Technical Specifications</div>
-                            <div style={{ ...textBase, whiteSpace: 'pre-wrap', lineHeight: 1.5, fontSize: '10pt', marginBottom: '1rem' }}>
-                                {proposalDescription || 'N/A'}
-                            </div>
+                    {/* Scope of Work */}
+                    {scopeOfWork && (
+                        <div className="mb-6 section-block">
+                            <div className="font-bold text-black mb-2">Scope of Work:</div>
+                            <div className="text-black whitespace-pre-wrap">{scopeOfWork}</div>
+                        </div>
+                    )}
 
-                            {/* Specifications Table */}
-                            {specsTable && specsTable.length > 0 && (
-                                <div className="mt-4">
-                                    <table style={{ width: '100%', borderCollapse: 'collapse', border: '1px solid #000' }}>
-                                        <tbody>
-                                            {specsTable.map((row, rIdx) => (
-                                                <tr key={rIdx}>
-                                                    {row.map((cell, cIdx) => (
-                                                        <td key={cIdx} style={{
-                                                            border: '1px solid #000',
-                                                            padding: '8px',
-                                                            fontWeight: rIdx === 0 ? 'bold' : 'normal',
-                                                            backgroundColor: rIdx === 0 ? '#f0f0f0' : 'transparent'
-                                                        }}>
-                                                            {cell}
-                                                        </td>
-                                                    ))}
-                                                </tr>
+                    {/* Specifications Table */}
+                    {showSpecsTable && specsTable && specsTable.length > 0 && (
+                        <div className="mb-6 section-block">
+                            <div className="font-bold text-black mb-2">Specifications:</div>
+                            <table>
+                                <thead>
+                                    <tr>
+                                        {specsTable[0].map((header, idx) => (
+                                            <th key={idx}>{header}</th>
+                                        ))}
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {specsTable.slice(1).map((row, rIdx) => (
+                                        <tr key={rIdx}>
+                                            {row.map((cell, cIdx) => (
+                                                <td key={cIdx}>{cell}</td>
                                             ))}
-                                        </tbody>
-                                    </table>
+                                        </tr>
+                                    ))}
+                                </tbody>
+                            </table>
+                        </div>
+                    )}
+
+                    {/* Page break indicator for preview only */}
+                    <div className="page-break-preview print:hidden"></div>
+
+                    {/* Kit Includes */}
+                    {kitItems && kitItems.length > 0 && (
+                        <div className="mb-6 section-block">
+                            <div className="font-bold text-black mb-2">Kit Includes:</div>
+                            <ul className="list-none space-y-1">
+                                {kitItems.map((item, idx) => (
+                                    <li key={idx} className="flex justify-between items-center py-1 border-b border-gray-200">
+                                        <span className="text-gray-700">{item.name}</span>
+                                        <span className="text-gray-600">Qty: {item.quantity}</span>
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
+                    )}
+
+                    {/* Commercials */}
+                    <div className="mb-6 section-block commercials-box">
+                        <div className="font-bold text-black mb-4 text-xl">Commercial Proposal:</div>
+                        <div className="border-2 border-black p-6 rounded">
+                            <div className="flex justify-between items-center mb-4">
+                                <span className="font-bold text-black">Product:</span>
+                                <span className="text-black">{productName || proposalTitle}</span>
+                            </div>
+                            {costWithMargin !== undefined && (
+                                <div className="flex justify-between items-center mb-2">
+                                    <span className="text-black">Cost with Margin:</span>
+                                    <span className="text-black">₹{costWithMargin.toLocaleString()}</span>
                                 </div>
                             )}
-                        </section>
-
-                        {/* Deliverables */}
-                        {kitIncludes && (
-                            <section>
-                                <div style={{ ...textHeader, fontSize: '10pt', textTransform: 'uppercase', borderBottom: '1px solid #000000', paddingBottom: '4px', marginBottom: '10px' }}>Deliverables</div>
-                                <div style={{ ...textBase, whiteSpace: 'pre-wrap', lineHeight: 1.5, fontSize: '10pt', paddingLeft: '1rem', borderLeft: '4px solid #000000' }}>
-                                    {kitIncludes}
+                            {shippingCost !== undefined && shippingCost > 0 && (
+                                <div className="flex justify-between items-center mb-2">
+                                    <span className="text-black">Shipping:</span>
+                                    <span className="text-black">₹{shippingCost.toLocaleString()}</span>
                                 </div>
-                            </section>
-                        )}
-
-                        {/* Commercial Proposal */}
-                        <section className="break-inside-avoid">
-                            <div style={{ ...textHeader, fontSize: '10pt', textTransform: 'uppercase', marginBottom: '10px' }}>Commercial Proposal</div>
-                            <div className="border border-black rounded-xl p-6 text-black">
-                                <div className="flex justify-between items-center mb-4 pb-4 border-b border-black/10">
-                                    <div>
-                                        <div className="font-bold text-[9pt] uppercase tracking-widest mb-1 opacity-70">Configuration</div>
-                                        <div className="text-xl font-bold uppercase tracking-tight">{proposalTitle || 'Project Total'}</div>
-                                    </div>
-                                    <div className="text-right">
-                                        <div className="text-[9pt] opacity-70 font-bold uppercase">Cost</div>
-                                        <div className="text-xl font-bold">₹{costWithMargin?.toLocaleString()}</div>
-                                    </div>
+                            )}
+                            {taxRate !== undefined && taxAmount !== undefined && (
+                                <div className="flex justify-between items-center mb-2">
+                                    <span className="text-black">Tax ({taxRate}%):</span>
+                                    <span className="text-black">₹{taxAmount.toLocaleString()}</span>
                                 </div>
-                                <div className="space-y-1 text-[10pt]">
-                                    {shippingCost ? (
-                                        <div className="flex justify-between">
-                                            <span className="opacity-70">Shipping Cost:</span>
-                                            <span className="font-bold">₹{shippingCost.toLocaleString()}</span>
-                                        </div>
-                                    ) : null}
-                                    {taxAmount ? (
-                                        <div className="flex justify-between">
-                                            <span className="opacity-70">Tax ({taxRate}%):</span>
-                                            <span className="font-bold">₹{taxAmount.toLocaleString()}</span>
-                                        </div>
-                                    ) : null}
-                                    <div className="h-px bg-black my-2" />
-                                    <div className="flex justify-between items-center text-2xl font-black italic tracking-tighter">
-                                        <span>Grand Total:</span>
-                                        <span>₹{totalPrice.toLocaleString()}</span>
-                                    </div>
+                            )}
+                            <div className="border-t-2 border-black mt-4 pt-4">
+                                <div className="flex justify-between items-center">
+                                    <span className="font-bold text-black text-xl">Grand Total:</span>
+                                    <span className="font-bold text-black text-2xl">₹{totalPrice?.toLocaleString() || '0'}</span>
                                 </div>
                             </div>
-                            <div style={{ ...textMuted, fontSize: '8pt', marginTop: '10px', fontStyle: 'italic' }}>* All prices mentioned in INR.</div>
-                        </section>
+                        </div>
+                    </div>
 
-                        {/* Terms & Conditions */}
-                        <div className="pt-10 border-t border-black break-inside-avoid space-y-8">
-                            <div>
-                                <div style={{ ...textHeader, fontSize: '9pt', textTransform: 'uppercase', marginBottom: '8px' }}>Terms & Conditions</div>
-                                <div style={{ ...textBase, fontSize: '9pt' }} className="space-y-3">
-                                    <div><span className="font-bold opacity-60 uppercase text-[8pt] mr-3 px-2 py-0.5 bg-gray-100 rounded">Delivery Timeline</span> {deliveryTimeline}</div>
-                                    <div className="whitespace-pre-wrap leading-relaxed">{paymentTerms}</div>
-                                </div>
-                            </div>
-                            <div>
-                                <div style={{ ...textHeader, fontSize: '9pt', textTransform: 'uppercase', marginBottom: '8px' }}>Bank Remittance</div>
-                                <img src="/bank-details.png" alt="Bank Details" className="w-full" />
-                            </div>
+                    {/* Delivery Timeline */}
+                    {deliveryTimeline && (
+                        <div className="mb-6 section-block">
+                            <div className="font-bold text-black mb-2">Delivery Timeline:</div>
+                            <div className="text-black whitespace-pre-wrap">{deliveryTimeline}</div>
+                        </div>
+                    )}
+
+                    {/* Payment Terms */}
+                    {paymentTerms && (
+                        <div className="mb-6 section-block">
+                            <div className="font-bold text-black mb-2">Payment Terms:</div>
+                            <div className="text-black whitespace-pre-wrap">{paymentTerms}</div>
+                        </div>
+                    )}
+
+                    {/* Bank Details */}
+                    <div className="mb-6 section-block">
+                        <div className="font-bold text-black mb-2">Bank Details:</div>
+                        <div className="flex justify-center">
+                            <img src="/bank-details.png" alt="Bank Details" className="w-[600px] max-w-full" />
                         </div>
                     </div>
                 </div>
+
+                {/* Print Footer - Fixed at bottom of every page during print */}
+                <div className="print-footer hidden print:flex">
+                    <div className="text-gray-400 page-number-display"></div>
+                    <div className="text-gray-400">indronovationlabs.com</div>
+                </div>
             </div>
+
         </>
     );
 });
 
 ProposalPrintView.displayName = 'ProposalPrintView';
-
-
