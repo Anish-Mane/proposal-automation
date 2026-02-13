@@ -52,7 +52,50 @@ export async function createProject(name: string, requirements: any[] = []) {
 }
 
 export async function getProjectData(name: string) {
-    return await sheetLib.getProjectLogs(name);
+    // Try to find the project, checking for [COMPLETED] prefix if needed
+    let sheetName = name;
+    let isCompleted = false;
+
+    // We need to check if the sheet exists, or if it has the [COMPLETED] prefix
+    // Since getProjectLogs takes the sheet name, we'll let it handle the data fetching,
+    // but we need to know the *actual* sheet name to pass to it.
+
+    // Quick check: if the name passed *already* has the prefix, respect it (though unlikely from URL usually)
+    if (name.startsWith('[COMPLETED] ')) {
+        isCompleted = true;
+    } else {
+        // If we are looking for "Project A", it might be "[COMPLETED] Project A"
+        // We can try to fetch logs for "Project A". If that returns null, try "[COMPLETED] Project A".
+        // efficient enough for now?
+        // Or we can rely on a helper to find the real title.
+
+        // Let's rely on sheetLib to find the sheet or we can just try both.
+        // Actually, getProjectLogs relies on accessing the sheet by name. 
+        // If we want to support the URL /projects/ProjectName for a completed project, we need to try both.
+
+        // Check if "ProjectName" exists
+        // This is a bit expensive to check existence by fetching all sheets.
+        // Let's try to fetch logs for original name first.
+        const logs = await sheetLib.getProjectLogs(name);
+        if (logs) {
+            return { ...logs, isCompleted: false, actualSheetName: name };
+        }
+
+        // If not found, try completed name
+        const completedName = `[COMPLETED] ${name}`;
+        const completedLogs = await sheetLib.getProjectLogs(completedName);
+        if (completedLogs) {
+            return { ...completedLogs, isCompleted: true, actualSheetName: completedName };
+        }
+
+        return null;
+    }
+
+    const data = await sheetLib.getProjectLogs(sheetName);
+    if (data) {
+        return { ...data, isCompleted, actualSheetName: sheetName };
+    }
+    return null;
 }
 
 export async function addPurchase(projectName: string, formData: FormData) {

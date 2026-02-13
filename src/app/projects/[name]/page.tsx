@@ -18,5 +18,9 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
         return notFound();
     }
 
-    return <ProjectDashboard projectName={decodedName} initialData={data} />;
+    return <ProjectDashboard
+        projectName={decodedName}
+        initialData={data}
+        isCompleted={data.isCompleted}
+    />;
 }

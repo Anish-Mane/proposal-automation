@@ -22,41 +22,51 @@ export interface OfficeInventoryItem {
     link?: string;
 }
 
+import { unstable_cache } from 'next/cache';
+
 export async function getAllEstimates(): Promise<EstimateSheet[]> {
-    try {
-        // Fetch from Google Drive instead of local fs
-        const driveFiles = await listEstimateFiles();
-        const estimates: EstimateSheet[] = [];
-
-        for (const file of driveFiles) {
-            try {
-                const buffer = await fetchFileContent(file.id, file.mimeType);
-                if (buffer) {
-                    const estimate = await parseExcelEstimate(buffer, file.name);
-                    // Allow ID to be stable if possible (using file ID)
-                    estimate.id = file.id;
-                    estimates.push(estimate);
-                }
-            } catch (err) {
-                console.error(`Failed to parse Drive file ${file.name}:`, err);
-            }
-        }
-
-        const specsCache = await getSpecsCache();
-        estimates.forEach(est => {
-            est.items.forEach(item => {
-                if (item.link && specsCache[item.link]) {
-                    item.specs = specsCache[item.link];
-                }
-            });
-        });
-
-        return estimates;
-    } catch (error) {
-        console.error("Error reading estimates from Drive:", error);
-        return [];
-    }
+    return await getCachedEstimates();
 }
+
+const getCachedEstimates = unstable_cache(
+    async () => {
+        try {
+            // Fetch from Google Drive instead of local fs
+            const driveFiles = await listEstimateFiles();
+            const estimates: EstimateSheet[] = [];
+
+            for (const file of driveFiles) {
+                try {
+                    const buffer = await fetchFileContent(file.id, file.mimeType);
+                    if (buffer) {
+                        const estimate = await parseExcelEstimate(buffer, file.name);
+                        // Allow ID to be stable if possible (using file ID)
+                        estimate.id = file.id;
+                        estimates.push(estimate);
+                    }
+                } catch (err) {
+                    console.error(`Failed to parse Drive file ${file.name}:`, err);
+                }
+            }
+
+            const specsCache = await getSpecsCache();
+            estimates.forEach(est => {
+                est.items.forEach(item => {
+                    if (item.link && specsCache[item.link]) {
+                        item.specs = specsCache[item.link];
+                    }
+                });
+            });
+
+            return estimates;
+        } catch (error) {
+            console.error("Error reading estimates from Drive:", error);
+            return [];
+        }
+    },
+    ['all-estimates'],
+    { revalidate: 300, tags: ['estimates'] } // Cache for 5 minutes
+);
 
 export async function getSpecsCache(): Promise<Record<string, string>> {
     try {

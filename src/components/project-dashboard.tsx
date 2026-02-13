@@ -1,13 +1,11 @@
-'use client';
-
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useRef } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import { ShoppingCart, Hammer, History, Plus, Calendar, User, Hash, Box, ArrowLeft } from 'lucide-react';
+import { ShoppingCart, Hammer, History, Plus, Calendar, User, Hash, Box, ArrowLeft, CheckCircle2 } from 'lucide-react';
 import { addPurchase, addConsumption } from '@/app/projects/actions';
 import Link from 'next/link';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -21,11 +19,16 @@ interface ProjectDashboardProps {
         consumptions: any[];
         requirements: { name: string; expectedQty: number }[];
     };
+    isCompleted?: boolean;
 }
 
-export default function ProjectDashboard({ projectName, initialData }: ProjectDashboardProps) {
+export default function ProjectDashboard({ projectName, initialData, isCompleted = false }: ProjectDashboardProps) {
     const [isSubmitting, setIsSubmitting] = useState(false);
     const { toast } = useToast();
+
+    // Refs for forms to reset them
+    const purchaseFormRef = useRef<HTMLFormElement>(null);
+    const consumptionFormRef = useRef<HTMLFormElement>(null);
 
     // Formatter for currency
     const formatCurrency = (amount: number) => {
@@ -61,7 +64,27 @@ export default function ProjectDashboard({ projectName, initialData }: ProjectDa
     const [selectedPurchaseItem, setSelectedPurchaseItem] = useState('');
     const [selectedConsumptionItem, setSelectedConsumptionItem] = useState('');
 
-    const handleFormAction = async (action: any, formData: FormData) => {
+    // Auto-fill states
+    const [purchaseQty, setPurchaseQty] = useState<number>(1);
+
+    const handlePurchaseItemChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
+        const val = e.target.value;
+        setSelectedPurchaseItem(val);
+
+        // Auto-fill quantity if matches a requirement
+        const req = initialData.requirements.find(r => r.name === val);
+        if (req) {
+            // Check how many already purchased
+            const purchased = initialData.purchases.filter(p => p.component === val).reduce((sum, p) => sum + p.qty, 0);
+            const remaining = Math.max(1, req.expectedQty - purchased);
+            setPurchaseQty(remaining);
+        } else {
+            setPurchaseQty(1);
+        }
+    };
+
+    const handleFormAction = async (action: any, formData: FormData, formRef: React.RefObject<HTMLFormElement>) => {
+        if (isSubmitting) return; // double-check
         setIsSubmitting(true);
         try {
             // Handle custom item override
@@ -75,15 +98,21 @@ export default function ProjectDashboard({ projectName, initialData }: ProjectDa
                 formData.set('component', customConsumption as string);
             }
 
-            await action(projectName, formData);
+            const success = await action(projectName, formData);
 
-            // Show success toast
-            const actionType = action === addPurchase ? 'Purchase' : 'Consumption';
-            toast(`${actionType} logged successfully!`, 'success');
+            if (success) {
+                // Show success toast
+                const actionType = action === addPurchase ? 'Purchase' : 'Consumption';
+                toast(`${actionType} logged successfully!`, 'success');
 
-            // Reset selects
-            setSelectedPurchaseItem('');
-            setSelectedConsumptionItem('');
+                // Reset selects and form
+                setSelectedPurchaseItem('');
+                setSelectedConsumptionItem('');
+                setPurchaseQty(1);
+                formRef.current?.reset();
+            } else {
+                toast('Failed to log action. Please try again.', 'error');
+            }
         } catch (error) {
             toast('Failed to log action. Please try again.', 'error');
         } finally {
@@ -106,9 +135,16 @@ export default function ProjectDashboard({ projectName, initialData }: ProjectDa
                 </div>
                 <div className="flex justify-between items-start">
                     <div className="space-y-1">
-                        <h1 className="text-4xl font-display font-bold tracking-tight text-white flex items-center gap-3">
-                            {projectName}
-                        </h1>
+                        <div className="flex items-center gap-3">
+                            <h1 className="text-4xl font-display font-bold tracking-tight text-white flex items-center gap-3">
+                                {projectName}
+                            </h1>
+                            {isCompleted && (
+                                <Badge className="bg-emerald-500/20 text-emerald-400 border-emerald-500/50 uppercase tracking-widest px-3 py-1">
+                                    <CheckCircle2 className="w-4 h-4 mr-1.5" /> Completed
+                                </Badge>
+                            )}
+                        </div>
                         <p className="text-muted-foreground text-lg">
                             Tracking logs and real-time project inventory for <span className="text-indigo-400 font-semibold">{projectName}</span>.
                         </p>
@@ -156,9 +192,9 @@ export default function ProjectDashboard({ projectName, initialData }: ProjectDa
                 </Card>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
+            <div className={cn("grid gap-12", isCompleted ? "grid-cols-1" : "grid-cols-1 lg:grid-cols-3")}>
                 {/* Tables / History */}
-                <div className="lg:col-span-2 space-y-8">
+                <div className={cn("space-y-8", isCompleted ? "w-full" : "lg:col-span-2")}>
                     <Tabs defaultValue="stock" className="w-full">
                         <TabsList className="bg-zinc-950/50 border border-zinc-800 p-1 h-auto rounded-xl">
                             <TabsTrigger value="stock" className="gap-2 data-[state=active]:bg-indigo-600 data-[state=active]:text-white rounded-lg px-4 py-2 text-xs font-bold uppercase tracking-widest">Inventory</TabsTrigger>
@@ -284,130 +320,140 @@ export default function ProjectDashboard({ projectName, initialData }: ProjectDa
                     </Tabs>
                 </div>
 
-                {/* Forms Side */}
-                <div className="space-y-8">
-                    <Card className="glass-card border-emerald-500/20 shadow-emerald-500/5 overflow-hidden">
-                        <CardHeader className="bg-emerald-500/5 py-4">
-                            <CardTitle className="flex items-center gap-2 text-sm uppercase tracking-widest font-bold text-emerald-400">
-                                <Plus className="w-4 h-4" />
-                                Log Purchase
-                            </CardTitle>
-                        </CardHeader>
-                        <CardContent className="pt-6">
-                            <form action={(fd) => handleFormAction(addPurchase, fd)} className="space-y-4">
-                                <div className="space-y-1.5">
-                                    <Label className="text-[10px] uppercase tracking-widest font-bold text-zinc-500 pl-1">Date</Label>
-                                    <Input name="date" type="date" className="bg-zinc-950/50 border-zinc-800 focus:border-emerald-500/50" defaultValue={new Date().toISOString().split('T')[0]} />
-                                </div>
-                                <div className="space-y-1.5">
-                                    <Label className="text-[10px] uppercase tracking-widest font-bold text-zinc-500 pl-1">Component</Label>
-                                    <select
-                                        name="component"
-                                        required
-                                        value={selectedPurchaseItem}
-                                        onChange={(e) => setSelectedPurchaseItem(e.target.value)}
-                                        className="w-full bg-zinc-950/50 border border-zinc-800 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:ring-1 focus:ring-emerald-500/50 appearance-none flex-1"
-                                    >
-                                        <option value="">Select Component</option>
-                                        {initialData.requirements.map((req, i) => (
-                                            <option key={i} value={req.name}>{req.name} ({req.expectedQty} exp)</option>
-                                        ))}
-                                        <optgroup label="Custom / Other">
-                                            <option value="other">--- Custom Item (Type below) ---</option>
-                                        </optgroup>
-                                    </select>
-                                </div>
-
-                                {selectedPurchaseItem === 'other' && (
-                                    <div className="space-y-1.5 animate-in fade-in slide-in-from-top-1">
-                                        <Label className="text-[10px] uppercase tracking-widest font-bold text-zinc-500 pl-1">Custom Component Name</Label>
-                                        <Input name="customComponent" placeholder="Type name exactly as in Inventory" required className="bg-zinc-950/50 border-indigo-500/30" />
-                                    </div>
-                                )}
-
-                                <div className="grid grid-cols-2 gap-4">
-                                    <div className="space-y-1.5">
-                                        <Label className="text-[10px] uppercase tracking-widest font-bold text-zinc-500 pl-1">Quantity</Label>
-                                        <Input name="qty" type="number" defaultValue="1" required className="bg-zinc-950/50 border-zinc-800" />
-                                    </div>
-                                    <div className="space-y-1.5">
-                                        <Label className="text-[10px] uppercase tracking-widest font-bold text-zinc-500 pl-1">Unit Price (₹)</Label>
-                                        <Input name="unitPrice" type="number" placeholder="Cost per unit" className="bg-zinc-950/50 border-zinc-800" />
-                                    </div>
-                                </div>
-                                <div className="grid grid-cols-2 gap-4">
-                                    <div className="space-y-1.5">
-                                        <Label className="text-[10px] uppercase tracking-widest font-bold text-zinc-500 pl-1">Invoice #</Label>
-                                        <Input name="invoiceNo" placeholder="INV-001" className="bg-zinc-950/50 border-zinc-800" />
-                                    </div>
-                                    <div className="space-y-1.5">
-                                        <Label className="text-[10px] uppercase tracking-widest font-bold text-zinc-500 pl-1">Received By</Label>
-                                        <Input name="receivedBy" placeholder="Name" required className="bg-zinc-950/50 border-zinc-800" />
-                                    </div>
-                                </div>
-                                <Button type="submit" disabled={isSubmitting} className="w-full bg-emerald-600 hover:bg-emerald-500 shadow-lg shadow-emerald-500/10 font-display font-bold uppercase tracking-widest text-xs py-5">
+                {/* Forms Side - Hidden if Completed */}
+                {!isCompleted && (
+                    <div className="space-y-8 animate-in fade-in slide-in-from-right-4 duration-500">
+                        <Card className="glass-card border-emerald-500/20 shadow-emerald-500/5 overflow-hidden">
+                            <CardHeader className="bg-emerald-500/5 py-4">
+                                <CardTitle className="flex items-center gap-2 text-sm uppercase tracking-widest font-bold text-emerald-400">
+                                    <Plus className="w-4 h-4" />
                                     Log Purchase
-                                </Button>
-                            </form>
-                        </CardContent>
-                    </Card>
-
-                    <Card className="glass-card border-orange-500/20 shadow-orange-500/5 overflow-hidden">
-                        <CardHeader className="bg-orange-500/5 py-4">
-                            <CardTitle className="flex items-center gap-2 text-sm uppercase tracking-widest font-bold text-orange-400">
-                                <Hammer className="w-4 h-4" />
-                                Log Consumption
-                            </CardTitle>
-                        </CardHeader>
-                        <CardContent className="pt-6">
-                            <form action={(fd) => handleFormAction(addConsumption, fd)} className="space-y-4">
-                                <div className="space-y-1.5">
-                                    <Label className="text-[10px] uppercase tracking-widest font-bold text-zinc-500 pl-1">Date</Label>
-                                    <Input name="date" type="date" className="bg-zinc-950/50 border-zinc-800 focus:border-orange-500/50" defaultValue={new Date().toISOString().split('T')[0]} />
-                                </div>
-                                <div className="space-y-1.5">
-                                    <Label className="text-[10px] uppercase tracking-widest font-bold text-zinc-500 pl-1">Component</Label>
-                                    <select
-                                        name="component"
-                                        required
-                                        value={selectedConsumptionItem}
-                                        onChange={(e) => setSelectedConsumptionItem(e.target.value)}
-                                        className="w-full bg-zinc-950/50 border border-zinc-800 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:ring-1 focus:ring-orange-500/50 appearance-none flex-1"
-                                    >
-                                        <option value="">Select Component</option>
-                                        {stockMatrix.map((item, i) => (
-                                            <option key={i} value={item.name}>{item.name} (Stock: {item.current})</option>
-                                        ))}
-                                        <optgroup label="Custom / Other">
-                                            <option value="other">--- Custom Item (Type below) ---</option>
-                                        </optgroup>
-                                    </select>
-                                </div>
-
-                                {selectedConsumptionItem === 'other' && (
-                                    <div className="space-y-1.5 animate-in fade-in slide-in-from-top-1">
-                                        <Label className="text-[10px] uppercase tracking-widest font-bold text-zinc-500 pl-1">Custom Component Name</Label>
-                                        <Input name="customComponentConsumption" placeholder="Type name exactly as in Inventory" required className="bg-zinc-950/50 border-orange-500/30" />
-                                    </div>
-                                )}
-
-                                <div className="grid grid-cols-2 gap-4">
+                                </CardTitle>
+                            </CardHeader>
+                            <CardContent className="pt-6">
+                                <form ref={purchaseFormRef} action={(fd) => handleFormAction(addPurchase, fd, purchaseFormRef)} className="space-y-4">
                                     <div className="space-y-1.5">
-                                        <Label className="text-[10px] uppercase tracking-widest font-bold text-zinc-500 pl-1">Qty Consumed</Label>
-                                        <Input name="qty" type="number" defaultValue="1" required className="bg-zinc-950/50 border-zinc-800" />
+                                        <Label className="text-[10px] uppercase tracking-widest font-bold text-zinc-500 pl-1">Date</Label>
+                                        <Input name="date" type="date" className="bg-zinc-950/50 border-zinc-800 focus:border-emerald-500/50" defaultValue={new Date().toISOString().split('T')[0]} />
                                     </div>
                                     <div className="space-y-1.5">
-                                        <Label className="text-[10px] uppercase tracking-widest font-bold text-zinc-500 pl-1">Engineer</Label>
-                                        <Input name="engineer" placeholder="Name" required className="bg-zinc-950/50 border-zinc-800" />
+                                        <Label className="text-[10px] uppercase tracking-widest font-bold text-zinc-500 pl-1">Component</Label>
+                                        <select
+                                            name="component"
+                                            required
+                                            value={selectedPurchaseItem}
+                                            onChange={handlePurchaseItemChange}
+                                            className="w-full bg-zinc-950/50 border border-zinc-800 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:ring-1 focus:ring-emerald-500/50 appearance-none flex-1"
+                                        >
+                                            <option value="">Select Component</option>
+                                            {initialData.requirements.map((req, i) => (
+                                                <option key={i} value={req.name}>{req.name} ({req.expectedQty} exp)</option>
+                                            ))}
+                                            <optgroup label="Custom / Other">
+                                                <option value="other">--- Custom Item (Type below) ---</option>
+                                            </optgroup>
+                                        </select>
                                     </div>
-                                </div>
-                                <Button type="submit" disabled={isSubmitting} className="w-full bg-orange-600 hover:bg-orange-500 shadow-lg shadow-orange-500/10 font-display font-bold uppercase tracking-widest text-xs py-5">
+
+                                    {selectedPurchaseItem === 'other' && (
+                                        <div className="space-y-1.5 animate-in fade-in slide-in-from-top-1">
+                                            <Label className="text-[10px] uppercase tracking-widest font-bold text-zinc-500 pl-1">Custom Component Name</Label>
+                                            <Input name="customComponent" placeholder="Type name exactly as in Inventory" required className="bg-zinc-950/50 border-indigo-500/30" />
+                                        </div>
+                                    )}
+
+                                    <div className="grid grid-cols-2 gap-4">
+                                        <div className="space-y-1.5">
+                                            <Label className="text-[10px] uppercase tracking-widest font-bold text-zinc-500 pl-1">Quantity</Label>
+                                            <Input
+                                                name="qty"
+                                                type="number"
+                                                value={purchaseQty}
+                                                onChange={(e) => setPurchaseQty(Number(e.target.value))}
+                                                min="1"
+                                                required
+                                                className="bg-zinc-950/50 border-zinc-800"
+                                            />
+                                        </div>
+                                        <div className="space-y-1.5">
+                                            <Label className="text-[10px] uppercase tracking-widest font-bold text-zinc-500 pl-1">Unit Price (₹)</Label>
+                                            <Input name="unitPrice" type="number" placeholder="Cost per unit" className="bg-zinc-950/50 border-zinc-800" />
+                                        </div>
+                                    </div>
+                                    <div className="grid grid-cols-2 gap-4">
+                                        <div className="space-y-1.5">
+                                            <Label className="text-[10px] uppercase tracking-widest font-bold text-zinc-500 pl-1">Invoice #</Label>
+                                            <Input name="invoiceNo" placeholder="INV-001" className="bg-zinc-950/50 border-zinc-800" />
+                                        </div>
+                                        <div className="space-y-1.5">
+                                            <Label className="text-[10px] uppercase tracking-widest font-bold text-zinc-500 pl-1">Received By</Label>
+                                            <Input name="receivedBy" placeholder="Name" required className="bg-zinc-950/50 border-zinc-800" />
+                                        </div>
+                                    </div>
+                                    <Button type="submit" disabled={isSubmitting} className="w-full bg-emerald-600 hover:bg-emerald-500 shadow-lg shadow-emerald-500/10 font-display font-bold uppercase tracking-widest text-xs py-5">
+                                        {isSubmitting ? 'Processing...' : 'Log Purchase'}
+                                    </Button>
+                                </form>
+                            </CardContent>
+                        </Card>
+
+                        <Card className="glass-card border-orange-500/20 shadow-orange-500/5 overflow-hidden">
+                            <CardHeader className="bg-orange-500/5 py-4">
+                                <CardTitle className="flex items-center gap-2 text-sm uppercase tracking-widest font-bold text-orange-400">
+                                    <Hammer className="w-4 h-4" />
                                     Log Consumption
-                                </Button>
-                            </form>
-                        </CardContent>
-                    </Card>
-                </div>
+                                </CardTitle>
+                            </CardHeader>
+                            <CardContent className="pt-6">
+                                <form ref={consumptionFormRef} action={(fd) => handleFormAction(addConsumption, fd, consumptionFormRef)} className="space-y-4">
+                                    <div className="space-y-1.5">
+                                        <Label className="text-[10px] uppercase tracking-widest font-bold text-zinc-500 pl-1">Date</Label>
+                                        <Input name="date" type="date" className="bg-zinc-950/50 border-zinc-800 focus:border-orange-500/50" defaultValue={new Date().toISOString().split('T')[0]} />
+                                    </div>
+                                    <div className="space-y-1.5">
+                                        <Label className="text-[10px] uppercase tracking-widest font-bold text-zinc-500 pl-1">Component</Label>
+                                        <select
+                                            name="component"
+                                            required
+                                            value={selectedConsumptionItem}
+                                            onChange={(e) => setSelectedConsumptionItem(e.target.value)}
+                                            className="w-full bg-zinc-950/50 border border-zinc-800 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:ring-1 focus:ring-orange-500/50 appearance-none flex-1"
+                                        >
+                                            <option value="">Select Component</option>
+                                            {stockMatrix.filter(item => item.current > 0).map((item, i) => (
+                                                <option key={i} value={item.name}>{item.name} (Available: {item.current})</option>
+                                            ))}
+                                            <optgroup label="Custom / Other">
+                                                <option value="other">--- Custom Item (Type below) ---</option>
+                                            </optgroup>
+                                        </select>
+                                    </div>
+
+                                    {selectedConsumptionItem === 'other' && (
+                                        <div className="space-y-1.5 animate-in fade-in slide-in-from-top-1">
+                                            <Label className="text-[10px] uppercase tracking-widest font-bold text-zinc-500 pl-1">Custom Component Name</Label>
+                                            <Input name="customComponentConsumption" placeholder="Type name exactly as in Inventory" required className="bg-zinc-950/50 border-orange-500/30" />
+                                        </div>
+                                    )}
+
+                                    <div className="grid grid-cols-2 gap-4">
+                                        <div className="space-y-1.5">
+                                            <Label className="text-[10px] uppercase tracking-widest font-bold text-zinc-500 pl-1">Qty Consumed</Label>
+                                            <Input name="qty" type="number" defaultValue="1" min="1" required className="bg-zinc-950/50 border-zinc-800" />
+                                        </div>
+                                        <div className="space-y-1.5">
+                                            <Label className="text-[10px] uppercase tracking-widest font-bold text-zinc-500 pl-1">Engineer</Label>
+                                            <Input name="engineer" placeholder="Name" required className="bg-zinc-950/50 border-zinc-800" />
+                                        </div>
+                                    </div>
+                                    <Button type="submit" disabled={isSubmitting} className="w-full bg-orange-600 hover:bg-orange-500 shadow-lg shadow-orange-500/10 font-display font-bold uppercase tracking-widest text-xs py-5">
+                                        {isSubmitting ? 'Processing...' : 'Log Consumption'}
+                                    </Button>
+                                </form>
+                            </CardContent>
+                        </Card>
+                    </div>
+                )}
             </div>
         </div>
     );

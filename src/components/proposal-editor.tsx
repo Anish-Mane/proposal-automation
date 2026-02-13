@@ -405,7 +405,6 @@ export default function ProposalEditor({ initialEstimates, masterInventory = [] 
                                         value={kitIncludes}
                                         onChange={e => setKitIncludes(e.target.value)}
                                     />
-                                    <p className="text-xs text-muted-foreground">Note: Items from the &quot;Line Items&quot; table will also be automatically added to the Kit Includes section.</p>
                                 </div>
 
                                 <div className="grid grid-cols-1 gap-4">
@@ -659,7 +658,6 @@ export default function ProposalEditor({ initialEstimates, masterInventory = [] 
                             specsTable={specsTable}
                             showSpecsTable={showSpecsTable}
                             kitIncludes={kitIncludes}
-                            kitItems={items}
                             deliveryTimeline={deliveryTimeline}
                             paymentTerms={paymentTerms}
                             bankDetails={bankDetails}
@@ -768,7 +766,6 @@ export default function ProposalEditor({ initialEstimates, masterInventory = [] 
                     specsTable={specsTable}
                     showSpecsTable={showSpecsTable}
                     kitIncludes={kitIncludes}
-                    kitItems={items}
                     deliveryTimeline={deliveryTimeline}
                     paymentTerms={paymentTerms}
                     bankDetails={bankDetails}
