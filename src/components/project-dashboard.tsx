@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -12,6 +12,7 @@ import { addPurchase, addConsumption } from '@/app/projects/actions';
 import Link from 'next/link';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { cn } from '@/lib/utils';
+import { useToast } from '@/components/ui/toast-simple';
 
 interface ProjectDashboardProps {
     projectName: string;
@@ -24,6 +25,7 @@ interface ProjectDashboardProps {
 
 export default function ProjectDashboard({ projectName, initialData }: ProjectDashboardProps) {
     const [isSubmitting, setIsSubmitting] = useState(false);
+    const { toast } = useToast();
 
     // Formatter for currency
     const formatCurrency = (amount: number) => {
@@ -34,24 +36,27 @@ export default function ProjectDashboard({ projectName, initialData }: ProjectDa
         }).format(amount);
     };
 
-    // Calculate totals for summary
-    const totalPurchased = initialData.purchases.reduce((sum, p) => sum + p.qty, 0);
-    const totalConsumed = initialData.consumptions.reduce((sum, c) => sum + c.qty, 0);
-    const currentInventory = totalPurchased - totalConsumed;
+    // Calculate totals for summary - Memoized for performance
+    const { totalPurchased, totalConsumed, currentInventory, stockMatrix } = useMemo(() => {
+        const totalPurchased = initialData.purchases.reduce((sum, p) => sum + p.qty, 0);
+        const totalConsumed = initialData.consumptions.reduce((sum, c) => sum + c.qty, 0);
+        const currentInventory = totalPurchased - totalConsumed;
 
-    // Aggregate by component
-    const components = new Set([
-        ...initialData.purchases.map(p => p.component),
-        ...initialData.consumptions.map(c => c.component),
-        ...initialData.requirements.map(r => r.name)
-    ]);
+        const components = new Set([
+            ...initialData.purchases.map(p => p.component),
+            ...initialData.consumptions.map(c => c.component),
+            ...initialData.requirements.map(r => r.name)
+        ]);
 
-    const stockMatrix = Array.from(components).map(name => {
-        const purchased = initialData.purchases.filter(p => p.component === name).reduce((sum, p) => sum + p.qty, 0);
-        const consumed = initialData.consumptions.filter(c => c.component === name).reduce((sum, c) => sum + c.qty, 0);
-        const required = initialData.requirements.find(r => r.name === name)?.expectedQty || 0;
-        return { name, purchased, consumed, current: purchased - consumed, required };
-    }).sort((a, b) => b.current - a.current);
+        const stockMatrix = Array.from(components).map(name => {
+            const purchased = initialData.purchases.filter(p => p.component === name).reduce((sum, p) => sum + p.qty, 0);
+            const consumed = initialData.consumptions.filter(c => c.component === name).reduce((sum, c) => sum + c.qty, 0);
+            const required = initialData.requirements.find(r => r.name === name)?.expectedQty || 0;
+            return { name, purchased, consumed, current: purchased - consumed, required };
+        }).sort((a, b) => b.current - a.current);
+
+        return { totalPurchased, totalConsumed, currentInventory, stockMatrix };
+    }, [initialData]);
 
     const [selectedPurchaseItem, setSelectedPurchaseItem] = useState('');
     const [selectedConsumptionItem, setSelectedConsumptionItem] = useState('');
@@ -71,9 +76,16 @@ export default function ProjectDashboard({ projectName, initialData }: ProjectDa
             }
 
             await action(projectName, formData);
+
+            // Show success toast
+            const actionType = action === addPurchase ? 'Purchase' : 'Consumption';
+            toast(`${actionType} logged successfully!`, 'success');
+
             // Reset selects
             setSelectedPurchaseItem('');
             setSelectedConsumptionItem('');
+        } catch (error) {
+            toast('Failed to log action. Please try again.', 'error');
         } finally {
             setIsSubmitting(false);
         }
@@ -82,9 +94,16 @@ export default function ProjectDashboard({ projectName, initialData }: ProjectDa
     return (
         <div className="p-8 md:p-12 space-y-12 min-h-screen">
             <div className="flex flex-col gap-4">
-                <Link href="/projects" className="text-xs font-bold uppercase tracking-widest text-indigo-400 hover:text-indigo-300 flex items-center gap-1.5 w-fit group">
-                    <ArrowLeft className="w-4 h-4 group-hover:-translate-x-0.5 transition-transform" /> Back to Projects
-                </Link>
+                <div className="flex justify-between items-center">
+                    <Link href="/projects" className="text-xs font-bold uppercase tracking-widest text-indigo-400 hover:text-indigo-300 flex items-center gap-1.5 w-fit group">
+                        <ArrowLeft className="w-4 h-4 group-hover:-translate-x-0.5 transition-transform" /> Back to Projects
+                    </Link>
+                    <img
+                        src="/Indronovation%20Logo%202.png"
+                        alt="Indronovation"
+                        className="h-8 w-auto object-contain opacity-80"
+                    />
+                </div>
                 <div className="flex justify-between items-start">
                     <div className="space-y-1">
                         <h1 className="text-4xl font-display font-bold tracking-tight text-white flex items-center gap-3">

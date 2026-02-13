@@ -5,10 +5,11 @@ import { useRouter } from 'next/navigation';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
-import { Lock, ArrowRight, Loader2 } from 'lucide-react';
+import { Lock, ArrowRight, Loader2, User } from 'lucide-react';
 import { Label } from '@/components/ui/label';
 
 export default function LoginPage() {
+    const [name, setName] = useState('');
     const [password, setPassword] = useState('');
     const [error, setError] = useState('');
     const [loading, setLoading] = useState(false);
@@ -23,13 +24,13 @@ export default function LoginPage() {
             const res = await fetch('/api/auth/login', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ password }),
+                body: JSON.stringify({ name, password }),
             });
 
             if (res.ok) {
-                // Hard reload to ensure middleware picks up the new cookie immediately
-                // and clears any stale client cache
-                window.location.href = '/';
+                // Use router.push and refresh for faster client-side navigation
+                router.push('/');
+                router.refresh();
             } else {
                 setError('Incorrect password');
                 setLoading(false);
@@ -50,31 +51,60 @@ export default function LoginPage() {
 
             <Card className="w-full max-w-md glass-card relative z-10 border-white/5 shadow-2xl backdrop-blur-xl">
                 <CardHeader className="text-center space-y-2 pb-6">
-                    <div className="mx-auto w-12 h-12 bg-indigo-500/10 rounded-xl flex items-center justify-center mb-2 border border-indigo-500/20 shadow-inner">
-                        <Lock className="w-5 h-5 text-indigo-400" />
+                    <div className="mx-auto mb-4">
+                        <img
+                            src="/Indronovation%20Logo%202.png"
+                            alt="Indronovation"
+                            className="h-16 w-auto mx-auto object-contain drop-shadow-[0_0_15px_rgba(99,102,241,0.3)]"
+                        />
                     </div>
+                    {/* <div className="mx-auto w-12 h-12 bg-indigo-500/10 rounded-xl flex items-center justify-center mb-2 border border-indigo-500/20 shadow-inner">
+                        <Lock className="w-5 h-5 text-indigo-400" />
+                    </div> */}
                     <CardTitle className="text-2xl font-display font-bold tracking-tight text-white">
                         Welcome Back
                     </CardTitle>
                     <CardDescription className="text-zinc-400">
-                        Enter your access key to continue to the dashboard.
+                        Enter your name and access key to continue.
                     </CardDescription>
                 </CardHeader>
                 <CardContent>
                     <form onSubmit={handleSubmit} className="space-y-4">
                         <div className="space-y-2">
+                            <Label htmlFor="name" className="text-xs font-medium text-zinc-500 uppercase tracking-wider ml-1">
+                                Your Name
+                            </Label>
+                            <div className="relative">
+                                <User className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-500" />
+                                <Input
+                                    id="name"
+                                    type="text"
+                                    placeholder="John Doe"
+                                    value={name}
+                                    onChange={(e) => setName(e.target.value)}
+                                    className="bg-zinc-950/50 border-zinc-800 text-white placeholder:text-zinc-600 focus:border-indigo-500/50 focus:ring-indigo-500/20 transition-all h-11 pl-10"
+                                    required
+                                    autoFocus
+                                />
+                            </div>
+                        </div>
+
+                        <div className="space-y-2">
                             <Label htmlFor="password" className="text-xs font-medium text-zinc-500 uppercase tracking-wider ml-1">
                                 Password
                             </Label>
-                            <Input
-                                id="password"
-                                type="password"
-                                placeholder="••••••••"
-                                value={password}
-                                onChange={(e) => setPassword(e.target.value)}
-                                className="bg-zinc-950/50 border-zinc-800 text-white placeholder:text-zinc-600 focus:border-indigo-500/50 focus:ring-indigo-500/20 transition-all h-11"
-                                autoFocus
-                            />
+                            <div className="relative">
+                                <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-500" />
+                                <Input
+                                    id="password"
+                                    type="password"
+                                    placeholder="••••••••"
+                                    value={password}
+                                    onChange={(e) => setPassword(e.target.value)}
+                                    className="bg-zinc-950/50 border-zinc-800 text-white placeholder:text-zinc-600 focus:border-indigo-500/50 focus:ring-indigo-500/20 transition-all h-11 pl-10"
+                                    required
+                                />
+                            </div>
                         </div>
 
                         {error && (

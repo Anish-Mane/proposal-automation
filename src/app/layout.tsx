@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, Outfit, Noto_Sans } from "next/font/google"; // Modern fonts
 import { Navbar } from "@/components/navbar";
+import { ToastProvider } from "@/components/ui/toast-simple";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
@@ -20,10 +21,12 @@ export default function RootLayout({
   return (
     <html lang="en" className="dark">
       <body className={`${inter.variable} ${outfit.variable} ${noto.variable} font-sans antialiased min-h-screen bg-background`}>
-        <Navbar />
-        <main className="container mx-auto py-8">
-          {children}
-        </main>
+        <ToastProvider>
+          <Navbar />
+          <main className="container mx-auto py-8">
+            {children}
+          </main>
+        </ToastProvider>
       </body>
     </html>
   );

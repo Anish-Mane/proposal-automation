@@ -28,7 +28,7 @@ interface ProposalPrintViewProps {
     taxAmount?: number;
 }
 
-export const ProposalPrintView = React.forwardRef<HTMLDivElement, ProposalPrintViewProps>((props, ref) => {
+export const ProposalPrintViewComponent = React.forwardRef<HTMLDivElement, ProposalPrintViewProps>((props, ref) => {
     const {
         clientName, proposalTitle, totalPrice,
         activity, objective, scopeOfWork,
@@ -441,4 +441,6 @@ export const ProposalPrintView = React.forwardRef<HTMLDivElement, ProposalPrintV
     );
 });
 
-ProposalPrintView.displayName = 'ProposalPrintView';
+export const ProposalPrintView = React.memo(ProposalPrintViewComponent);
+
+ProposalPrintViewComponent.displayName = 'ProposalPrintView';

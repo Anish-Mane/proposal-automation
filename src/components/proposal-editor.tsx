@@ -26,6 +26,17 @@ import {
 } from "@/components/ui/popover"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { cn } from "@/lib/utils"
+import {
+    Dialog,
+    DialogContent,
+    DialogDescription,
+    DialogFooter,
+    DialogHeader,
+    DialogTitle,
+    DialogTrigger,
+} from "@/components/ui/dialog"
+import { Label } from "@/components/ui/label"
+import { useDeferredValue, useMemo } from 'react';
 
 interface ProposalEditorProps {
     initialEstimates: EstimateSheet[];
@@ -60,6 +71,28 @@ export default function ProposalEditor({ initialEstimates, masterInventory = [] 
 
     // Command Palette State
     const [openCombobox, setOpenCombobox] = useState(false);
+
+    // Custom Item Modal State
+    const [isCustomItemModalOpen, setIsCustomItemModalOpen] = useState(false);
+    const [newItem, setNewItem] = useState<{
+        name: string;
+        category: string;
+        quantity: number;
+        unitPrice: number;
+        link: string;
+    }>({
+        name: '',
+        category: '',
+        quantity: 1,
+        unitPrice: 0,
+        link: ''
+    });
+
+    const categories = useMemo(() => {
+        const defaultCategories = ["Electronics", "Hardware", "Consumables", "Raw Materials", "Other"];
+        const inventoryCategories = new Set(masterInventory.map(i => i.category));
+        return Array.from(new Set([...defaultCategories, ...inventoryCategories]));
+    }, [masterInventory]);
 
     const router = useRouter();
 
@@ -144,14 +177,29 @@ export default function ProposalEditor({ initialEstimates, masterInventory = [] 
     };
 
     const addManualItem = () => {
-        setItems([...items, {
-            name: 'New Custom Item',
+        setNewItem({
+            name: '',
+            category: 'Custom',
             quantity: 1,
             unitPrice: 0,
-            totalPrice: 0,
-            category: 'Custom',
+            link: ''
+        });
+        setIsCustomItemModalOpen(true);
+    };
+
+    const handleSaveCustomItem = () => {
+        if (!newItem.name) return;
+
+        setItems([...items, {
+            name: newItem.name,
+            quantity: newItem.quantity,
+            unitPrice: newItem.unitPrice,
+            totalPrice: newItem.quantity * newItem.unitPrice,
+            category: newItem.category,
+            link: newItem.link,
             status: 'unknown'
         }]);
+        setIsCustomItemModalOpen(false);
     };
 
     const removeItem = (index: number) => {
@@ -597,7 +645,7 @@ export default function ProposalEditor({ initialEstimates, masterInventory = [] 
                 <TabsContent value="preview" className="mt-4">
                     <div className="border border-white/10 rounded-lg overflow-hidden bg-white shadow-2xl mx-auto w-fit">
                         {/* Render standard view for preview, not hidden */}
-                        <ProposalPrintView
+                        <DeferredPreview
                             clientName={clientName}
                             proposalTitle={proposalTitle}
                             activity={activity}
@@ -619,6 +667,89 @@ export default function ProposalEditor({ initialEstimates, masterInventory = [] 
                     </div>
                 </TabsContent>
             </Tabs>
+
+            {/* Custom Item Modal */}
+            <Dialog open={isCustomItemModalOpen} onOpenChange={setIsCustomItemModalOpen}>
+                <DialogContent className="sm:max-w-[425px] bg-zinc-950 border-zinc-800 text-white">
+                    <DialogHeader>
+                        <DialogTitle>Add Custom Item</DialogTitle>
+                        <DialogDescription>
+                            Add a new item to the proposal that isn't in the inventory.
+                        </DialogDescription>
+                    </DialogHeader>
+                    <div className="grid gap-4 py-4">
+                        <div className="grid grid-cols-4 items-center gap-4">
+                            <Label htmlFor="name" className="text-right">
+                                Name
+                            </Label>
+                            <Input
+                                id="name"
+                                value={newItem.name}
+                                onChange={(e) => setNewItem({ ...newItem, name: e.target.value })}
+                                className="col-span-3 bg-zinc-900 border-zinc-800 focus:ring-indigo-500"
+                                autoFocus
+                            />
+                        </div>
+                        <div className="grid grid-cols-4 items-center gap-4">
+                            <Label htmlFor="category" className="text-right">
+                                Category
+                            </Label>
+                            <select
+                                id="category"
+                                value={newItem.category}
+                                onChange={(e) => setNewItem({ ...newItem, category: e.target.value })}
+                                className="col-span-3 flex h-10 w-full rounded-md border border-zinc-800 bg-zinc-900 px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+                            >
+                                {categories.map((cat) => (
+                                    <option key={cat} value={cat}>{cat}</option>
+                                ))}
+                            </select>
+                        </div>
+                        <div className="grid grid-cols-4 items-center gap-4">
+                            <Label htmlFor="quantity" className="text-right">
+                                Quantity
+                            </Label>
+                            <Input
+                                id="quantity"
+                                type="number"
+                                min="1"
+                                value={newItem.quantity}
+                                onChange={(e) => setNewItem({ ...newItem, quantity: Number(e.target.value) })}
+                                className="col-span-3 bg-zinc-900 border-zinc-800 focus:ring-indigo-500"
+                            />
+                        </div>
+                        <div className="grid grid-cols-4 items-center gap-4">
+                            <Label htmlFor="price" className="text-right">
+                                Unit Price
+                            </Label>
+                            <Input
+                                id="price"
+                                type="number"
+                                min="0"
+                                value={newItem.unitPrice}
+                                onChange={(e) => setNewItem({ ...newItem, unitPrice: Number(e.target.value) })}
+                                className="col-span-3 bg-zinc-900 border-zinc-800 focus:ring-indigo-500"
+                            />
+                        </div>
+                        <div className="grid grid-cols-4 items-center gap-4">
+                            <Label htmlFor="link" className="text-right">
+                                Link
+                            </Label>
+                            <Input
+                                id="link"
+                                placeholder="https://..."
+                                value={newItem.link}
+                                onChange={(e) => setNewItem({ ...newItem, link: e.target.value })}
+                                className="col-span-3 bg-zinc-900 border-zinc-800 focus:ring-indigo-500"
+                            />
+                        </div>
+                    </div>
+                    <DialogFooter>
+                        <Button variant="outline" onClick={() => setIsCustomItemModalOpen(false)} className="border-zinc-800 hover:bg-zinc-800 hover:text-white">Cancel</Button>
+                        <Button type="submit" onClick={handleSaveCustomItem} className="bg-indigo-600 hover:bg-indigo-500 text-white">Add Item</Button>
+                    </DialogFooter>
+                </DialogContent>
+            </Dialog>
 
             {/* Hidden Print View (Keep this for reliable actual printing) */}
             <div className="hidden print:block">
@@ -645,4 +776,9 @@ export default function ProposalEditor({ initialEstimates, masterInventory = [] 
             </div>
         </div>
     );
+}
+// Wrapper for deferred preview updates
+function DeferredPreview(props: any) {
+    const deferredProps = useDeferredValue(props);
+    return <ProposalPrintView {...deferredProps} />;
 }
