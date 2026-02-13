@@ -73,7 +73,7 @@ export function ProjectCard({ name, isCompleted = false }: ProjectCardProps) {
 
     return (
         <div className="relative group h-full">
-            <Link href={isCompleted ? '#' : `/projects/${encodeURIComponent(name)}`} className={cn("block h-full", isCompleted && "pointer-events-none")}>
+            <Link href={`/projects/${encodeURIComponent(name)}`} className="block h-full">
                 <Card className={cn(
                     "glass-card transition-all overflow-hidden border-zinc-800/50 h-full",
                     !isCompleted && "hover:border-indigo-500/50 cursor-pointer group",
