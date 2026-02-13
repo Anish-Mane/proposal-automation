@@ -373,6 +373,39 @@ export async function createProjectTab(projectName: string, requirements: any[] 
     }
 }
 
+export async function deleteProjectTab(projectName: string): Promise<boolean> {
+    const spreadsheetId = process.env.PROJECTS_MASTER_SHEET_ID || process.env.GOOGLE_INVENTORY_SHEET_ID;
+    if (!spreadsheetId) return false;
+
+    try {
+        // 1. Get the sheet ID
+        const response = await sheets.spreadsheets.get({ spreadsheetId });
+        const sheet = response.data.sheets?.find(s => s.properties?.title === projectName);
+
+        if (!sheet || !sheet.properties?.sheetId) {
+            console.error(`Sheet "${projectName}" not found.`);
+            return false;
+        }
+
+        // 2. Delete the sheet
+        await sheets.spreadsheets.batchUpdate({
+            spreadsheetId,
+            requestBody: {
+                requests: [{
+                    deleteSheet: {
+                        sheetId: sheet.properties.sheetId
+                    }
+                }]
+            }
+        });
+
+        return true;
+    } catch (error) {
+        console.error("Error deleting project tab:", error);
+        return false;
+    }
+}
+
 export async function logPurchase(projectName: string, data: {
     date: string;
     component: string;

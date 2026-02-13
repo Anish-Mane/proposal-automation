@@ -28,10 +28,11 @@ export function Navbar() {
         <nav className="sticky top-0 z-50 w-full border-b border-white/10 bg-black/50 backdrop-blur-xl supports-[backdrop-filter]:bg-black/20">
             <div className="container flex h-16 items-center px-4">
                 <div className="mr-8 flex items-center gap-2 font-bold text-xl tracking-tighter text-white">
-                    <div className="h-8 w-8 rounded-full bg-gradient-to-tr from-indigo-500 to-purple-600 flex items-center justify-center shadow-lg shadow-indigo-500/20">
-                        <span className="text-white text-xs font-display">IL</span>
-                    </div>
-                    <span className="font-display">Indlabs</span>
+                    <img
+                        src="/Indronovation%20Logo%202.png"
+                        alt="Indronovation"
+                        className="h-8 w-auto object-contain"
+                    />
                 </div>
                 <div className="flex gap-6">
                     {navItems.map((item) => {

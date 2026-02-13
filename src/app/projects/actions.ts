@@ -68,3 +68,11 @@ export async function addConsumption(projectName: string, formData: FormData) {
     }
     return success;
 }
+
+export async function deleteProject(projectName: string) {
+    const success = await sheetLib.deleteProjectTab(projectName);
+    if (success) {
+        revalidatePath('/projects');
+    }
+    return success;
+}

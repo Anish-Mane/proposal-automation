@@ -4,6 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { FolderKanban, ArrowRight, Calendar, FileSpreadsheet } from 'lucide-react';
 import Link from 'next/link';
+import { ProjectCard } from './project-card';
 import { Button } from '@/components/ui/button';
 
 export const dynamic = 'force-dynamic';
@@ -57,33 +58,7 @@ export default async function ProjectsPage() {
                     </Card>
                 ) : (
                     projects.map((name) => (
-                        <Link key={name} href={`/projects/${encodeURIComponent(name)}`}>
-                            <Card className="glass-card hover:border-indigo-500/50 transition-all group cursor-pointer overflow-hidden border-zinc-800/50">
-                                <div className="absolute inset-0 bg-gradient-to-br from-indigo-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
-                                <CardHeader className="relative pb-2">
-                                    <div className="flex justify-between items-start">
-                                        <CardTitle className="text-2xl font-display font-bold text-white group-hover:text-indigo-400 transition-colors">
-                                            {name}
-                                        </CardTitle>
-                                        <div className="h-8 w-8 rounded-full bg-zinc-900 flex items-center justify-center group-hover:bg-indigo-500 transition-all">
-                                            <ArrowRight className="w-4 h-4 text-zinc-600 group-hover:text-white group-hover:translate-x-0.5 transition-all" />
-                                        </div>
-                                    </div>
-                                </CardHeader>
-                                <CardContent className="relative space-y-6 pt-4">
-                                    <div className="flex items-center gap-2 text-xs text-muted-foreground uppercase tracking-widest font-bold">
-                                        <Calendar className="w-3.5 h-3.5 text-indigo-500" />
-                                        <span>Active Tracking</span>
-                                    </div>
-                                    <div className="flex gap-2">
-                                        <Badge variant="secondary" className="bg-zinc-900 border border-zinc-800 text-zinc-500 text-[10px] uppercase font-bold tracking-widest px-3">
-                                            Synced
-                                        </Badge>
-                                    </div>
-                                </CardContent>
-                                <div className="h-1 bg-zinc-800 group-hover:bg-indigo-500 transition-colors w-full" />
-                            </Card>
-                        </Link>
+                        <ProjectCard key={name} name={name} />
                     ))
                 )}
             </div>

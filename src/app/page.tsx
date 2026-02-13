@@ -1,10 +1,9 @@
-import { getAllEstimates } from './actions';
 import { getInventoryFromSheet } from '@/lib/google-sheets';
 import { OfficeInventoryItem } from './actions';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
-import { ArrowRight, FileSpreadsheet, Package, Wrench } from 'lucide-react';
+import { ArrowRight, Package, Wrench } from 'lucide-react';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
@@ -12,12 +11,11 @@ import { cn } from '@/lib/utils';
 export const dynamic = 'force-dynamic';
 
 export default async function DashboardPage() {
-    const estimates = await getAllEstimates();
+    // significantly faster now without getAllEstimates()
     const inventory = await getInventoryFromSheet();
     const assets = inventory.filter((item: OfficeInventoryItem) => item.isAsset);
 
-    const totalEstimates = estimates.length;
-    // Calculate total value from master inventory instead of estimates
+    // Calculate total value from master inventory
     const totalInventoryValue = inventory.reduce((sum: number, item: OfficeInventoryItem) => sum + (item.quantity * (item.unitPrice || 0)), 0);
 
     return (
@@ -65,28 +63,7 @@ export default async function DashboardPage() {
                 </Link>
             </div>
 
-            <div className="grid gap-12 lg:grid-cols-2">
-                <div className="space-y-6">
-                    <h2 className="text-2xl font-display font-bold tracking-tight text-white flex items-center gap-2">
-                        <FileSpreadsheet className="w-5 h-5 text-indigo-500" />
-                        Recent Estimates
-                    </h2>
-                    <div className="grid gap-4">
-                        {estimates.slice(0, 4).map((est) => (
-                            <Card key={est.id} className="glass-card flex flex-row items-center p-5 hover:bg-zinc-800/60 transition-colors border-l-2 border-l-transparent hover:border-l-indigo-500">
-                                <div className="flex-1">
-                                    <p className="text-sm font-semibold text-white mb-1">{est.fileName}</p>
-                                    <p className="text-xs text-muted-foreground uppercase tracking-widest">{est.items.length} items</p>
-                                </div>
-                                <div className="text-right mr-6">
-                                    <p className="text-sm font-bold text-indigo-400">₹{est.totalCost.toLocaleString()}</p>
-                                </div>
-                                <Button variant="ghost" size="sm" className="hover:bg-indigo-500/10 hover:text-indigo-400">View</Button>
-                            </Card>
-                        ))}
-                    </div>
-                </div>
-
+            <div className="grid gap-12 lg:grid-cols-1">
                 <div className="space-y-6">
                     <div className="flex justify-between items-center">
                         <h2 className="text-2xl font-display font-bold tracking-tight text-white flex items-center gap-2">
