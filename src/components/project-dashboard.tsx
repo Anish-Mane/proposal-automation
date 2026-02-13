@@ -131,7 +131,7 @@ export default function ProjectDashboard({ projectName, initialData, isCompleted
                         <ArrowLeft className="w-4 h-4 group-hover:-translate-x-0.5 transition-transform" /> Back to Projects
                     </Link>
                     <img
-                        src="/indronovation-logo-2.png"
+                        src="/logo-v2.png"
                         alt="Indronovation"
                         className="h-8 w-auto object-contain opacity-80"
                     />
