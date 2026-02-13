@@ -1,3 +1,5 @@
+'use client';
+
 import { useState, useMemo, useRef } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -83,7 +85,7 @@ export default function ProjectDashboard({ projectName, initialData, isCompleted
         }
     };
 
-    const handleFormAction = async (action: any, formData: FormData, formRef: React.RefObject<HTMLFormElement>) => {
+    const handleFormAction = async (action: any, formData: FormData, formRef: React.RefObject<HTMLFormElement | null>) => {
         if (isSubmitting) return; // double-check
         setIsSubmitting(true);
         try {
