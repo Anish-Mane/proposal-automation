@@ -13,6 +13,7 @@ import Link from 'next/link';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { cn } from '@/lib/utils';
 import { useToast } from '@/components/ui/toast-simple';
+import { SubmitButton } from '@/components/ui/submit-button';
 
 interface ProjectDashboardProps {
     projectName: string;
@@ -392,9 +393,10 @@ export default function ProjectDashboard({ projectName, initialData, isCompleted
                                             <Input name="receivedBy" placeholder="Name" required className="bg-zinc-950/50 border-zinc-800" />
                                         </div>
                                     </div>
-                                    <Button type="submit" disabled={isSubmitting} className="w-full bg-emerald-600 hover:bg-emerald-500 shadow-lg shadow-emerald-500/10 font-display font-bold uppercase tracking-widest text-xs py-5">
-                                        {isSubmitting ? 'Processing...' : 'Log Purchase'}
-                                    </Button>
+                                    <SubmitButton
+                                        text="Log Purchase"
+                                        className="w-full bg-emerald-600 hover:bg-emerald-500 shadow-lg shadow-emerald-500/10 font-display font-bold uppercase tracking-widest text-xs py-5"
+                                    />
                                 </form>
                             </CardContent>
                         </Card>
@@ -441,16 +443,34 @@ export default function ProjectDashboard({ projectName, initialData, isCompleted
                                     <div className="grid grid-cols-2 gap-4">
                                         <div className="space-y-1.5">
                                             <Label className="text-[10px] uppercase tracking-widest font-bold text-zinc-500 pl-1">Qty Consumed</Label>
-                                            <Input name="qty" type="number" defaultValue="1" min="1" required className="bg-zinc-950/50 border-zinc-800" />
+                                            <Input
+                                                name="qty"
+                                                type="number"
+                                                defaultValue="1"
+                                                min="1"
+                                                max={(() => {
+                                                    if (selectedConsumptionItem === 'other') return undefined;
+                                                    const item = stockMatrix.find(i => i.name === selectedConsumptionItem);
+                                                    return item ? item.current : undefined;
+                                                })()}
+                                                required
+                                                className="bg-zinc-950/50 border-zinc-800"
+                                            />
+                                            {selectedConsumptionItem !== 'other' && selectedConsumptionItem && (
+                                                <p className="text-[10px] text-zinc-500 text-right pr-1">
+                                                    Max: {stockMatrix.find(i => i.name === selectedConsumptionItem)?.current || 0}
+                                                </p>
+                                            )}
                                         </div>
                                         <div className="space-y-1.5">
                                             <Label className="text-[10px] uppercase tracking-widest font-bold text-zinc-500 pl-1">Engineer</Label>
                                             <Input name="engineer" placeholder="Name" required className="bg-zinc-950/50 border-zinc-800" />
                                         </div>
                                     </div>
-                                    <Button type="submit" disabled={isSubmitting} className="w-full bg-orange-600 hover:bg-orange-500 shadow-lg shadow-orange-500/10 font-display font-bold uppercase tracking-widest text-xs py-5">
-                                        {isSubmitting ? 'Processing...' : 'Log Consumption'}
-                                    </Button>
+                                    <SubmitButton
+                                        text="Log Consumption"
+                                        className="w-full bg-orange-600 hover:bg-orange-500 shadow-lg shadow-orange-500/10 font-display font-bold uppercase tracking-widest text-xs py-5"
+                                    />
                                 </form>
                             </CardContent>
                         </Card>

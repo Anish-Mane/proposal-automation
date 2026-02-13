@@ -532,15 +532,47 @@ export async function logConsumption(projectName: string, data: {
     }
 }
 
+// Helper to escape sheet name for A1 notation
+function escapeSheetName(name: string): string {
+    return `'${name.replace(/'/g, "''")}'`;
+}
+
+export async function findProjectSheetName(searchName: string): Promise<{ foundName: string, isCompleted: boolean } | null> {
+    const spreadsheetId = process.env.PROJECTS_MASTER_SHEET_ID || process.env.GOOGLE_INVENTORY_SHEET_ID;
+    if (!spreadsheetId) return null;
+
+    try {
+        const response = await sheets.spreadsheets.get({ spreadsheetId });
+        const allSheets = response.data.sheets?.map(s => s.properties?.title || '') || [];
+
+        // 1. Exact match
+        if (allSheets.includes(searchName)) {
+            return { foundName: searchName, isCompleted: searchName.startsWith('[COMPLETED] ') };
+        }
+
+        // 2. Check for [COMPLETED] version
+        const completedVersion = `[COMPLETED] ${searchName}`;
+        if (allSheets.includes(completedVersion)) {
+            return { foundName: completedVersion, isCompleted: true };
+        }
+
+        return null;
+    } catch (error) {
+        console.error("Error finding project sheet:", error);
+        return null;
+    }
+}
+
 export async function getProjectLogs(projectName: string) {
     const spreadsheetId = process.env.PROJECTS_MASTER_SHEET_ID || process.env.GOOGLE_INVENTORY_SHEET_ID;
     if (!spreadsheetId) return null;
 
     try {
+        const escapedName = escapeSheetName(projectName);
         // Range A3:N1000 to cover Purchases (A-F), Consumption (H-K), and Requirements (M-N)
         const response = await sheets.spreadsheets.values.get({
             spreadsheetId,
-            range: `'${projectName}'!A3:N1000`,
+            range: `${escapedName}!A3:N1000`,
         });
 
         const rows = response.data.values || [];

@@ -513,48 +513,9 @@ export default function ProposalEditor({ initialEstimates, masterInventory = [] 
                     <Card className="glass-card">
                         <CardHeader className="flex flex-row justify-between items-center border-b border-white/5 pb-4">
                             <CardTitle>Line Items</CardTitle>
-                            <div className="flex gap-2">
-                                <Popover open={openCombobox} onOpenChange={setOpenCombobox}>
-                                    <PopoverTrigger asChild>
-                                        <Button variant="outline" role="combobox" aria-expanded={openCombobox} className="w-[200px] justify-between">
-                                            <Plus className="mr-2 h-4 w-4" /> Add Part...
-                                            <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
-                                        </Button>
-                                    </PopoverTrigger>
-                                    <PopoverContent className="w-[300px] p-0">
-                                        <Command>
-                                            <CommandInput placeholder="Search parts..." />
-                                            <CommandList>
-                                                <CommandEmpty>No part found.</CommandEmpty>
-                                                <CommandGroup>
-                                                    {masterInventory.map((item) => (
-                                                        <CommandItem
-                                                            key={item.name}
-                                                            value={item.name}
-                                                            onSelect={() => addItemFromInventory(item)}
-                                                        >
-                                                            <Check
-                                                                className={cn(
-                                                                    "mr-2 h-4 w-4",
-                                                                    items.some(i => i.name === item.name) ? "opacity-100" : "opacity-0"
-                                                                )}
-                                                            />
-                                                            <div className="flex flex-col">
-                                                                <span>{item.name}</span>
-                                                                <span className="text-xs text-muted-foreground">₹{item.unitPrice}</span>
-                                                            </div>
-                                                        </CommandItem>
-                                                    ))}
-                                                </CommandGroup>
-                                            </CommandList>
-                                        </Command>
-                                    </PopoverContent>
-                                </Popover>
-
-                                <Button variant="secondary" size="sm" onClick={addManualItem}>
-                                    Custom Item
-                                </Button>
-                            </div>
+                            <Button variant="secondary" size="sm" onClick={addManualItem}>
+                                Custom Item
+                            </Button>
                         </CardHeader>
                         <CardContent className="p-0">
                             <Table>
