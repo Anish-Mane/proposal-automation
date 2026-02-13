@@ -99,7 +99,7 @@ export default function ProjectDashboard({ projectName, initialData }: ProjectDa
                         <ArrowLeft className="w-4 h-4 group-hover:-translate-x-0.5 transition-transform" /> Back to Projects
                     </Link>
                     <img
-                        src="/Indronovation%20Logo%202.png"
+                        src="/indronovation-logo-2.png"
                         alt="Indronovation"
                         className="h-8 w-auto object-contain opacity-80"
                     />

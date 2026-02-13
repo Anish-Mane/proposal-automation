@@ -2,7 +2,7 @@ import { getProjectList } from './actions';
 import { getAllEstimates } from '../actions';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { FolderKanban, ArrowRight, Calendar, FileSpreadsheet } from 'lucide-react';
+import { FolderKanban, ArrowRight, Calendar, FileSpreadsheet, CheckCircle2 } from 'lucide-react';
 import Link from 'next/link';
 import { ProjectCard } from './project-card';
 import { Button } from '@/components/ui/button';
@@ -10,9 +10,7 @@ import { Button } from '@/components/ui/button';
 export const dynamic = 'force-dynamic';
 
 export default async function ProjectsPage() {
-    const projects = await getProjectList();
-    const estimates = await getAllEstimates();
-    const totalEstimates = estimates.length;
+    const { active, completed } = await getProjectList();
 
     return (
         <div className="p-8 md:p-12 space-y-12 min-h-screen">
@@ -28,21 +26,8 @@ export default async function ProjectsPage() {
                 </div>
             </div>
 
-            <div className="grid gap-6 md:grid-cols-3">
-                <Card className="glass-card bg-indigo-500/5 border-indigo-500/10">
-                    <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                        <CardTitle className="text-sm font-medium text-muted-foreground uppercase tracking-widest">Total Proposals</CardTitle>
-                        <FileSpreadsheet className="h-4 w-4 text-indigo-400" />
-                    </CardHeader>
-                    <CardContent>
-                        <div className="text-3xl font-display font-bold text-white mb-1">{totalEstimates}</div>
-                        <p className="text-xs text-muted-foreground">Across all estimate sheets</p>
-                    </CardContent>
-                </Card>
-            </div>
-
             <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-                {projects.length === 0 ? (
+                {active.length === 0 ? (
                     <Card className="glass-card col-span-full py-24 text-center">
                         <CardContent className="space-y-4">
                             <div className="h-16 w-16 bg-zinc-800 rounded-full flex items-center justify-center mx-auto mb-4 opacity-50">
@@ -57,11 +42,30 @@ export default async function ProjectsPage() {
                         </CardContent>
                     </Card>
                 ) : (
-                    projects.map((name) => (
+                    active.map((name) => (
                         <ProjectCard key={name} name={name} />
                     ))
                 )}
             </div>
+
+            {completed.length > 0 && (
+                <div className="space-y-8 pt-12 border-t border-zinc-800/50">
+                    <div className="space-y-1">
+                        <h2 className="text-2xl font-display font-bold tracking-tight text-white/50 flex items-center gap-3">
+                            <CheckCircle2 className="w-6 h-6 text-green-500/50" />
+                            Completed Projects
+                        </h2>
+                        <p className="text-muted-foreground text-sm">
+                            Archived projects. Read-only access.
+                        </p>
+                    </div>
+                    <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+                        {completed.map((name) => (
+                            <ProjectCard key={name} name={name} isCompleted={true} />
+                        ))}
+                    </div>
+                </div>
+            )}
         </div>
     );
 }

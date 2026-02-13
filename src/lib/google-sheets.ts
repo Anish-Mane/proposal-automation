@@ -406,6 +406,41 @@ export async function deleteProjectTab(projectName: string): Promise<boolean> {
     }
 }
 
+export async function markProjectCompleted(projectName: string): Promise<boolean> {
+    const spreadsheetId = process.env.PROJECTS_MASTER_SHEET_ID || process.env.GOOGLE_INVENTORY_SHEET_ID;
+    if (!spreadsheetId) return false;
+
+    try {
+        const response = await sheets.spreadsheets.get({ spreadsheetId });
+        const sheet = response.data.sheets?.find(s => s.properties?.title === projectName);
+
+        if (!sheet || !sheet.properties?.sheetId) {
+            console.error(`Sheet "${projectName}" not found.`);
+            return false;
+        }
+
+        await sheets.spreadsheets.batchUpdate({
+            spreadsheetId,
+            requestBody: {
+                requests: [{
+                    updateSheetProperties: {
+                        properties: {
+                            sheetId: sheet.properties.sheetId,
+                            title: `[COMPLETED] ${projectName}`
+                        },
+                        fields: 'title'
+                    }
+                }]
+            }
+        });
+
+        return true;
+    } catch (error) {
+        console.error("Error marking project as completed:", error);
+        return false;
+    }
+}
+
 export async function logPurchase(projectName: string, data: {
     date: string;
     component: string;

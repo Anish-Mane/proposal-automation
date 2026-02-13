@@ -29,7 +29,7 @@ export function Navbar() {
             <div className="container flex h-16 items-center px-4">
                 <div className="mr-8 flex items-center gap-2 font-bold text-xl tracking-tighter text-white">
                     <img
-                        src="/Indronovation%20Logo%202.png"
+                        src="/indronovation-logo-2.png"
                         alt="Indronovation"
                         className="h-8 w-auto object-contain"
                     />

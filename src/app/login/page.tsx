@@ -53,7 +53,7 @@ export default function LoginPage() {
                 <CardHeader className="text-center space-y-2 pb-6">
                     <div className="mx-auto mb-4">
                         <img
-                            src="/Indronovation%20Logo%202.png"
+                            src="/indronovation-logo-2.png"
                             alt="Indronovation"
                             className="h-16 w-auto mx-auto object-contain drop-shadow-[0_0_15px_rgba(99,102,241,0.3)]"
                         />

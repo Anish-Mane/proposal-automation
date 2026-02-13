@@ -9,19 +9,37 @@ const sheets = google.sheets({ version: 'v4', auth: googleAuth });
 
 export async function getProjectList() {
     const spreadsheetId = process.env.PROJECTS_MASTER_SHEET_ID || process.env.GOOGLE_INVENTORY_SHEET_ID;
-    if (!spreadsheetId) return [];
+    if (!spreadsheetId) return { active: [], completed: [] };
 
     try {
         const response = await sheets.spreadsheets.get({
             spreadsheetId,
         });
-        const sheetNames = response.data.sheets?.map(s => s.properties?.title || '').filter(name =>
-            name && name !== 'Latest Working' && name !== 'Office Assets' && name !== 'Master Inventory'
-        ) || [];
-        return sheetNames;
+
+        const allSheets = response.data.sheets?.map(s => s.properties?.title || '') || [];
+        const validSheets = allSheets.filter(name =>
+            name &&
+            name !== 'Latest Working' &&
+            name !== 'Office Assets' &&
+            name !== 'Master Inventory' &&
+            name !== 'Sheet1'
+        );
+
+        const active: string[] = [];
+        const completed: string[] = [];
+
+        validSheets.forEach(name => {
+            if (name.startsWith('[COMPLETED] ')) {
+                completed.push(name.replace('[COMPLETED] ', ''));
+            } else {
+                active.push(name);
+            }
+        });
+
+        return { active, completed };
     } catch (error) {
         console.error("Failed to fetch project list:", error);
-        return [];
+        return { active: [], completed: [] };
     }
 }
 
@@ -71,6 +89,14 @@ export async function addConsumption(projectName: string, formData: FormData) {
 
 export async function deleteProject(projectName: string) {
     const success = await sheetLib.deleteProjectTab(projectName);
+    if (success) {
+        revalidatePath('/projects');
+    }
+    return success;
+}
+
+export async function completeProject(projectName: string) {
+    const success = await sheetLib.markProjectCompleted(projectName);
     if (success) {
         revalidatePath('/projects');
     }
