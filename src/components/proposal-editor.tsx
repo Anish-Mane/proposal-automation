@@ -1,16 +1,17 @@
 'use client';
 
 import { useState, useEffect, useRef } from 'react';
+import { useRouter } from 'next/navigation';
 import { useReactToPrint } from 'react-to-print';
 import { EstimateSheet, EstimateItem } from '@/types';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 import { Table, TableHeader, TableRow, TableHead, TableBody, TableCell } from '@/components/ui/table';
-import { Plus, Trash2, Calculator, Check, ChevronsUpDown, Printer, AlertTriangle, ShoppingCart } from 'lucide-react';
-import { useRouter } from 'next/navigation';
+import { Plus, Trash2, Calculator, Check, Printer, AlertTriangle, ShoppingCart } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { ProposalPrintView } from './proposal-print-view';
+
 import {
     Command,
     CommandEmpty,
@@ -94,43 +95,12 @@ export default function ProposalEditor({ initialEstimates, masterInventory = [] 
         return Array.from(new Set([...defaultCategories, ...inventoryCategories]));
     }, [masterInventory]);
 
-    const router = useRouter();
 
-    const handleProcurementRedirect = () => {
-        // Transform current items to ProcurementItem format
-        const procurementItems = items.map(item => {
-            const stockItem = masterInventory.find(inv => inv.name.toLowerCase() === item.name.toLowerCase());
-            const inStock = stockItem?.officeStock ?? 0;
-            const toOrder = Math.max(0, item.quantity - inStock);
-
-            return {
-                name: item.name,
-                category: item.category,
-                totalRequired: item.quantity,
-                inStock: inStock,
-                toOrder: toOrder,
-                unitPrice: item.unitPrice,
-                estimatedCost: toOrder * item.unitPrice,
-                link: item.link,
-                specs: item.specs
-            };
-        });
-
-        // Save to localStorage
-        localStorage.setItem('proposal_procurement_items', JSON.stringify(procurementItems));
-        localStorage.setItem('proposal_procurement_title', proposalTitle || 'Unfinished Proposal');
-
-        // Redirect
-        router.push('/procurement?source=proposal');
-    };
 
     // Print State
     const printRef = useRef<HTMLDivElement>(null);
     const handlePrint = useReactToPrint({
         contentRef: printRef,
-        onAfterPrint: () => {
-            handleProcurementRedirect();
-        }
     });
 
     useEffect(() => {
@@ -242,6 +212,22 @@ export default function ProposalEditor({ initialEstimates, masterInventory = [] 
     const taxAmount = (costWithMargin + shippingCost) * (taxRate / 100);
     const grandTotal = costWithMargin + shippingCost + taxAmount;
 
+    const router = useRouter();
+
+    const handleProcurementRedirect = () => {
+        const procurementItems = items.map(item => ({
+            name: item.name,
+            category: item.category,
+            quantity: item.quantity,
+            unitPrice: item.unitPrice,
+            totalPrice: item.totalPrice,
+            toOrder: item.quantity,
+        }));
+        localStorage.setItem('proposal_procurement_items', JSON.stringify(procurementItems));
+        localStorage.setItem('proposal_procurement_title', proposalTitle || 'Unfinished Proposal');
+        router.push('/procurement?source=proposal');
+    };
+
     return (
         <div className="space-y-8 animate-in fade-in duration-500">
             {/* Hidden Print View */}
@@ -254,10 +240,17 @@ export default function ProposalEditor({ initialEstimates, masterInventory = [] 
                 <div className="flex gap-4">
                     <Button
                         onClick={handlePrint}
-                        className="bg-indigo-600 hover:bg-indigo-500 text-white min-w-[200px]"
+                        className="bg-indigo-600 hover:bg-indigo-500 text-white min-w-[160px]"
                     >
                         <Printer className="w-4 h-4 mr-2" />
-                        Generate PDF & Procure
+                        Generate PDF
+                    </Button>
+                    <Button
+                        onClick={handleProcurementRedirect}
+                        className="bg-emerald-600 hover:bg-emerald-500 text-white min-w-[160px]"
+                    >
+                        <ShoppingCart className="w-4 h-4 mr-2" />
+                        Procure Items
                     </Button>
                 </div>
             </div>
@@ -603,8 +596,7 @@ export default function ProposalEditor({ initialEstimates, masterInventory = [] 
                 </TabsContent>
 
                 <TabsContent value="preview" className="mt-4">
-                    <div className="border border-white/10 rounded-lg overflow-hidden bg-white shadow-2xl mx-auto w-fit">
-                        {/* Render standard view for preview, not hidden */}
+                    <div className="rounded-lg overflow-auto max-h-[80vh]">
                         <DeferredPreview
                             clientName={clientName}
                             proposalTitle={proposalTitle}
@@ -612,6 +604,11 @@ export default function ProposalEditor({ initialEstimates, masterInventory = [] 
                             objective={objective}
                             scopeOfWork={scopeOfWork}
                             totalPrice={grandTotal}
+                            totalManufacturingCost={totalManufacturingCost}
+                            miscCost={miscCost}
+                            baseSubtotal={baseSubtotal}
+                            profit={profit}
+                            margin={margin}
                             costWithMargin={costWithMargin}
                             shippingCost={shippingCost}
                             taxRate={taxRate}
@@ -621,7 +618,6 @@ export default function ProposalEditor({ initialEstimates, masterInventory = [] 
                             kitIncludes={kitIncludes}
                             deliveryTimeline={deliveryTimeline}
                             paymentTerms={paymentTerms}
-                            bankDetails={bankDetails}
                         />
                     </div>
                 </TabsContent>
@@ -720,6 +716,11 @@ export default function ProposalEditor({ initialEstimates, masterInventory = [] 
                     objective={objective}
                     scopeOfWork={scopeOfWork}
                     totalPrice={grandTotal}
+                    totalManufacturingCost={totalManufacturingCost}
+                    miscCost={miscCost}
+                    baseSubtotal={baseSubtotal}
+                    profit={profit}
+                    margin={margin}
                     costWithMargin={costWithMargin}
                     shippingCost={shippingCost}
                     taxRate={taxRate}
@@ -729,7 +730,6 @@ export default function ProposalEditor({ initialEstimates, masterInventory = [] 
                     kitIncludes={kitIncludes}
                     deliveryTimeline={deliveryTimeline}
                     paymentTerms={paymentTerms}
-                    bankDetails={bankDetails}
                 />
             </div>
         </div>
