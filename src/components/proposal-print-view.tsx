@@ -35,7 +35,7 @@ const LabelLine = ({ label, value, small }: { label: string; value?: string; sma
     if (!value?.trim()) return null;
     return (
         <p style={{ margin: '0 0 10px 0', fontSize: small ? '9pt' : '10pt', whiteSpace: 'pre-wrap', lineHeight: 1.55 }}>
-            <span style={{ fontWeight: 'bold', textTransform: 'uppercase', fontSize: '8.5pt', letterSpacing: '0.05em' }}>
+            <span style={{ fontWeight: 'bold', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
                 {label}:{' '}
             </span>
             {value.trimStart()}
@@ -48,7 +48,7 @@ const BlockSection = ({ label, value, small }: { label: string; value?: string; 
     if (!value?.trim()) return null;
     return (
         <div style={{ marginBottom: '12px' }}>
-            <div style={{ fontWeight: 'bold', textTransform: 'uppercase', fontSize: '8.5pt', letterSpacing: '0.05em', marginBottom: '3px' }}>
+            <div style={{ fontWeight: 'bold', textTransform: 'uppercase', fontSize: '10pt', letterSpacing: '0.05em', marginBottom: '3px' }}>
                 {label}:
             </div>
             <p style={{ margin: 0, fontSize: small ? '9pt' : '10pt', whiteSpace: 'pre-wrap', lineHeight: 1.55 }}>
@@ -72,7 +72,7 @@ function ProposalContent(props: ProposalPrintViewProps) {
     const date = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 
     const subHeading: React.CSSProperties = {
-        fontSize: '8pt', fontWeight: 'bold', textTransform: 'uppercase',
+        fontSize: '10pt', fontWeight: 'bold', textTransform: 'uppercase',
         letterSpacing: '0.08em', borderBottom: '1px solid #bbb',
         paddingBottom: '2px', marginBottom: '6px', marginTop: 0,
         display: 'block', color: '#000',
@@ -83,10 +83,10 @@ function ProposalContent(props: ProposalPrintViewProps) {
 
             {/* Title */}
             <div style={{ textAlign: 'center', marginBottom: '18px' }}>
-                <h1 style={{ fontSize: '13pt', fontWeight: 'bold', textTransform: 'uppercase', letterSpacing: '0.1em', margin: '0 0 10px 0' }}>
+                <h1 style={{ fontSize: '14pt', fontWeight: 'bold', textTransform: 'uppercase', letterSpacing: '0.1em', margin: '0 0 10px 0' }}>
                     {proposalTitle || 'PROPOSAL'}
                 </h1>
-                <div style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '2px solid #000', paddingBottom: '6px', fontSize: '9pt', fontWeight: 600 }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '2px solid #000', paddingBottom: '6px', fontSize: '12pt', fontWeight: 600 }}>
                     <span>Client: {clientName || '—'}</span>
                     <span>Date: {date}</span>
                 </div>
@@ -104,7 +104,7 @@ function ProposalContent(props: ProposalPrintViewProps) {
                         <thead>
                             <tr style={{ background: '#f0f0f0' }}>
                                 {specsTable[0].map((h, i) => (
-                                    <th key={i} style={{ border: '1px solid #000', padding: '5px 8px', textAlign: 'left', fontWeight: 'bold' }}>{h}</th>
+                                    <th key={i} style={{ border: '1px solid #000', padding: '3px 6px', textAlign: 'left', fontWeight: 'bold' }}>{h}</th>
                                 ))}
                             </tr>
                         </thead>
@@ -112,7 +112,7 @@ function ProposalContent(props: ProposalPrintViewProps) {
                             {specsTable.slice(1).map((row, ri) => (
                                 <tr key={ri}>
                                     {row.map((cell, ci) => (
-                                        <td key={ci} style={{ border: '1px solid #000', padding: '5px 8px' }}>{cell}</td>
+                                        <td key={ci} style={{ border: '1px solid #000', padding: '3px 6px' }}>{cell}</td>
                                     ))}
                                 </tr>
                             ))}
@@ -141,8 +141,8 @@ function ProposalContent(props: ProposalPrintViewProps) {
                 </div>
             </div>
 
-            <LabelLine label="Delivery Timeline" value={deliveryTimeline} small />
-            <LabelLine label="Payment Terms" value={paymentTerms} small />
+            <LabelLine label="Delivery Timeline" value={deliveryTimeline} />
+            <LabelLine label="Payment Terms" value={paymentTerms} />
 
             <div style={{ marginBottom: '12px', breakInside: 'avoid', pageBreakInside: 'avoid' }}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -177,14 +177,14 @@ const printCss = () => `
     @bottom-left {
         content: "Page " counter(page);
         font-family: 'Noto Sans', sans-serif;
-        font-size: 8.5pt;
+        font-size: 8pt;
         color: #444;
         padding: 0 ${SIDE_MM}mm;
     }
     @bottom-right {
         content: "indronovationlabs.com";
         font-family: 'Noto Sans', sans-serif;
-        font-size: 8.5pt;
+        font-size: 8pt;
         color: #444;
         padding: 0 ${SIDE_MM}mm;
     }
@@ -269,7 +269,7 @@ export const ProposalPrintViewComponent = React.forwardRef<HTMLDivElement, Propo
         padding: `3mm ${SIDE_MM}mm`,
         borderTop: '1px solid #000',
         display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-        fontSize: '8.5pt', color: '#444', background: '#fff',
+        fontSize: '8pt', color: '#444', background: '#fff',
         fontFamily: "'Noto Sans', sans-serif", boxSizing: 'border-box',
     };
 
