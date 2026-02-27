@@ -25,10 +25,11 @@ export function ToastProvider({ children }: { children: ReactNode }) {
         const id = Math.random().toString(36).substring(2, 9);
         setToasts((prev) => [...prev, { id, message, type }]);
 
-        // Auto remove after 3 seconds
+        // Errors stay for 5s, success/info for 3s
+        const duration = type === 'error' ? 5000 : 3000;
         setTimeout(() => {
             setToasts((prev) => prev.filter((t) => t.id !== id));
-        }, 3000);
+        }, duration);
     }, []);
 
     const removeToast = (id: string) => {

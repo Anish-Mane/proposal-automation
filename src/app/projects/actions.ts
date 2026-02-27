@@ -3,6 +3,7 @@
 import { google } from 'googleapis';
 import { googleAuth } from '@/lib/google-client';
 import * as sheetLib from '@/lib/google-sheets';
+import { uploadInvoiceFile } from '@/lib/google-drive';
 import { revalidatePath } from 'next/cache';
 
 const sheets = google.sheets({ version: 'v4', auth: googleAuth });
@@ -70,6 +71,27 @@ export async function getProjectData(name: string) {
 }
 
 export async function addPurchase(projectName: string, formData: FormData) {
+    const invoiceFile = formData.get('invoiceFile') as File | null;
+
+    // Upload invoice file to Drive if present
+    let invoiceLink = '';
+    let invoiceError = '';
+    if (invoiceFile && invoiceFile.size > 0) {
+        try {
+            const arrayBuffer = await invoiceFile.arrayBuffer();
+            const buffer = Buffer.from(arrayBuffer);
+            const link = await uploadInvoiceFile(buffer, invoiceFile.name, invoiceFile.type || 'application/octet-stream');
+            if (link) {
+                invoiceLink = link;
+            } else {
+                invoiceError = 'Invoice uploaded but no link returned. Check Drive folder permissions.';
+            }
+        } catch (err: any) {
+            console.error('Invoice upload error:', err);
+            invoiceError = err?.message || 'Invoice upload failed.';
+        }
+    }
+
     const data = {
         date: formData.get('date') as string || new Date().toISOString().split('T')[0],
         component: formData.get('component') as string,
@@ -77,13 +99,16 @@ export async function addPurchase(projectName: string, formData: FormData) {
         receivedBy: formData.get('receivedBy') as string,
         invoiceNo: formData.get('invoiceNo') as string,
         unitPrice: Number(formData.get('unitPrice')) || 0,
+        shippingCost: Number(formData.get('shippingCost')) || 0,
+        gstAmt: Number(formData.get('gstAmt')) || 0,
+        invoiceLink,
     };
 
     const success = await sheetLib.logPurchase(projectName, data);
     if (success) {
         revalidatePath(`/projects/${projectName}`);
     }
-    return success;
+    return { success, invoiceLink, invoiceError };
 }
 
 export async function addConsumption(projectName: string, formData: FormData) {

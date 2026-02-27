@@ -338,10 +338,10 @@ export async function createProjectTab(projectName: string, requirements: any[] 
         });
 
         // 2. Add Headers
-        // A:F - Purchases (6 cols), H:K - Consumption (4 cols), M:N - Requirements/BOM (2 cols)
+        // A:I - Purchases (9 cols), K:N - Consumption (4 cols), P:Q - Requirements/BOM (2 cols)
         const headers = [
-            ['PURCHASE LOGS', '', '', '', '', '', '', 'CONSUMPTION LOGS', '', '', '', '', 'PROJECT REQUIREMENTS (BOM)'],
-            ['Date', 'Component', 'Qty', 'Received By', 'Invoice #', 'Unit Price', '', 'Date', 'Component', 'Qty', 'Engineer', '', 'Component', 'Expected Qty']
+            ['PURCHASE LOGS', '', '', '', '', '', '', '', '', '', 'CONSUMPTION LOGS', '', '', '', '', 'PROJECT REQUIREMENTS (BOM)'],
+            ['Date', 'Component', 'Qty', 'Received By', 'Invoice #', 'Unit Price', 'Shipping Cost', 'GST Amt', 'Invoice File', '', 'Date', 'Component', 'Qty', 'Engineer', '', 'Component', 'Expected Qty']
         ];
 
         await sheets.spreadsheets.values.update({
@@ -356,7 +356,7 @@ export async function createProjectTab(projectName: string, requirements: any[] 
             const bomValues = requirements.map(r => [r.name, r.totalRequired || r.quantity]);
             await sheets.spreadsheets.values.update({
                 spreadsheetId,
-                range: `'${projectName}'!M3`, // Moved to M
+                range: `'${projectName}'!P3`,
                 valueInputOption: 'RAW',
                 requestBody: { values: bomValues }
             });
@@ -448,33 +448,43 @@ export async function logPurchase(projectName: string, data: {
     receivedBy: string;
     invoiceNo: string;
     unitPrice?: number;
+    shippingCost?: number;
+    gstAmt?: number;
+    invoiceLink?: string;
 }): Promise<boolean> {
     const spreadsheetId = process.env.PROJECTS_MASTER_SHEET_ID || process.env.GOOGLE_INVENTORY_SHEET_ID;
     if (!spreadsheetId) return false;
 
     try {
-        // Fetch metadata from Master Inventory
-        const inventory = await getInventoryFromSheet();
-        const item = inventory.find(i => i.name.toLowerCase().trim() === data.component.toLowerCase().trim());
-        const category = item?.category || '';
-        const details = ''; // We don't have separate details in our parse yet, but it's in the sheet
-        const location = '';
-        const totalValue = (data.unitPrice || 0) * data.qty;
-
-        // Find next empty row in A:F (Purchases)
-        const checkRows = await fetchSheetData(spreadsheetId, `'${projectName}'!B:B`); // Check Component col
+        // Find next empty row in B:B (Component col)
+        const checkRows = await fetchSheetData(spreadsheetId, `'${projectName}'!B:B`);
         let nextRow = 3;
         for (let i = 2; i < checkRows.length; i++) {
             if (checkRows[i][0]) nextRow = i + 2;
         }
         if (checkRows.length > 0 && checkRows[nextRow - 2]?.[0]) nextRow++;
 
+        // Write A–I: Date, Component, Qty, ReceivedBy, InvoiceNo, UnitPrice, ShippingCost, GSTAmt, InvoiceLink
+        const invoiceCellValue = data.invoiceLink
+            ? `=HYPERLINK("${data.invoiceLink}","View Invoice")`
+            : '';
+
         await sheets.spreadsheets.values.update({
             spreadsheetId,
-            range: `'${projectName}'!A${nextRow}:F${nextRow}`,
+            range: `'${projectName}'!A${nextRow}:I${nextRow}`,
             valueInputOption: 'USER_ENTERED',
             requestBody: {
-                values: [[data.date, data.component, data.qty, data.receivedBy, data.invoiceNo, data.unitPrice || 0]]
+                values: [[
+                    data.date,
+                    data.component,
+                    data.qty,
+                    data.receivedBy,
+                    data.invoiceNo,
+                    data.unitPrice || 0,
+                    data.shippingCost || 0,
+                    data.gstAmt || 0,
+                    invoiceCellValue
+                ]]
             }
         });
 
@@ -498,24 +508,18 @@ export async function logConsumption(projectName: string, data: {
     if (!spreadsheetId) return false;
 
     try {
-        // Fetch metadata from Master Inventory
-        const inventory = await getInventoryFromSheet();
-        const item = inventory.find(i => i.name.toLowerCase().trim() === data.component.toLowerCase().trim());
-        const category = item?.category || '';
-        const details = '';
-        const location = '';
-
-        // Find next empty row in H:K (Consumption)
-        const checkRows = await fetchSheetData(spreadsheetId, `'${projectName}'!I:I`); // Check Component col
+        // Find next empty row in K:K (Consumption Component col — now shifted to K after purchase cols A-I)
+        const checkRows = await fetchSheetData(spreadsheetId, `'${projectName}'!L:L`);
         let nextRow = 3;
         for (let i = 2; i < checkRows.length; i++) {
             if (checkRows[i][0]) nextRow = i + 2;
         }
         if (checkRows.length > 0 && checkRows[nextRow - 2]?.[0]) nextRow++;
 
+        // Write K–N: Date, Component, Qty, Engineer
         await sheets.spreadsheets.values.update({
             spreadsheetId,
-            range: `'${projectName}'!H${nextRow}:K${nextRow}`,
+            range: `'${projectName}'!K${nextRow}:N${nextRow}`,
             valueInputOption: 'USER_ENTERED',
             requestBody: {
                 values: [[data.date, data.component, data.qty, data.engineer]]
@@ -569,10 +573,10 @@ export async function getProjectLogs(projectName: string) {
 
     try {
         const escapedName = escapeSheetName(projectName);
-        // Range A3:N1000 to cover Purchases (A-F), Consumption (H-K), and Requirements (M-N)
+        // Range A3:Q1000: Purchases (A-I), Consumption (K-N), Requirements (P-Q)
         const response = await sheets.spreadsheets.values.get({
             spreadsheetId,
-            range: `${escapedName}!A3:N1000`,
+            range: `${escapedName}!A3:Q1000`,
         });
 
         const rows = response.data.values || [];
@@ -583,19 +587,22 @@ export async function getProjectLogs(projectName: string) {
             qty: parseNumber(r[2]),
             receivedBy: r[3] || '',
             invoiceNo: r[4] || '',
-            unitPrice: parseNumber(r[5])
+            unitPrice: parseNumber(r[5]),
+            shippingCost: parseNumber(r[6]),
+            gstAmt: parseNumber(r[7]),
+            invoiceLink: r[8] || ''
         })).filter(p => p.component);
 
         const consumptions = rows.map(r => ({
-            date: r[7] || '',
-            component: r[8] || '',
-            qty: parseNumber(r[9]),
-            engineer: r[10] || ''
+            date: r[10] || '',
+            component: r[11] || '',
+            qty: parseNumber(r[12]),
+            engineer: r[13] || ''
         })).filter(c => c.component);
 
         const requirements = rows.map(r => ({
-            name: r[12] || '',
-            expectedQty: parseNumber(r[13])
+            name: r[15] || '',
+            expectedQty: parseNumber(r[16])
         })).filter(req => req.name);
 
         return { purchases, consumptions, requirements };

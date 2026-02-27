@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import { ShoppingCart, Hammer, History, Plus, Calendar, User, Hash, Box, ArrowLeft, CheckCircle2 } from 'lucide-react';
+import { ShoppingCart, Hammer, History, Plus, Calendar, User, Hash, Box, ArrowLeft, CheckCircle2, Paperclip, ExternalLink, Receipt } from 'lucide-react';
 import { addPurchase, addConsumption } from '@/app/projects/actions';
 import Link from 'next/link';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -70,6 +70,17 @@ export default function ProjectDashboard({ projectName, initialData, isCompleted
     // Auto-fill states
     const [purchaseQty, setPurchaseQty] = useState<number>(1);
 
+    // Invoice file state
+    const [invoiceFileName, setInvoiceFileName] = useState<string>('');
+
+    // Cost preview
+    const [unitPriceInput, setUnitPriceInput] = useState<number>(0);
+    const [shippingInput, setShippingInput] = useState<number>(0);
+    const [gstInput, setGstInput] = useState<number>(0);
+
+    const subtotal = unitPriceInput * purchaseQty;
+    const grandTotal = subtotal + shippingInput + gstInput;
+
     const handlePurchaseItemChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
         const val = e.target.value;
         setSelectedPurchaseItem(val);
@@ -101,17 +112,33 @@ export default function ProjectDashboard({ projectName, initialData, isCompleted
                 formData.set('component', customConsumption as string);
             }
 
-            const success = await action(projectName, formData);
+            const result = await action(projectName, formData);
+
+            // Handle both old boolean return (addConsumption) and new object return (addPurchase)
+            const success = typeof result === 'object' ? result?.success : result;
+            const invoiceLink: string = typeof result === 'object' ? result?.invoiceLink || '' : '';
+            const invoiceError: string = typeof result === 'object' ? result?.invoiceError || '' : '';
 
             if (success) {
-                // Show success toast
                 const actionType = action === addPurchase ? 'Purchase' : 'Consumption';
-                toast(`${actionType} logged successfully!`, 'success');
+
+                if (invoiceLink) {
+                    toast(`${actionType} logged! Invoice saved to Drive.`, 'success');
+                } else if (invoiceError) {
+                    // Purchase saved, but invoice upload failed — show a warning
+                    toast(`Purchase logged, but invoice upload failed: ${invoiceError}`, 'error');
+                } else {
+                    toast(`${actionType} logged successfully!`, 'success');
+                }
 
                 // Reset selects and form
                 setSelectedPurchaseItem('');
                 setSelectedConsumptionItem('');
                 setPurchaseQty(1);
+                setInvoiceFileName('');
+                setUnitPriceInput(0);
+                setShippingInput(0);
+                setGstInput(0);
                 formRef.current?.reset();
             } else {
                 toast('Failed to log action. Please try again.', 'error');
@@ -258,13 +285,16 @@ export default function ProjectDashboard({ projectName, initialData, isCompleted
                                                 <TableHead className="font-display font-bold uppercase text-[10px] tracking-widest pl-8">Date</TableHead>
                                                 <TableHead className="font-display font-bold uppercase text-[10px] tracking-widest">Component</TableHead>
                                                 <TableHead className="text-right font-display font-bold uppercase text-[10px] tracking-widest">Qty</TableHead>
-                                                <TableHead className="text-right font-display font-bold uppercase text-[10px] tracking-widest">Cost/Unit</TableHead>
+                                                <TableHead className="text-right font-display font-bold uppercase text-[10px] tracking-widest">Unit Price</TableHead>
+                                                <TableHead className="text-right font-display font-bold uppercase text-[10px] tracking-widest">Shipping</TableHead>
+                                                <TableHead className="text-right font-display font-bold uppercase text-[10px] tracking-widest">GST</TableHead>
+                                                <TableHead className="text-right font-display font-bold uppercase text-[10px] tracking-widest">Total</TableHead>
                                                 <TableHead className="font-display font-bold uppercase text-[10px] tracking-widest pr-8 text-right">Invoice</TableHead>
                                             </TableRow>
                                         </TableHeader>
                                         <TableBody>
                                             {initialData.purchases.length === 0 ? (
-                                                <TableRow><TableCell colSpan={5} className="text-center py-24 text-muted-foreground italic">No purchase records logged yet.</TableCell></TableRow>
+                                                <TableRow><TableCell colSpan={8} className="text-center py-24 text-muted-foreground italic">No purchase records logged yet.</TableCell></TableRow>
                                             ) : (
                                                 initialData.purchases.map((p, i) => (
                                                     <TableRow key={i} className="border-zinc-800/50 hover:bg-white/5 transition-colors">
@@ -272,9 +302,28 @@ export default function ProjectDashboard({ projectName, initialData, isCompleted
                                                         <TableCell className="font-medium text-zinc-100">{p.component}</TableCell>
                                                         <TableCell className="text-right font-mono text-indigo-400">{p.qty}</TableCell>
                                                         <TableCell className="text-right text-zinc-400 font-mono text-sm">{formatCurrency(p.unitPrice)}</TableCell>
+                                                        <TableCell className="text-right text-zinc-400 font-mono text-sm">{p.shippingCost ? formatCurrency(p.shippingCost) : <span className="text-zinc-700">—</span>}</TableCell>
+                                                        <TableCell className="text-right text-zinc-400 font-mono text-sm">{p.gstAmt ? formatCurrency(p.gstAmt) : <span className="text-zinc-700">—</span>}</TableCell>
+                                                        <TableCell className="text-right font-mono text-emerald-400 font-semibold text-sm">
+                                                            {formatCurrency((p.unitPrice * p.qty) + (p.shippingCost || 0) + (p.gstAmt || 0))}
+                                                        </TableCell>
                                                         <TableCell className="text-right pr-8">
-                                                            <div className="flex flex-col items-end">
-                                                                <span className="text-zinc-500 font-mono text-[10px]">{p.invoiceNo}</span>
+                                                            <div className="flex flex-col items-end gap-1">
+                                                                {p.invoiceLink ? (
+                                                                    <a
+                                                                        href={p.invoiceLink}
+                                                                        target="_blank"
+                                                                        rel="noopener noreferrer"
+                                                                        className="inline-flex items-center gap-1 text-indigo-400 hover:text-indigo-300 transition-colors text-xs font-medium"
+                                                                        title="View Invoice File"
+                                                                    >
+                                                                        <Paperclip className="w-3 h-3" />
+                                                                        <span className="font-mono">{p.invoiceNo || 'View'}</span>
+                                                                        <ExternalLink className="w-2.5 h-2.5 opacity-60" />
+                                                                    </a>
+                                                                ) : (
+                                                                    <span className="text-zinc-500 font-mono text-[10px]">{p.invoiceNo || '—'}</span>
+                                                                )}
                                                                 <span className="text-[9px] text-zinc-600 uppercase tracking-widest font-bold">Ref By {p.receivedBy}</span>
                                                             </div>
                                                         </TableCell>
@@ -334,7 +383,7 @@ export default function ProjectDashboard({ projectName, initialData, isCompleted
                                 </CardTitle>
                             </CardHeader>
                             <CardContent className="pt-6">
-                                <form ref={purchaseFormRef} action={(fd) => handleFormAction(addPurchase, fd, purchaseFormRef)} className="space-y-4">
+                                <form ref={purchaseFormRef} encType="multipart/form-data" action={(fd) => handleFormAction(addPurchase, fd, purchaseFormRef)} className="space-y-4">
                                     <div className="space-y-1.5">
                                         <Label className="text-[10px] uppercase tracking-widest font-bold text-zinc-500 pl-1">Date</Label>
                                         <Input name="date" type="date" className="bg-zinc-950/50 border-zinc-800 focus:border-emerald-500/50" defaultValue={new Date().toISOString().split('T')[0]} />
@@ -380,9 +429,70 @@ export default function ProjectDashboard({ projectName, initialData, isCompleted
                                         </div>
                                         <div className="space-y-1.5">
                                             <Label className="text-[10px] uppercase tracking-widest font-bold text-zinc-500 pl-1">Unit Price (₹)</Label>
-                                            <Input name="unitPrice" type="number" placeholder="Cost per unit" className="bg-zinc-950/50 border-zinc-800" />
+                                            <Input
+                                                name="unitPrice"
+                                                type="number"
+                                                placeholder="Cost per unit"
+                                                value={unitPriceInput || ''}
+                                                onChange={(e) => setUnitPriceInput(Number(e.target.value))}
+                                                className="bg-zinc-950/50 border-zinc-800"
+                                            />
                                         </div>
                                     </div>
+
+                                    {/* Shipping & GST */}
+                                    <div className="grid grid-cols-2 gap-4">
+                                        <div className="space-y-1.5">
+                                            <Label className="text-[10px] uppercase tracking-widest font-bold text-zinc-500 pl-1">Shipping Cost (₹)</Label>
+                                            <Input
+                                                name="shippingCost"
+                                                type="number"
+                                                placeholder="0"
+                                                value={shippingInput || ''}
+                                                onChange={(e) => setShippingInput(Number(e.target.value))}
+                                                className="bg-zinc-950/50 border-zinc-800"
+                                            />
+                                        </div>
+                                        <div className="space-y-1.5">
+                                            <Label className="text-[10px] uppercase tracking-widest font-bold text-zinc-500 pl-1">GST Amount (₹)</Label>
+                                            <Input
+                                                name="gstAmt"
+                                                type="number"
+                                                placeholder="0"
+                                                value={gstInput || ''}
+                                                onChange={(e) => setGstInput(Number(e.target.value))}
+                                                className="bg-zinc-950/50 border-zinc-800"
+                                            />
+                                        </div>
+                                    </div>
+
+                                    {/* Cost Preview */}
+                                    {(subtotal > 0 || shippingInput > 0 || gstInput > 0) && (
+                                        <div className="rounded-lg bg-zinc-900/50 border border-zinc-800/60 p-3 space-y-1.5 animate-in fade-in">
+                                            <p className="text-[10px] uppercase tracking-widest font-bold text-zinc-500 mb-2">Cost Breakdown</p>
+                                            <div className="flex justify-between text-xs text-zinc-400">
+                                                <span>Subtotal ({purchaseQty} × {formatCurrency(unitPriceInput)})</span>
+                                                <span className="font-mono">{formatCurrency(subtotal)}</span>
+                                            </div>
+                                            {shippingInput > 0 && (
+                                                <div className="flex justify-between text-xs text-zinc-400">
+                                                    <span>Shipping</span>
+                                                    <span className="font-mono">+ {formatCurrency(shippingInput)}</span>
+                                                </div>
+                                            )}
+                                            {gstInput > 0 && (
+                                                <div className="flex justify-between text-xs text-zinc-400">
+                                                    <span>GST</span>
+                                                    <span className="font-mono">+ {formatCurrency(gstInput)}</span>
+                                                </div>
+                                            )}
+                                            <div className="border-t border-zinc-800 pt-1.5 flex justify-between text-sm font-bold">
+                                                <span className="text-white">Total</span>
+                                                <span className="font-mono text-emerald-400">{formatCurrency(grandTotal)}</span>
+                                            </div>
+                                        </div>
+                                    )}
+
                                     <div className="grid grid-cols-2 gap-4">
                                         <div className="space-y-1.5">
                                             <Label className="text-[10px] uppercase tracking-widest font-bold text-zinc-500 pl-1">Invoice #</Label>
@@ -393,6 +503,26 @@ export default function ProjectDashboard({ projectName, initialData, isCompleted
                                             <Input name="receivedBy" placeholder="Name" required className="bg-zinc-950/50 border-zinc-800" />
                                         </div>
                                     </div>
+
+                                    {/* Invoice / Bill File Upload */}
+                                    <div className="space-y-1.5">
+                                        <Label className="text-[10px] uppercase tracking-widest font-bold text-zinc-500 pl-1">Invoice / Bill (Upload)</Label>
+                                        <label className="flex items-center gap-3 w-full cursor-pointer rounded-lg border border-dashed border-zinc-700 hover:border-emerald-500/50 bg-zinc-950/50 px-4 py-3 transition-colors">
+                                            <Paperclip className="w-4 h-4 text-zinc-500 shrink-0" />
+                                            <span className="text-sm text-zinc-500 truncate flex-1">
+                                                {invoiceFileName || 'Click to attach PDF or image…'}
+                                            </span>
+                                            <input
+                                                name="invoiceFile"
+                                                type="file"
+                                                accept=".pdf,.jpg,.jpeg,.png,.webp"
+                                                className="sr-only"
+                                                onChange={(e) => setInvoiceFileName(e.target.files?.[0]?.name || '')}
+                                            />
+                                        </label>
+                                        <p className="text-[10px] text-zinc-600 pl-1">Supported: PDF, JPG, PNG (uploaded to Google Drive)</p>
+                                    </div>
+
                                     <SubmitButton
                                         text="Log Purchase"
                                         className="w-full bg-emerald-600 hover:bg-emerald-500 shadow-lg shadow-emerald-500/10 font-display font-bold uppercase tracking-widest text-xs py-5"
