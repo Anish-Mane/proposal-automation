@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter, Outfit, Noto_Sans } from "next/font/google"; // Modern fonts
 import { Navbar } from "@/components/navbar";
 import { ToastProvider } from "@/components/ui/toast-simple";
+import { SpeedInsights } from '@vercel/speed-insights/next';
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
@@ -27,6 +28,7 @@ export default function RootLayout({
             {children}
           </main>
         </ToastProvider>
+        <SpeedInsights />
       </body>
     </html>
   );
