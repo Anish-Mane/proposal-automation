@@ -577,21 +577,32 @@ export async function getProjectLogs(projectName: string) {
         const response = await sheets.spreadsheets.values.get({
             spreadsheetId,
             range: `${escapedName}!A3:Q1000`,
+            valueRenderOption: 'FORMULA', // Use FORMULA to get the HYPERLINK string instead of just "View Invoice"
         });
 
         const rows = response.data.values || [];
 
-        const purchases = rows.map(r => ({
-            date: r[0] || '',
-            component: r[1] || '',
-            qty: parseNumber(r[2]),
-            receivedBy: r[3] || '',
-            invoiceNo: r[4] || '',
-            unitPrice: parseNumber(r[5]),
-            shippingCost: parseNumber(r[6]),
-            gstAmt: parseNumber(r[7]),
-            invoiceLink: r[8] || ''
-        })).filter(p => p.component);
+        const purchases = rows.map(r => {
+            let link = r[8] || '';
+            // If it's a HYPERLINK formula, extract the URL part
+            if (typeof link === 'string' && link.toUpperCase().startsWith('=HYPERLINK("')) {
+                const match = link.match(/^=HYPERLINK\("(.*?)",/i);
+                if (match && match[1]) {
+                    link = match[1];
+                }
+            }
+            return {
+                date: r[0] || '',
+                component: r[1] || '',
+                qty: parseNumber(r[2]),
+                receivedBy: r[3] || '',
+                invoiceNo: r[4] || '',
+                unitPrice: parseNumber(r[5]),
+                shippingCost: parseNumber(r[6]),
+                gstAmt: parseNumber(r[7]),
+                invoiceLink: link
+            };
+        }).filter(p => p.component);
 
         const consumptions = rows.map(r => ({
             date: r[10] || '',

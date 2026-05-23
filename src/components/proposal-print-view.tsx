@@ -28,6 +28,8 @@ export interface ProposalPrintViewProps {
     shippingCost?: number;
     costWithMargin?: number;
     taxAmount?: number;
+    grandTotalDescriptor?: string;
+    grandTotalMultiplier?: number;
 }
 
 /* ── Inline label (Activity, Delivery, Payment) ─────────────────────────── */
@@ -44,10 +46,10 @@ const LabelLine = ({ label, value, small }: { label: string; value?: string; sma
 };
 
 /* ── Block section (Objective, Scope, Kit Includes) ─────────────────────── */
-const BlockSection = ({ label, value, small }: { label: string; value?: string; small?: boolean }) => {
+const BlockSection = ({ label, value, small, avoidBreak }: { label: string; value?: string; small?: boolean; avoidBreak?: boolean }) => {
     if (!value?.trim()) return null;
     return (
-        <div style={{ marginBottom: '12px' }}>
+        <div style={{ marginBottom: '12px', breakInside: avoidBreak ? 'avoid' : 'auto', pageBreakInside: avoidBreak ? 'avoid' : 'auto' }}>
             <div style={{ fontWeight: 'bold', textTransform: 'uppercase', fontSize: '10pt', letterSpacing: '0.05em', marginBottom: '3px' }}>
                 {label}:
             </div>
@@ -67,6 +69,7 @@ function ProposalContent(props: ProposalPrintViewProps) {
         specsTable, showSpecsTable = true,
         kitIncludes,
         costWithMargin = 0, shippingCost = 0, taxRate = 0, taxAmount = 0,
+        grandTotalDescriptor, grandTotalMultiplier = 1,
     } = props;
 
     const date = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
@@ -99,8 +102,8 @@ function ProposalContent(props: ProposalPrintViewProps) {
             {/* Specs table — keep together */}
             {showSpecsTable && specsTable && specsTable.length > 1 && (
                 <div style={{ marginBottom: '14px', breakInside: 'avoid', pageBreakInside: 'avoid' }}>
-                    <span style={subHeading}>Technical Specifications</span>
-                    <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '9pt' }}>
+                    <span style={{ ...subHeading, borderBottom: 'none' }}>Technical Specifications</span>
+                    <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '10pt' }}>
                         <thead>
                             <tr style={{ background: '#f0f0f0' }}>
                                 {specsTable[0].map((h, i) => (
@@ -121,28 +124,49 @@ function ProposalContent(props: ProposalPrintViewProps) {
                 </div>
             )}
 
-            <BlockSection label="Kit Includes / Deliverables" value={kitIncludes} />
+            <BlockSection label="Kit Includes / Deliverables" value={kitIncludes} avoidBreak={true} />
 
             {/* Commercials — keep together */}
-            <div style={{ marginBottom: '14px', border: '1px solid #000', padding: '10px 14px', breakInside: 'avoid', pageBreakInside: 'avoid' }}>
+            <div style={{ marginBottom: '12px', border: '1px solid #000', padding: '6px 10px', breakInside: 'avoid', pageBreakInside: 'avoid' }}>
                 <span style={subHeading}>Commercial Proposal</span>
                 {[
                     { label: 'Cost', amount: costWithMargin, show: true },
                     { label: 'Shipping & Handling', amount: shippingCost, show: shippingCost > 0 },
                     { label: `GST / Tax (${taxRate}%)`, amount: taxAmount, show: taxRate > 0 },
                 ].filter(r => r.show).map(r => (
-                    <div key={r.label} style={{ display: 'flex', justifyContent: 'space-between', fontSize: '9pt', padding: '3px 0' }}>
+                    <div key={r.label} style={{ display: 'flex', justifyContent: 'space-between', fontSize: '10pt', padding: '1px 0' }}>
                         <span>{r.label}</span><span>₹{r.amount.toLocaleString('en-IN')}</span>
                     </div>
                 ))}
-                <div style={{ borderTop: '2px solid #000', marginTop: '6px', paddingTop: '6px', display: 'flex', justifyContent: 'space-between', fontWeight: 'bold', fontSize: '12pt' }}>
-                    <span>Grand Total</span>
-                    <span>₹{(totalPrice || 0).toLocaleString('en-IN')}</span>
+                <div style={{ borderTop: '2px solid #000', marginTop: '4px', paddingTop: '4px', display: 'flex', justifyContent: 'space-between', fontWeight: 'bold', fontSize: '11pt' }}>
+                    <span>Grand Total {grandTotalMultiplier > 1 ? `(x${grandTotalMultiplier})` : ''} {grandTotalDescriptor ? `- ${grandTotalDescriptor}` : ''}</span>
+                    <span>₹{((totalPrice || 0) * grandTotalMultiplier).toLocaleString('en-IN')}</span>
                 </div>
             </div>
 
-            <LabelLine label="Delivery Timeline" value={deliveryTimeline} />
-            <LabelLine label="Payment Terms" value={paymentTerms} />
+            {(deliveryTimeline || paymentTerms) && (
+                <div style={{ margin: '0 0 10px 0', fontSize: '10pt', lineHeight: 1.55 }}>
+                    {deliveryTimeline?.trim() && (
+                        <span style={{ display: 'inline-block' }}>
+                            <span style={{ fontWeight: 'bold', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                                Delivery Timeline:{' '}
+                            </span>
+                            {deliveryTimeline.replace(/\n/g, ' ').trimStart()}
+                        </span>
+                    )}
+                    {deliveryTimeline?.trim() && paymentTerms?.trim() && (
+                        <span style={{ display: 'inline-block', margin: '0 15px', fontWeight: 'bold' }}>|</span>
+                    )}
+                    {paymentTerms?.trim() && (
+                        <span style={{ display: 'inline-block' }}>
+                            <span style={{ fontWeight: 'bold', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                                Payment Terms:{' '}
+                            </span>
+                            {paymentTerms.replace(/\n/g, ' ').trimStart()}
+                        </span>
+                    )}
+                </div>
+            )}
 
             <div style={{ marginBottom: '12px', breakInside: 'avoid', pageBreakInside: 'avoid' }}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -174,20 +198,6 @@ const printCss = () => `
 @page {
     size: A4 portrait;
     margin: 0 0 ${FOOTER_H_MM}mm 0;
-    @bottom-left {
-        content: "Page " counter(page);
-        font-family: 'Noto Sans', sans-serif;
-        font-size: 8pt;
-        color: #444;
-        padding: 0 ${SIDE_MM}mm;
-    }
-    @bottom-right {
-        content: "indronovationlabs.com";
-        font-family: 'Noto Sans', sans-serif;
-        font-size: 8pt;
-        color: #444;
-        padding: 0 ${SIDE_MM}mm;
-    }
 }
 
 @media print {
@@ -196,9 +206,21 @@ const printCss = () => `
         background: white !important;
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
+        counter-reset: page;
     }
     * { color: #000 !important; }
     img { max-width: 100%; }
+
+    .fixed-footer {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: ${FOOTER_H_MM}mm;
+        padding: 0 ${SIDE_MM}mm 3mm;
+        box-sizing: border-box;
+        background: #fff;
+    }
 
     /* thead repeats the header row on every printed page (browser-native) */
     .pf-table { width: 100%; border-collapse: collapse; }
@@ -209,14 +231,15 @@ const printCss = () => `
         height: ${HEADER_H_MM}mm;
     }
     .pf-header-cell img {
-        width: 100%; height: 100%; object-fit: fill; display: block;
+        width: 100%; height: 100%; object-fit: contain; display: block;
     }
     .pf-content-cell {
-        padding: 5mm ${SIDE_MM}mm ${FOOTER_H_MM + 5}mm;
+        padding: 5mm ${SIDE_MM}mm 5mm;
         font-family: 'Noto Sans', sans-serif;
         font-size: 10pt; color: #000; line-height: 1.55;
         vertical-align: top;
     }
+
 }
 `;
 
@@ -298,7 +321,7 @@ export const ProposalPrintViewComponent = React.forwardRef<HTMLDivElement, Propo
                     }}>
                         <div style={{ height: `${HEADER_H_MM}mm`, overflow: 'hidden' }}>
                             {/* eslint-disable-next-line @next/next/no-img-element */}
-                            <img src="/Header_2.png" alt="Header" style={{ width: '100%', height: '100%', objectFit: 'fill', display: 'block' }} />
+                            <img src="/Header_2.png" alt="Header" style={{ width: '100%', height: '100%', objectFit: 'contain', display: 'block' }} />
                         </div>
                         <div style={{ height: `${CONTENT_H_MM}mm`, overflow: 'hidden', padding: `4mm ${SIDE_MM}mm 0`, boxSizing: 'border-box' }}>
                             <div style={{ transform: `translateY(-${i * CONTENT_H_MM}mm)`, fontFamily: "'Noto Sans', sans-serif", fontSize: '10pt', color: '#000', lineHeight: 1.55 }}>
@@ -306,7 +329,7 @@ export const ProposalPrintViewComponent = React.forwardRef<HTMLDivElement, Propo
                             </div>
                         </div>
                         <div style={footerBar}>
-                            <span>Page {i + 1} of {numPages}</span>
+                            <span></span>
                             <span>indronovationlabs.com</span>
                         </div>
                     </div>
@@ -320,6 +343,14 @@ export const ProposalPrintViewComponent = React.forwardRef<HTMLDivElement, Propo
             ─────────────────────────────────────────────────────────────────── */}
             <div ref={ref} className="print-flow">
                 <style dangerouslySetInnerHTML={{ __html: printCss() }} />
+                
+                <div className="fixed-footer">
+                    <div style={{ display: 'flex', justifyContent: 'space-between', borderTop: '1px solid #000', paddingTop: '4px', fontSize: '8pt', color: '#444' }}>
+                        <span></span>
+                        <span>indronovationlabs.com</span>
+                    </div>
+                </div>
+
                 {/* table-based header: <thead> repeats on every printed page natively */}
                 <table className="pf-table">
                     <thead className="pf-thead">

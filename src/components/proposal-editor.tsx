@@ -69,6 +69,8 @@ export default function ProposalEditor({ initialEstimates, masterInventory = [] 
         ['Weight', '1.2 kg']
     ]);
     const [showSpecsTable, setShowSpecsTable] = useState(true);
+    const [grandTotalDescriptor, setGrandTotalDescriptor] = useState('');
+    const [grandTotalMultiplier, setGrandTotalMultiplier] = useState(1);
 
     // Command Palette State
     const [openCombobox, setOpenCombobox] = useState(false);
@@ -495,9 +497,30 @@ export default function ProposalEditor({ initialEstimates, masterInventory = [] 
                                     </div>
                                 </div>
                                 <div className="h-px bg-white/10 my-2" />
+                                <div className="flex justify-between items-center bg-zinc-900/50 p-2 rounded-md border border-white/5 space-y-2 flex-col items-start mb-2">
+                                    <div className="flex w-full gap-2 items-center">
+                                        <span className="text-sm text-muted-foreground w-24">Multiplier:</span>
+                                        <Input
+                                            type="number"
+                                            min="1"
+                                            value={grandTotalMultiplier}
+                                            onChange={(e) => setGrandTotalMultiplier(Number(e.target.value) || 1)}
+                                            className="w-20 h-8 text-center bg-background/50 text-white"
+                                        />
+                                    </div>
+                                    <div className="flex w-full gap-2 items-center">
+                                        <span className="text-sm text-muted-foreground w-24">Descriptor:</span>
+                                        <Input
+                                            placeholder="e.g. for 3 units"
+                                            value={grandTotalDescriptor}
+                                            onChange={(e) => setGrandTotalDescriptor(e.target.value)}
+                                            className="flex-1 h-8 bg-background/50 text-white"
+                                        />
+                                    </div>
+                                </div>
                                 <div className="flex justify-between text-2xl font-bold pt-2 text-white">
                                     <span>Grand Total:</span>
-                                    <span>₹{grandTotal.toLocaleString()}</span>
+                                    <span>₹{(grandTotal * grandTotalMultiplier).toLocaleString()}</span>
                                 </div>
                             </CardContent>
                         </Card>
@@ -598,6 +621,8 @@ export default function ProposalEditor({ initialEstimates, masterInventory = [] 
                 <TabsContent value="preview" className="mt-4">
                     <div className="rounded-lg overflow-auto max-h-[80vh]">
                         <DeferredPreview
+                            grandTotalDescriptor={grandTotalDescriptor}
+                            grandTotalMultiplier={grandTotalMultiplier}
                             clientName={clientName}
                             proposalTitle={proposalTitle}
                             activity={activity}
@@ -710,6 +735,8 @@ export default function ProposalEditor({ initialEstimates, masterInventory = [] 
             <div className="hidden print:block">
                 <ProposalPrintView
                     ref={printRef}
+                    grandTotalDescriptor={grandTotalDescriptor}
+                    grandTotalMultiplier={grandTotalMultiplier}
                     clientName={clientName}
                     proposalTitle={proposalTitle}
                     activity={activity}
