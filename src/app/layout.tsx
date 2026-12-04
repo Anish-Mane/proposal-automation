@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, Outfit, Noto_Sans } from "next/font/google"; // Modern fonts
+import { Analytics } from "@vercel/analytics/next";
 import { Navbar } from "@/components/navbar";
 import { ToastProvider } from "@/components/ui/toast-simple";
 import "./globals.css";
@@ -27,6 +28,7 @@ export default function RootLayout({
             {children}
           </main>
         </ToastProvider>
+        <Analytics />
       </body>
     </html>
   );
